@@ -1,0 +1,16 @@
+[package]
+name = "oshgui"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.81"
+description = "Rust bindings of OSHGui, a retained mode user interface that draws with any graphics API"
+license = "MIT"
+repository = "https://github.com/hasirciogluhq/OSHGui"
+links = "oshgui"
+build = "build.rs"
+
+[features]
+# Link the shared library (oshgui.dll, liboshgui.so, liboshgui.dylib) instead of the static one.
+shared = []
+
+[workspace]
