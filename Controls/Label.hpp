@@ -26,7 +26,7 @@ namespace OSHGui
 		Label();
 		
 		/**
-		 * Legt den Text fest. Falls autoSize = true, wird die Größe automatisch angepasst.
+		 * Legt den Text fest. Falls autoSize = true, wird die GrÃ¶ÃŸe automatisch angepasst.
 		 *
 		 * \param text
 		 */
@@ -45,7 +45,7 @@ namespace OSHGui
 		virtual void SetFont(const Drawing::FontPtr &font) override;
 		
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein

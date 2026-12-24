@@ -45,7 +45,7 @@ namespace OSHGui
 			ColorRectangle(Color topLeft, Color topRight, Color bottomLeft, Color bottomRight);
 
 			/**
-			 * Prüft, ob das ColorRectangle monochromatisch ist.
+			 * PrÃ¼ft, ob das ColorRectangle monochromatisch ist.
 			 *
 			 * \return true, falls alle Ecken die selbe Farbe haben
 			 */

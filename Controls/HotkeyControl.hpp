@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Tritt ein, wenn sich der Wert der Hotkey/Modifier-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der Hotkey/Modifier-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*)> HotkeyChangedEvent;
 	typedef EventHandler<void(Control*)> HotkeyChangedEventHandler;
@@ -36,7 +36,7 @@ namespace OSHGui
 		HotkeyControl();
 
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -86,7 +86,7 @@ namespace OSHGui
 		virtual Key GetHotkeyModifier() const;
 
 		/**
-		 * Ruft das HotkeyChangedEvent für das Steuerelement ab.
+		 * Ruft das HotkeyChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return hotkeyChangedEvent
 		 */

@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Tritt ein, wenn sich der Wert der Text-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der Text-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*)> TextChangedEvent;
 	typedef EventHandler<void(Control*)> TextChangedEventHandler;
@@ -34,7 +34,7 @@ namespace OSHGui
 		TextBox();
 		
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -68,7 +68,7 @@ namespace OSHGui
 		 */
 		virtual const Misc::AnsiChar& GetPasswordChar() const;
 		/**
-		 * Ruft das TextChangedEvent für das Steuerelement ab.
+		 * Ruft das TextChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return textChangedEvent
 		 */

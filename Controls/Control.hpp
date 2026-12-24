@@ -65,22 +65,22 @@ namespace OSHGui
 	class Control;
 	
 	/**
-	 * Tritt ein, wenn die Location-Eigenschaft geändert wird.
+	 * Tritt ein, wenn die Location-Eigenschaft geÃ¤ndert wird.
 	 */
 	typedef Event<void(Control*)> LocationChangedEvent;
 	typedef EventHandler<void(Control*)> LocationChangedEventHandler;
 	/**
-	 * Tritt ein, wenn die SizeF-Eigenschaft geändert wird.
+	 * Tritt ein, wenn die SizeF-Eigenschaft geÃ¤ndert wird.
 	 */
 	typedef Event<void(Control*)> SizeChangedEvent;
 	typedef EventHandler<void(Control*)> SizeChangedEventHandler;
 	/**
-	 * Tritt auf, wenn eine Taste gedrückt wird.
+	 * Tritt auf, wenn eine Taste gedrÃ¼ckt wird.
 	 */
 	typedef Event<void(Control*, KeyEventArgs&)> KeyDownEvent;
 	typedef EventHandler<void(Control*, KeyEventArgs&)> KeyDownEventHandler;
 	/**
-	 * Tritt auf, wenn das Steuerelement fokusiert ist und eine Taste gedrückt gehalten wird.
+	 * Tritt auf, wenn das Steuerelement fokusiert ist und eine Taste gedrÃ¼ckt gehalten wird.
 	 */
 	typedef Event<void(Control*, KeyPressEventArgs&)> KeyPressEvent;
 	typedef EventHandler<void(Control*, KeyPressEventArgs&)> KeyPressEventHandler;
@@ -100,22 +100,22 @@ namespace OSHGui
 	typedef Event<void(Control*, MouseEventArgs&)> MouseClickEvent;
 	typedef EventHandler<void(Control*, MouseEventArgs&)> MouseClickEventHandler;
 	/**
-	 * Tritt auf, wenn sich der Mauszeiger über dem Steuerlement befindet und eine Maustaste gedrückt wurde.
+	 * Tritt auf, wenn sich der Mauszeiger Ã¼ber dem Steuerlement befindet und eine Maustaste gedrÃ¼ckt wurde.
 	 */
 	typedef Event<void(Control*, MouseEventArgs&)> MouseDownEvent;
 	typedef EventHandler<void(Control*, MouseEventArgs&)> MouseDownEventHandler;
 	/**
-	 * Tritt auf, wenn sich der Mauszeiger über dem Steuerlement befindet und eine Maustaste losgelassen wurde.
+	 * Tritt auf, wenn sich der Mauszeiger Ã¼ber dem Steuerlement befindet und eine Maustaste losgelassen wurde.
 	 */
 	typedef Event<void(Control*, MouseEventArgs&)> MouseUpEvent;
 	typedef EventHandler<void(Control*, MouseEventArgs&)> MouseUpEventHandler;
 	/**
-	 * Tritt auf, wenn der Mauszeiger über das Steuerlement bewegt wird.
+	 * Tritt auf, wenn der Mauszeiger Ã¼ber das Steuerlement bewegt wird.
 	 */
 	typedef Event<void(Control*, MouseEventArgs&)> MouseMoveEvent;
 	typedef EventHandler<void(Control*, MouseEventArgs&)> MouseMoveEventHandler;
 	/**
-	 * Tritt auf, wenn sich der Mauszeiger über dem Steuerlement befindet und eine Maustaste losgelassen wurde.
+	 * Tritt auf, wenn sich der Mauszeiger Ã¼ber dem Steuerlement befindet und eine Maustaste losgelassen wurde.
 	 */
 	typedef Event<void(Control*, MouseEventArgs&)> MouseScrollEvent;
 	typedef EventHandler<void(Control*, MouseEventArgs&)> MouseScrollEventHandler;
@@ -125,12 +125,12 @@ namespace OSHGui
 	typedef Event<void(Control*)> MouseEnterEvent;
 	typedef EventHandler<void(Control*)> MouseEnterEventHandler;
 	/**
-	 * Tritt ein, wenn die Maus den Bereich des Steuerlements verlässt.
+	 * Tritt ein, wenn die Maus den Bereich des Steuerlements verlÃ¤sst.
 	 */
 	typedef Event<void(Control*)> MouseLeaveEvent;
 	typedef EventHandler<void(Control*)> MouseLeaveEventHandler;
 	/**
-	 * Tritt ein, nachdem sich die Mausaufzeichnung geändert hat.
+	 * Tritt ein, nachdem sich die Mausaufzeichnung geÃ¤ndert hat.
 	 */
 	typedef Event<void(Control*)> MouseCaptureChangedEvent;
 	typedef EventHandler<void(Control*)> MouseCaptureChangedEventHandler;
@@ -146,7 +146,7 @@ namespace OSHGui
 	typedef EventHandler<void(Control*, Control*)> FocusLostEventHandler;
 
 	/**
-	 * Definiert die Basisklasse für Steuerelemente, die Komponenten mit visueller Darstellung sind.
+	 * Definiert die Basisklasse fÃ¼r Steuerelemente, die Komponenten mit visueller Darstellung sind.
 	 */
 	class OSHGUI_EXPORT Control
 	{
@@ -205,26 +205,26 @@ namespace OSHGui
 		virtual bool GetVisible() const;
 		
 		/**
-		 * Legt fest, ob sich die Größe des Steuerelements automatisch an dessen Inhalt anpasst.
+		 * Legt fest, ob sich die GrÃ¶ÃŸe des Steuerelements automatisch an dessen Inhalt anpasst.
 		 *
 		 * \param autoSize
 		 */
 		virtual void SetAutoSize(bool autoSize);
 		/**
-		 * Ruft ab, ob die Größe des Steuerelements automatisch an dessen Inhalt anpasst.
+		 * Ruft ab, ob die GrÃ¶ÃŸe des Steuerelements automatisch an dessen Inhalt anpasst.
 		 *
 		 * \return autoSize
 		 */
 		virtual bool GetAutoSize() const;
 		/**
-		 * Legt die Größe und Position des Steuerelements relativ zum übergeordneten
+		 * Legt die GrÃ¶ÃŸe und Position des Steuerelements relativ zum Ã¼bergeordneten
 		 * Steuerelement fest.
 		 *
 		 * \param bounds
 		 */
 		virtual void SetBounds(const Drawing::RectangleI &bounds);
 		/**
-		 * Legt die Größe und Position des Steuerelements relativ zum übergeordneten
+		 * Legt die GrÃ¶ÃŸe und Position des Steuerelements relativ zum Ã¼bergeordneten
 		 * Steuerelement fest.
 		 *
 		 * \param location
@@ -232,7 +232,7 @@ namespace OSHGui
 		 */
 		virtual void SetBounds(const Drawing::PointI &location, const Drawing::SizeI &size);
 		/**
-		 * Legt die Größe und Position des Steuerelements relativ zum übergeordneten
+		 * Legt die GrÃ¶ÃŸe und Position des Steuerelements relativ zum Ã¼bergeordneten
 		 * Steuerelement fest.
 		 *
 		 * \param x
@@ -242,7 +242,7 @@ namespace OSHGui
 		 */
 		virtual void SetBounds(int x, int y, int w, int h);
 		/**
-		 * Ruft die Größe und Position des Steuerelements relativ zum übergeordneten
+		 * Ruft die GrÃ¶ÃŸe und Position des Steuerelements relativ zum Ã¼bergeordneten
 		 * Steuerelement ab.
 		 *
 		 * \return bounds
@@ -271,48 +271,48 @@ namespace OSHGui
 		 */
 		virtual const Drawing::PointI& GetLocation() const;
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param width
 		 * \param height
 		 */
 		virtual void SetSize(int width, int height);
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
 		virtual void SetSize(const Drawing::SizeI &size);
 		/**
-		 * Ruft die Höhe und Breite des Steuerelements ab.
+		 * Ruft die HÃ¶he und Breite des Steuerelements ab.
 		 *
 		 * \return size
 		 */
 		virtual const Drawing::SizeI& GetSize() const;
 		/**
 		 * Ruft den Abstand zwischen dem linken Rand des Steuerelements und dem linken
-		 * Rand des Clientbereichs des zugehörigen Containers ab.
+		 * Rand des Clientbereichs des zugehÃ¶rigen Containers ab.
 		 *
 		 * \return left
 		 */
 		virtual int GetLeft() const;
 		/**
 		 * Ruft den Abstand zwischen dem oberen Rand des Steuerelements und dem oberen
-		 * Rand des Clientbereichs des zugehörigen Containers ab.
+		 * Rand des Clientbereichs des zugehÃ¶rigen Containers ab.
 		 *
 		 * \return top
 		 */
 		virtual int GetTop() const;
 		/**
 		 * Ruft den Abstand zwischen dem rechten Rand des Steuerelements und dem linken
-		 * Rand des Clientbereichs des zugehörigen Containers ab.
+		 * Rand des Clientbereichs des zugehÃ¶rigen Containers ab.
 		 *
 		 * \return right
 		 */
 		virtual int GetRight() const;
 		/**
 		 * Ruft den Abstand zwischen dem unteren Rand des Steuerelements und dem oberen
-		 * Rand des Clientbereichs des zugehörigen Containers ab.
+		 * Rand des Clientbereichs des zugehÃ¶rigen Containers ab.
 		 *
 		 * \return bottom
 		 */
@@ -324,33 +324,33 @@ namespace OSHGui
 		 */
 		virtual int GetWidth() const;
 		/**
-		 * Ruft die Höhe des Steuerelements ab.
+		 * Ruft die HÃ¶he des Steuerelements ab.
 		 *
 		 * \return height
 		 */
 		virtual int GetHeight() const;
 		/**
-		 * Legt die Ränder des Containers ab, an die ein Steuerelement gebunden ist,
-		 * und bestimmt, wie die Größe des Steuerelements mit dessen übergeordnetem Element geändert wird.
+		 * Legt die RÃ¤nder des Containers ab, an die ein Steuerelement gebunden ist,
+		 * und bestimmt, wie die GrÃ¶ÃŸe des Steuerelements mit dessen Ã¼bergeordnetem Element geÃ¤ndert wird.
 		 *
 		 * \param anchor
 		 */
 		virtual void SetAnchor(AnchorStyles anchor);
 		/**
-		 * Ruft die Ränder des Containers ab, an die ein Steuerelement gebunden ist,
-		 * und bestimmt, wie die Größe des Steuerelements mit dessen übergeordnetem Element geändert wird.
+		 * Ruft die RÃ¤nder des Containers ab, an die ein Steuerelement gebunden ist,
+		 * und bestimmt, wie die GrÃ¶ÃŸe des Steuerelements mit dessen Ã¼bergeordnetem Element geÃ¤ndert wird.
 		 *
 		 * \return anchor
 		 */
 		virtual AnchorStyles GetAnchor() const;
 		/**
-		 * Legt die mit dem Steuerelement verknüpften benutzerdefinierten Daten fest.
+		 * Legt die mit dem Steuerelement verknÃ¼pften benutzerdefinierten Daten fest.
 		 *
 		 * \param tag
 		 */
 		virtual void SetTag(const Misc::Any &tag);
 		/**
-		 * Ruft die mit dem Steuerelement verknüpften benutzerdefinierten Daten ab.
+		 * Ruft die mit dem Steuerelement verknÃ¼pften benutzerdefinierten Daten ab.
 		 *
 		 * \return tag
 		 */
@@ -380,13 +380,13 @@ namespace OSHGui
 		 */
 		virtual const Drawing::FontPtr& GetFont() const;
 		/**
-		 * Legt den angezeigten Cursor fest, wenn sich die Maus über dem Steuerelement befindet.
+		 * Legt den angezeigten Cursor fest, wenn sich die Maus Ã¼ber dem Steuerelement befindet.
 		 *
 		 * \param cursor
 		 */
 		virtual void SetCursor(const CursorPtr &cursor);
 		/** 
-		 * Ruft den angezeigten Cursor ab, wenn sich die Maus über dem Steuerelement befindet.
+		 * Ruft den angezeigten Cursor ab, wenn sich die Maus Ã¼ber dem Steuerelement befindet.
 		 *
 		 * \return cursor
 		 */
@@ -416,127 +416,127 @@ namespace OSHGui
 		 */
 		virtual const Drawing::Color& GetBackColor() const;
 		/**
-		 * Legt die Farbe für das fokusierte Steuerelement fest.
+		 * Legt die Farbe fÃ¼r das fokusierte Steuerelement fest.
 		 *
 		 * \param color
 		 */
 		virtual void SetMouseOverFocusColor(const Drawing::Color &color);
 		/**
-		 * Ruft die Farbe für das fokusierte Steuerelement ab.
+		 * Ruft die Farbe fÃ¼r das fokusierte Steuerelement ab.
 		 *
 		 * \return color
 		 */
 		virtual const Drawing::Color& GetMouseOverFocusColor() const;
 		/**
-		 * Ruft das LocationChangedEvent für das Steuerelement ab.
+		 * Ruft das LocationChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return locationChangedEvent
 		 */
 		LocationChangedEvent& GetLocationChangedEvent();
 		/**
-		 * Ruft das SizeChangedEvent für das Steuerelement ab.
+		 * Ruft das SizeChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return sizeChangedEvent
 		 */
 		SizeChangedEvent& GetSizeChangedEvent();
 		/**
-		 * Ruft das ClickEvent für das Steuerelement ab.
+		 * Ruft das ClickEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return clickEvent
 		 */
 		ClickEvent& GetClickEvent();
 		/**
-		 * Ruft das MouseClickEvent für das Steuerelement ab.
+		 * Ruft das MouseClickEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseClickEvent
 		 */
 		MouseClickEvent& GetMouseClickEvent();
 		/**
-		 * Ruft das MouseDownEvent für das Steuerelement ab.
+		 * Ruft das MouseDownEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseDownEvent
 		 */
 		MouseDownEvent& GetMouseDownEvent();
 		/**
-		 * Ruft das MouseUpEvent für das Steuerelement ab.
+		 * Ruft das MouseUpEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseUpEvent
 		 */
 		MouseUpEvent& GetMouseUpEvent();
 		/**
-		 * Ruft das MouseMoveEvent für das Steuerelement ab.
+		 * Ruft das MouseMoveEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseMoveEvent
 		 */
 		MouseMoveEvent& GetMouseMoveEvent();
 		/**
-		 * Ruft das MouseScrollEvent für das Steuerelement ab.
+		 * Ruft das MouseScrollEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseScrollEvent
 		 */
 		MouseScrollEvent& GetMouseScrollEvent();
 		/**
-		 * Ruft das MouseEnterEvent für das Steuerelement ab.
+		 * Ruft das MouseEnterEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseEnterEvent
 		 */
 		MouseEnterEvent& GetMouseEnterEvent();
 		/**
-		 * Ruft das MouseLeaveEvent für das Steuerelement ab.
+		 * Ruft das MouseLeaveEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseLeaveEvent
 		 */
 		MouseLeaveEvent& GetMouseLeaveEvent();
 		/**
-		 * Ruft das MouseCaptureChangedEvent für das Steuerelement ab.
+		 * Ruft das MouseCaptureChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return mouseCaptureChangedEvent
 		 */
 		MouseCaptureChangedEvent& GetMouseCaptureChangedEvent();
 		/**
-		 * Ruft das KeyDownEvent für das Steuerelement ab.
+		 * Ruft das KeyDownEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return keyPressEvent
 		 */
 		KeyDownEvent& GetKeyDownEvent();
 		/**
-		 * Ruft das KeyPressEvent für das Steuerelement ab.
+		 * Ruft das KeyPressEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return keyPressEvent
 		 */
 		KeyPressEvent& GetKeyPressEvent();
 		/**
-		 * Ruft das KeyUpEvent für das Steuerelement ab.
+		 * Ruft das KeyUpEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return keyPressEvent
 		 */
 		KeyUpEvent& GetKeyUpEvent();
 		/**
-		 * Ruft das FocusGotEvent für das Steuerelement ab.
+		 * Ruft das FocusGotEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return forcusInEvent
 		 */
 		FocusGotEvent& GetFocusGotEvent();
 		/**
-		 * Ruft das FocusLostEvent für das Steuerelement ab.
+		 * Ruft das FocusLostEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return forcusOutEvent
 		 */
 		FocusLostEvent& GetFocusLostEvent();
 		/**
-		 * Legt das übergeordnete Steuerelement fest.
+		 * Legt das Ã¼bergeordnete Steuerelement fest.
 		 *
 		 * \param parent
 		 */
 		virtual void SetParent(Control *parent);
 		/**
-		 * Ruft das übergeordnete Steuerelement ab.
+		 * Ruft das Ã¼bergeordnete Steuerelement ab.
 		 *
 		 * \return parent
 		 */
 		virtual Control* GetParent() const;
 		/**
-		* Gibt eine Liste der untergeordneten Steuerelemente zurück.
+		* Gibt eine Liste der untergeordneten Steuerelemente zurÃ¼ck.
 		*
 		* \return parent
 		*/
@@ -549,7 +549,7 @@ namespace OSHGui
 		 */
 		virtual void Focus();
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein
@@ -575,7 +575,7 @@ namespace OSHGui
 		virtual Drawing::PointI PointToScreen(const Drawing::PointI &point) const;
 
 		/**
-		* Fügt ein untergeordnetes Steuerelement hinzu.
+		* FÃ¼gt ein untergeordnetes Steuerelement hinzu.
 		*
 		* \param control
 		*/

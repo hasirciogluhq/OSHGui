@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Stellt Daten für das KeyUpEvent/KeyDownEvent bereit.
+	 * Stellt Daten fÃ¼r das KeyUpEvent/KeyDownEvent bereit.
 	 */
 	class OSHGUI_EXPORT KeyEventArgs
 	{

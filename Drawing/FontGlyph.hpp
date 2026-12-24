@@ -8,7 +8,7 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Interne Klasse, die einen einzelen Schriftglyph repr‰sentiert.
+		 * Interne Klasse, die einen einzelen Schriftglyph repr√§sentiert.
 		 */
 		class OSHGUI_EXPORT FontGlyph
 		{
@@ -39,7 +39,7 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft die scalierte Grˆﬂe des Glyphs ab.
+			 * Ruft die scalierte Gr√∂√üe des Glyphs ab.
 			 *
 			 */
 			SizeF GetSize(float scaleX, float scaleY) const

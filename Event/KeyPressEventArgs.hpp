@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Stellt Daten für das KeyPressEvent bereit.
+	 * Stellt Daten fÃ¼r das KeyPressEvent bereit.
 	 */
 	class OSHGUI_EXPORT KeyPressEventArgs
 	{

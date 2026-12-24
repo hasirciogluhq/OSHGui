@@ -18,14 +18,14 @@ namespace OSHGui
 	{
 		/**
 		 * Speichert ein geordnetes Paar von ganzen Zahlen, i. d. R. die Breite
-		 * und Höhe eines Rechtecks.
+		 * und HÃ¶he eines Rechtecks.
 		 */
 		template<typename Val>
 		class OSHGUI_EXPORT Size
 		{
 		public:
 			/**
-			 * Erstellt ein SizeF-Objekt ohne Ausmaße.
+			 * Erstellt ein SizeF-Objekt ohne AusmaÃŸe.
 			 */
 			Size()
 				: Width(Val()),
@@ -34,7 +34,7 @@ namespace OSHGui
 
 			}
 			/**
-			 * Erstellt ein SizeF-Objekt mit der angegeben Breite und Höhe
+			 * Erstellt ein SizeF-Objekt mit der angegeben Breite und HÃ¶he
 			 *
 			 * \param width
 			 * \param height
@@ -76,7 +76,7 @@ namespace OSHGui
 			}
 			
 			/**
-			 * Erweitert das SizeF-Objekt um die angegebe Breite und Höhe.
+			 * Erweitert das SizeF-Objekt um die angegebe Breite und HÃ¶he.
 			 *
 			 * \param width
 			 * \param height
@@ -100,7 +100,7 @@ namespace OSHGui
 				Height += size.Height;
 			}
 			/**
-			 * Kopiert das SizeF-Objekt und erweitert es um die angegebe Breite und Höhe.
+			 * Kopiert das SizeF-Objekt und erweitert es um die angegebe Breite und HÃ¶he.
 			 *
 			 * \param width
 			 * \param height

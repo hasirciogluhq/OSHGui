@@ -23,32 +23,32 @@
 namespace OSHGui
 {
 	/**
-	 * Gibt Konstanten an, die definieren, welche Schaltfl‰chen der MessageBox angezeigt werden.
+	 * Gibt Konstanten an, die definieren, welche Schaltfl√§chen der MessageBox angezeigt werden.
 	 */
 	enum class MessageBoxButtons
 	{
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰che OK.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§che OK.
 		 */
 		OK,
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰chen OK und Abbrechen.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§chen OK und Abbrechen.
 		 */
 		OKCancel,
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰chen Abbrechen, Wiederholen und Ignorieren.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§chen Abbrechen, Wiederholen und Ignorieren.
 		 */
 		AbortRetryIgnore,
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰chen Ja und Nein.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§chen Ja und Nein.
 		 */
 		YesNo,
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰chen Ja, Nein und Abbrechen.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§chen Ja, Nein und Abbrechen.
 		 */
 		YesNoCancel,
 		/**
-		 * Das Meldungsfeld enth‰lt die Schaltfl‰chen Wiederholen und Abbrechen.
+		 * Das Meldungsfeld enth√§lt die Schaltfl√§chen Wiederholen und Abbrechen.
 		 */
 		RetryCancel
 	};

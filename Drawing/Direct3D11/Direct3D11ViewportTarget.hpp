@@ -23,17 +23,17 @@ namespace OSHGui
 		{
 		public:
 			/**
-			 * Erzeugt ein RenderTarget, das den Direct3D11 Viewport für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den Direct3D11 Viewport fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
 			 */
 			Direct3D11ViewportTarget(Direct3D11Renderer &owner);
 
 			/**
-			 * Erzeugt ein RenderTarget, das den angegebenen Bereich für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den angegebenen Bereich fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
-			 * \param area Bereich für Zeichenoperationen
+			 * \param area Bereich fÃ¼r Zeichenoperationen
 			 */
 			Direct3D11ViewportTarget(Direct3D11Renderer &owner, const RectangleF &area);
 

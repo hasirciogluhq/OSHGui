@@ -76,9 +76,9 @@ namespace OSHGui
 			}
 
 			/**
-			 * Berechnet die Länge des Quaternion.
+			 * Berechnet die LÃ¤nge des Quaternion.
 			 *
-			 * \return Länge
+			 * \return LÃ¤nge
 			 */
 			inline float Length() const
 			{

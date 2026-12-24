@@ -18,7 +18,7 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Speichert einen Satz von vier Zahlen, die die Position und Größe
+		 * Speichert einen Satz von vier Zahlen, die die Position und GrÃ¶ÃŸe
 		 * eines Rechtecks angeben.
 		 */
 		template<typename Val>
@@ -26,7 +26,7 @@ namespace OSHGui
 		{
 		public:
 			/**
-			 * Erstellt ein Rechteck ohne Ausmaße.
+			 * Erstellt ein Rechteck ohne AusmaÃŸe.
 			 */
 			Rectangle()
 			{
@@ -43,7 +43,7 @@ namespace OSHGui
 
 			}
 			/**
-			 * Erstellt ein Rechteck an der angegeben Position mit der angegeben Größe.
+			 * Erstellt ein Rechteck an der angegeben Position mit der angegeben GrÃ¶ÃŸe.
 			 *
 			 * \param location
 			 * \param size
@@ -55,7 +55,7 @@ namespace OSHGui
 
 			}
 			/**
-			 * Erstellt ein Rechteck an der angegeben Position mit der angegeben Größe.
+			 * Erstellt ein Rechteck an der angegeben Position mit der angegeben GrÃ¶ÃŸe.
 			 *
 			 * \param left
 			 * \param top
@@ -148,7 +148,7 @@ namespace OSHGui
 				return size.Width;
 			}
 			/**
-			 * Legt die Höhe des Rechtecks fest.
+			 * Legt die HÃ¶he des Rechtecks fest.
 			 *
 			 * \param height
 			 */
@@ -157,16 +157,16 @@ namespace OSHGui
 				size.Height = height;
 			}
 			/**
-			 * Ruft die Höhe des Rechtecks ab.
+			 * Ruft die HÃ¶he des Rechtecks ab.
 			 *
-			 * \return die Höhe
+			 * \return die HÃ¶he
 			 */
 			const Val& GetHeight() const
 			{
 				return size.Height;
 			}
 			/**
-			 * Legt die Höhe des Rechtecks fest.
+			 * Legt die HÃ¶he des Rechtecks fest.
 			 *
 			 * \param height
 			 */
@@ -175,9 +175,9 @@ namespace OSHGui
 				size.Height = bottom - location.Top;
 			}
 			/**
-			 * Ruft die Höhe des Rechtecks ab.
+			 * Ruft die HÃ¶he des Rechtecks ab.
 			 *
-			 * \return die Höhe
+			 * \return die HÃ¶he
 			 */
 			Val GetBottom() const
 			{
@@ -202,16 +202,16 @@ namespace OSHGui
 				return location;
 			}
 			/**
-			 * Legt die Größe des Rechtecks fest.
+			 * Legt die GrÃ¶ÃŸe des Rechtecks fest.
 			 *
-			 * \param _size Größe des Rechtecks
+			 * \param _size GrÃ¶ÃŸe des Rechtecks
 			 */
 			void SetSize(const Size<Val> &_size)
 			{
 				size = _size;
 			}
 			/**
-			 * Ruft die Größe des Rechtecks ab.
+			 * Ruft die GrÃ¶ÃŸe des Rechtecks ab.
 			 *
 			 * \return size
 			 */
@@ -271,7 +271,7 @@ namespace OSHGui
 				return temp;
 			}
 			/**
-			 * Erweitert das RectangleF-Objekt um die angegebe Breite und Höhe.
+			 * Erweitert das RectangleF-Objekt um die angegebe Breite und HÃ¶he.
 			 *
 			 * \param width
 			 * \param height
@@ -281,7 +281,7 @@ namespace OSHGui
 				size.Inflate(width, height);
 			}
 			/**
-			 * Kopiert das RectangleF-Objekt und erweitert es um die angegebe Breite und Höhe.
+			 * Kopiert das RectangleF-Objekt und erweitert es um die angegebe Breite und HÃ¶he.
 			 *
 			 * \param width
 			 * \param height
@@ -295,7 +295,7 @@ namespace OSHGui
 			}
 			
 			/**
-			 * Gibt zurück, ob der Punkt innerhalb des Rechtecks liegt.
+			 * Gibt zurÃ¼ck, ob der Punkt innerhalb des Rechtecks liegt.
 			 *
 			 * \param point
 			 * \return ja/nein

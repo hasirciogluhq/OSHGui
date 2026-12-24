@@ -56,7 +56,7 @@ namespace OSHGui
 			 */
 			void UpdateMatrix() const;
 			/**
-			 * Erledigt das Batch Management bevor neue Geometrie hinzugefügt wird.
+			 * Erledigt das Batch Management bevor neue Geometrie hinzugefÃ¼gt wird.
 			 */
 			void PerformBatchManagement();
 			/**
@@ -70,7 +70,7 @@ namespace OSHGui
 			 */
 			void AllocateVertexBuffer(const uint32_t count) const;
 			/**
-			 * Löscht die Daten aus dem Vertexbuffer.
+			 * LÃ¶scht die Daten aus dem Vertexbuffer.
 			 */
 			void CleanupVertexBuffer() const;
 

@@ -64,20 +64,20 @@ namespace OSHGui
 			 */
 			void InitialiseRenderTexture();
 			/**
-			 * Löscht die Textur, auf die gezeichnet wird.
+			 * LÃ¶scht die Textur, auf die gezeichnet wird.
 			 */
 			void CleanupRenderTexture();
 			/**
-			 * Aktuallisiert die Größe der Textur.
+			 * Aktuallisiert die GrÃ¶ÃŸe der Textur.
 			 */
 			void ResizeRenderTexture();
 
 			/**
-			 * Legt die Textur als Ziel für Zeichenoperationen fest.
+			 * Legt die Textur als Ziel fÃ¼r Zeichenoperationen fest.
 			 */
 			void EnableRenderTexture();
 			/**
-			 * Stellt das vorherige Ziel für Zeichenoperationen wieder her.
+			 * Stellt das vorherige Ziel fÃ¼r Zeichenoperationen wieder her.
 			 */
 			void DisableRenderTexture();
 

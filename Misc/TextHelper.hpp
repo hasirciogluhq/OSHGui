@@ -21,7 +21,7 @@ namespace OSHGui
 	namespace Misc
 	{
 		/**
-		 * Verwaltet eine Zeichenkette und deren Ausmaße.
+		 * Verwaltet eine Zeichenkette und deren AusmaÃŸe.
 		 */
 		class OSHGUI_EXPORT TextHelper
 		{
@@ -46,45 +46,45 @@ namespace OSHGui
 			 */
 			void SetText(const AnsiString &text);
 			/**
-			 * Hängt das Zeichen an den Text an.
+			 * HÃ¤ngt das Zeichen an den Text an.
 			 *
 			 * \param character
 			 */
 			void Append(const AnsiChar character);
 			/**
-			 * Hängt die Zeichenkette an den Text an.
+			 * HÃ¤ngt die Zeichenkette an den Text an.
 			 *
 			 * \param text
 			 */
 			void Append(const AnsiString &text);
 			/**
-			 * Fügt das Zeichen an der entsprechenden Position im Text ein.
+			 * FÃ¼gt das Zeichen an der entsprechenden Position im Text ein.
 			 *
 			 * \param position
 			 * \param character
 			 */
 			void Insert(int position, const AnsiChar character);
 			/**
-			 * Fügt die Zeichenkette an der entsprechenden Position im Text ein.
+			 * FÃ¼gt die Zeichenkette an der entsprechenden Position im Text ein.
 			 *
 			 * \param position
 			 * \param text
 			 */
 			void Insert(int position, const AnsiString &text);
 			/**
-			 * Löscht den kompletten Text.
+			 * LÃ¶scht den kompletten Text.
 			 */
 			void Clear();
 			/**
-			 * Löscht das Zeichen an der entsprechenden Stelle.
+			 * LÃ¶scht das Zeichen an der entsprechenden Stelle.
 			 *
-			 * \param index die Stelle ab der gelöscht werden soll
-			 * \param length Anzahl der zu löschenden Zeichen (default: 1)
+			 * \param index die Stelle ab der gelÃ¶scht werden soll
+			 * \param length Anzahl der zu lÃ¶schenden Zeichen (default: 1)
 			 */
 			void Remove(int index, int length = 1);
 			
 			/**
-			 * Ruft die Länge der Zeichenkette ab.
+			 * Ruft die LÃ¤nge der Zeichenkette ab.
 			 *
 			 * \return length
 			 */
@@ -96,19 +96,19 @@ namespace OSHGui
 			 */
 			const AnsiString& GetText() const;
 			/**
-			 * Ruft die Maße der Zeichenkette in Pixel ab.
+			 * Ruft die MaÃŸe der Zeichenkette in Pixel ab.
 			 *
 			 * \return size
 			 */
 			const Drawing::SizeF& GetSize() const;
 			
 			/**
-			 * Berechnet die Maße neu.
+			 * Berechnet die MaÃŸe neu.
 			 */
 			void RefreshSize();
 			
 			/**
-			 * Gibt die Position des Zeichens an der entsprechenden Stelle zurück.
+			 * Gibt die Position des Zeichens an der entsprechenden Stelle zurÃ¼ck.
 			 *
 			 * \param index
 			 * \param trailing linker Rand des Zeichens / rechter Rand des Zeichens
@@ -116,15 +116,15 @@ namespace OSHGui
 			 */
 			Drawing::PointF GetCharacterPosition(int index, bool trailing = false) const;
 			/**
-			 * Gibt die Größe eines Teilstrings zurück.
+			 * Gibt die GrÃ¶ÃŸe eines Teilstrings zurÃ¼ck.
 			 *
 			 * \param index der Startindex
-			 * \param size die Länge der Zeichenkette. -1 = bis zum Ende (default: -1)
-			 * \return die Größe
+			 * \param size die LÃ¤nge der Zeichenkette. -1 = bis zum Ende (default: -1)
+			 * \return die GrÃ¶ÃŸe
 			 */
 			Drawing::SizeF GetStringSize(int index, int size = -1) const;
 			/**
-			 * Gibt den Index des Zeichens zurück, das der Position am nächsten steht.
+			 * Gibt den Index des Zeichens zurÃ¼ck, das der Position am nÃ¤chsten steht.
 			 *
 			 * \param position
 			 * \return index

@@ -21,7 +21,7 @@ namespace OSHGui
 		class RenderQueue;
 
 		/**
-		 * Interface für Zeichenoberflächen.
+		 * Interface fÃ¼r ZeichenoberflÃ¤chen.
 		 */
 		class OSHGUI_EXPORT RenderTarget
 		{
@@ -55,7 +55,7 @@ namespace OSHGui
 			virtual const RectangleF& GetArea() const = 0;
 
 			/**
-			 * Ruft ab, ob das RenderTarget den gezeichneten Inhalt über mehrere Frames hinweg behält (z.B. Zeichnen auf eine Textur)
+			 * Ruft ab, ob das RenderTarget den gezeichneten Inhalt Ã¼ber mehrere Frames hinweg behÃ¤lt (z.B. Zeichnen auf eine Textur)
 			 *
 			 * \return true, falls der Inhalt gecacht wird
 			 */

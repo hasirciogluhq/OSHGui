@@ -107,7 +107,7 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft ab, ob das Zeichen zum ASCII Zeichensatz gehˆrt.
+			 * Ruft ab, ob das Zeichen zum ASCII Zeichensatz geh√∂rt.
 			 *
 			 * \param c
 			 * \return
@@ -187,7 +187,7 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft ab, ob das Zeichen ein Groﬂbuchstabe ist.
+			 * Ruft ab, ob das Zeichen ein Gro√übuchstabe ist.
 			 *
 			 * \param c
 			 * \return

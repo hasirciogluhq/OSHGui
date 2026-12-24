@@ -23,17 +23,17 @@ namespace OSHGui
 		{
 		public:
 			/**
-			 * Erzeugt ein RenderTarget, das den Direct3D8 Viewport für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den Direct3D8 Viewport fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
 			 */
 			Direct3D8ViewportTarget(Direct3D8Renderer &owner);
 
 			/**
-			 * Erzeugt ein RenderTarget, das den angegebenen Bereich für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den angegebenen Bereich fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
-			 * \param area Bereich für Zeichenoperationen
+			 * \param area Bereich fÃ¼r Zeichenoperationen
 			 */
 			Direct3D8ViewportTarget(Direct3D8Renderer &owner, const RectangleF &area);
 

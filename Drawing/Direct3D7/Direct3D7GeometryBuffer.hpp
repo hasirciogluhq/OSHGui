@@ -47,7 +47,7 @@ namespace OSHGui
 
 		protected:
 			/**
-			 * Erledigt das Batch Management bevor neue Geometrie hinzugefügt wird.
+			 * Erledigt das Batch Management bevor neue Geometrie hinzugefÃ¼gt wird.
 			 */
 			void PerformBatchManagement();
 			/**

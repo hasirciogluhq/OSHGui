@@ -18,7 +18,7 @@ namespace OSHGui
 	namespace Misc
 	{
 		/**
-		 * Stellt Fehler dar, die beim Ausführen einer Anwendung auftreten.
+		 * Stellt Fehler dar, die beim AusfÃ¼hren einer Anwendung auftreten.
 		 */
 		class OSHGUI_EXPORT Exception : public std::exception
 		{
@@ -58,7 +58,7 @@ namespace OSHGui
 		};
 	
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn eines der Argumente für eine Methode ungültig ist.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn eines der Argumente fÃ¼r eine Methode ungÃ¼ltig ist.
 		 */
 		class OSHGUI_EXPORT ArgumentException : public Exception
 		{
@@ -79,7 +79,7 @@ namespace OSHGui
 							  Misc::AnsiString message);
 		
 			/**
-			 * Ruft den Namen des Parameters ab, der die Ausnahme auslöste.
+			 * Ruft den Namen des Parameters ab, der die Ausnahme auslÃ¶ste.
 			 *
 			 * \return paramName
 			 */
@@ -90,8 +90,8 @@ namespace OSHGui
 		};
 	
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn ein NULL-Verweis an eine Methode
-		 * übergeben wird, für die dies kein gültiges Argument ist.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn ein NULL-Verweis an eine Methode
+		 * Ã¼bergeben wird, fÃ¼r die dies kein gÃ¼ltiges Argument ist.
 		 */
 		class OSHGUI_EXPORT ArgumentNullException : public ArgumentException
 		{
@@ -113,8 +113,8 @@ namespace OSHGui
 		};
 	
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn der Wert eines Arguments nicht in dem Wertebereich
-		 * liegt, der durch die aufgerufene Methode als zulässig definiert ist.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn der Wert eines Arguments nicht in dem Wertebereich
+		 * liegt, der durch die aufgerufene Methode als zulÃ¤ssig definiert ist.
 		 */
 		class OSHGUI_EXPORT ArgumentOutOfRangeException : public ArgumentException
 		{
@@ -136,8 +136,8 @@ namespace OSHGui
 		};
 	
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn der Aufruf einer Methode
-		 * aufgrund des aktuellen Zustands des Objekts ungültig ist.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn der Aufruf einer Methode
+		 * aufgrund des aktuellen Zustands des Objekts ungÃ¼ltig ist.
 		 */
 		class OSHGUI_EXPORT InvalidOperationException : public Exception
 		{
@@ -151,7 +151,7 @@ namespace OSHGui
 		};
 
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn eine Funktion nicht unterstützt wird.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn eine Funktion nicht unterstÃ¼tzt wird.
 		 */
 		class OSHGUI_EXPORT NotSupportedException : public Exception
 		{
@@ -163,7 +163,7 @@ namespace OSHGui
 		};
 		
 		/**
-		 * Die Ausnahme, die ausgelöst wird, wenn eine Datei nicht gefunden werden konnte.
+		 * Die Ausnahme, die ausgelÃ¶st wird, wenn eine Datei nicht gefunden werden konnte.
 		 */
 		class OSHGUI_EXPORT FileNotFoundException : public Exception
 		{

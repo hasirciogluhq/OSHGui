@@ -33,7 +33,7 @@ namespace OSHGui
 		ScrollBar();
 		
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -69,14 +69,14 @@ namespace OSHGui
 		 */
 		int GetMaximum() const;
 		/**
-		 * Ruft das ScrollEvent für das Steuerelement ab.
+		 * Ruft das ScrollEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return scrollEvent
 		 */
 		ScrollEvent& GetScrollEvent();
 
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein

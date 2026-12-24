@@ -34,7 +34,7 @@ namespace OSHGui
 			void SetClip(const RectangleF &clip);
 
 			/**
-			 * Löscht den Inhalt der Textur.
+			 * LÃ¶scht den Inhalt der Textur.
 			 */
 			void Clear();
 
@@ -42,7 +42,7 @@ namespace OSHGui
 
 			void DrawLine(const Color &color, const PointF &from, const PointF &to);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param origin
@@ -50,21 +50,21 @@ namespace OSHGui
 			 */
 			void DrawRectangle(const Color &color, const PointF &origin, const SizeF &size);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param rectangle
 			 */
 			void DrawRectangle(const Color &color, const RectangleF &rectangle);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param rectangle
 			 */
 			void DrawRectangle(const Color &color, float x, float y, float width, float height);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param origin
@@ -72,21 +72,21 @@ namespace OSHGui
 			 */
 			void FillRectangle(const Color &color, const PointF &origin, const SizeF &size);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param rectangle
 			 */
 			void FillRectangle(const Color &color, const RectangleF &rectangle);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param rectangle
 			 */
 			void FillRectangle(const Color &color, float x, float y, float width, float height);
 			/**
-			 * Füllt die Textur mit einem Farbverlauf.
+			 * FÃ¼llt die Textur mit einem Farbverlauf.
 			 *
 			 * \param colors die Eckfarben
 			 * \param origin
@@ -94,7 +94,7 @@ namespace OSHGui
 			 */
 			void FillRectangleGradient(const ColorRectangle &colors, const PointF &origin, const SizeF &size);
 			/**
-			 * Füllt die Textur mit einem Farbverlauf.
+			 * FÃ¼llt die Textur mit einem Farbverlauf.
 			 *
 			 * \param colors die Eckfarben
 			 * \param origin
@@ -102,7 +102,7 @@ namespace OSHGui
 			 */
 			void FillRectangleGradient(const ColorRectangle &colors, const RectangleF &rectangle);
 			/**
-			 * Füllt die Textur mit einem Farbverlauf.
+			 * FÃ¼llt die Textur mit einem Farbverlauf.
 			 *
 			 * \param colors die Eckfarben
 			 * \param origin
@@ -110,13 +110,13 @@ namespace OSHGui
 			 */
 			void FillRectangleGradient(const ColorRectangle &colors, float x, float y, float width, float height);
 			/**
-			 * Füllt den Bereich mit der Farbe, der zwischen den Ecken des Polygons liegt.
+			 * FÃ¼llt den Bereich mit der Farbe, der zwischen den Ecken des Polygons liegt.
 			 *
 			 * \param vertices
 			 */
 			void FillPolygon(const std::vector<PointF> &vertices, const Color &color);
 			/**
-			 * Füllt einen Kreis.
+			 * FÃ¼llt einen Kreis.
 			 *
 			 * \param color
 			 * \param origin
@@ -124,7 +124,7 @@ namespace OSHGui
 			 */
 			void FillCircle(const Color &color, const PointF &origin, float radius);
 			/**
-			 * Füllt einen Kreis.
+			 * FÃ¼llt einen Kreis.
 			 *
 			 * \param color
 			 * \param x
@@ -133,7 +133,7 @@ namespace OSHGui
 			 */
 			void FillCircle(const Color &color, float x, float y, float radius);
 			/**
-			 * Füllt eine Ellipse mit der entsprechenden Größe um den Mittelpunkt herum.
+			 * FÃ¼llt eine Ellipse mit der entsprechenden GrÃ¶ÃŸe um den Mittelpunkt herum.
 			 *
 			 * \param color
 			 * \param origin

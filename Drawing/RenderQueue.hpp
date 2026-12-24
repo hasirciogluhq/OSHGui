@@ -17,18 +17,18 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Die Klasse repräsentiert eine Queue von GeometryBuffer Objekten zum Zeichnen.
+		 * Die Klasse reprÃ¤sentiert eine Queue von GeometryBuffer Objekten zum Zeichnen.
 		 */
 		class OSHGUI_EXPORT RenderQueue
 		{
 		public:
 			/**
-			 * Zeichnet alle GeometryBuffer Objekte und belässt sie in der Queue.
+			 * Zeichnet alle GeometryBuffer Objekte und belÃ¤sst sie in der Queue.
 			 */
 			void Draw() const;
 
 			/**
-			 * Fügt einen GeometryBuffer zur Queue hinzu.
+			 * FÃ¼gt einen GeometryBuffer zur Queue hinzu.
 			 *
 			 * \param buffer
 			 */

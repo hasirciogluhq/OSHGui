@@ -25,7 +25,7 @@ namespace OSHGui
 		 */
 		Move,
 		/**
-		 * Maustaste wurde gedrückt.
+		 * Maustaste wurde gedrÃ¼ckt.
 		 */
 		Down,
 		/**

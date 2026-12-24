@@ -24,14 +24,14 @@ namespace OSHGui
 			ControlStyle DefaultColor;
 
 			/**
-			 * Legt das Farbschema für eine Control Klasse fest.
+			 * Legt das Farbschema fÃ¼r eine Control Klasse fest.
 			 *
 			 * \param type
 			 * \param style
 			 */
 			void SetControlStyle(ControlType type, ControlStyle &&style);
 			/**
-			 * Ruft das Farbschema für eine Control Klasse ab.
+			 * Ruft das Farbschema fÃ¼r eine Control Klasse ab.
 			 *
 			 * \param controlClass
 			 * \return style

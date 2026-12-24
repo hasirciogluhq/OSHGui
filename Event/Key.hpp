@@ -12,7 +12,7 @@
 namespace OSHGui
 {
 	/**
-	 * Aufz‰hlung der Tastencodes
+	 * Aufz√§hlung der Tastencodes
 	 */
 	enum class Key
 	{

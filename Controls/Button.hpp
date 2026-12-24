@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Stellt ein Schaltflächen-Steuerelement dar.
+	 * Stellt ein SchaltflÃ¤chen-Steuerelement dar.
 	 */
 	class OSHGUI_EXPORT Button : public Control
 	{
@@ -28,19 +28,19 @@ namespace OSHGui
 		Button();
 
 		/**
-		 * Legt fest, ob sich die Größe des Steuerelements automatisch an dessen Inhalt anpasst.
+		 * Legt fest, ob sich die GrÃ¶ÃŸe des Steuerelements automatisch an dessen Inhalt anpasst.
 		 *
 		 * \param autoSize
 		 */
 		virtual void SetAutoSize(bool autoSize) override;
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
 		virtual void SetSize(const Drawing::SizeI &size) override;
 		/**
-		 * Legt den Text fest. Falls autoSize = true, wird die Größe automatisch angepasst.
+		 * Legt den Text fest. Falls autoSize = true, wird die GrÃ¶ÃŸe automatisch angepasst.
 		 *
 		 * \param text
 		 */

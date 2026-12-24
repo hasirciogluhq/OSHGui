@@ -68,7 +68,7 @@ namespace OSHGui
 			virtual void SetVertexDrawMode(VertexDrawMode mode);
 
 			/**
-			 * Legt fest, ob die anschließend hinzugefügten Vertices geclippt werden sollen.
+			 * Legt fest, ob die anschlieÃŸend hinzugefÃ¼gten Vertices geclippt werden sollen.
 			 *
 			 * \param active
 			 */
@@ -89,14 +89,14 @@ namespace OSHGui
 			virtual void SetClippingRegion(const RectangleF &region) = 0;
 
 			/**
-			 * Fügt einen einzelnen Vertex zum GeometryBuffer hinzu.
+			 * FÃ¼gt einen einzelnen Vertex zum GeometryBuffer hinzu.
 			 *
 			 * \param vertex
 			 */
 			virtual void AppendVertex(const Vertex &vertex) = 0;
 
 			/**
-			 * Fügt mehrere Vertices zum GeometryBuffer hinzu.
+			 * FÃ¼gt mehrere Vertices zum GeometryBuffer hinzu.
 			 *
 			 * \param vertices Zeiger auf ein Vertex Array
 			 * \param count Anzahl der Vertices
@@ -109,7 +109,7 @@ namespace OSHGui
 			virtual void Draw() const = 0;
 
 			/**
-			 * Löscht alle gespeicherten Vertices aus dem GeometryBuffer.
+			 * LÃ¶scht alle gespeicherten Vertices aus dem GeometryBuffer.
 			 */
 			virtual void Reset() = 0;
 

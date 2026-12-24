@@ -56,7 +56,7 @@ namespace OSHGui
 		/**
 		 * Ruft den angegebenen Cursor ab.
 		 *
-		 * \param cursorType der gewünschte Cursor
+		 * \param cursorType der gewÃ¼nschte Cursor
 		 * \return cursor
 		 */
 		static const std::shared_ptr<Cursor>& Get(CursorType cursorType);

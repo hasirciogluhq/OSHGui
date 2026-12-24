@@ -15,7 +15,7 @@
 namespace OSHGui
 {
 	/**
-	 * Stellt Daten für MouseEvents bereit.
+	 * Stellt Daten fÃ¼r MouseEvents bereit.
 	 */
 	class OSHGUI_EXPORT MouseEventArgs
 	{

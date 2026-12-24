@@ -41,9 +41,9 @@ namespace OSHGui
 			GLuint GetOpenGLTexture() const;
 
 			/**
-			 * Legt die ungepaddete Originalgröße der Texturdaten fest.
+			 * Legt die ungepaddete OriginalgrÃ¶ÃŸe der Texturdaten fest.
 			 * 
-			 * \param size Originalgröße
+			 * \param size OriginalgrÃ¶ÃŸe
 			 */
 			void SetOriginalDataSize(const SizeF& size);
 
@@ -83,10 +83,10 @@ namespace OSHGui
 			 */
 			OpenGLTexture(OpenGLRenderer &owner, const Misc::AnsiString &path);
 			/**
-			 * Erstellt eine leere Textur mit der entsprechenden Größe.
+			 * Erstellt eine leere Textur mit der entsprechenden GrÃ¶ÃŸe.
 			 *
 			 * \param owner Renderer Objekt, das die Textur erstellt hat
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 */
 			OpenGLTexture(OpenGLRenderer &owner, const SizeF &size);
 
@@ -105,7 +105,7 @@ namespace OSHGui
 			void SetTextureSizeInternal(const SizeF &size);
 			
 			/**
-			 * Aktuallisiert die Skalierungswerte für die Pixel-Texel Berechnungen.
+			 * Aktuallisiert die Skalierungswerte fÃ¼r die Pixel-Texel Berechnungen.
 			 */
 			void UpdateCachedScaleValues();
 

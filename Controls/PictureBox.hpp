@@ -40,13 +40,13 @@ namespace OSHGui
 		 */
 		Drawing::ImagePtr& GetImage();
 		/**
-		 * Legt fest, ob das Bild gestrecht wird, wenn es kleiner ist, wie die Größe der PictureBox.
+		 * Legt fest, ob das Bild gestrecht wird, wenn es kleiner ist, wie die GrÃ¶ÃŸe der PictureBox.
 		 *
 		 * \param strech
 		 */
 		void SetStretch(bool strech);
 		/**
-		 * Ruft ab, ob das Bild gestrecht wird, wenn es kleiner ist, wie die Größe der PictureBox.
+		 * Ruft ab, ob das Bild gestrecht wird, wenn es kleiner ist, wie die GrÃ¶ÃŸe der PictureBox.
 		 *
 		 * \return strech
 		 */

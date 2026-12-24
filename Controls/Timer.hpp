@@ -21,7 +21,7 @@ namespace OSHGui
 
 	/**
 	 * Implementiert einen Zeitgeber, der ein Ereignis in benutzerdefinierten
-	 * Intervallen auslöst.
+	 * Intervallen auslÃ¶st.
 	 */
 	class OSHGUI_EXPORT Timer : public Control
 	{
@@ -50,7 +50,7 @@ namespace OSHGui
 		 */
 		int GetInterval() const;
 		/**
-		 * Ruft das TickEvent für das Steuerelement ab.
+		 * Ruft das TickEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return tickEvent
 		 */
@@ -61,11 +61,11 @@ namespace OSHGui
 		 */
 		void Start();
 		/**
-		 * Hält den Timer an. Equivalent zu SetEnabled(false);
+		 * HÃ¤lt den Timer an. Equivalent zu SetEnabled(false);
 		 */
 		void Stop();
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein

@@ -41,17 +41,17 @@ namespace OSHGui
 			 */
 			Direct3D9ExTexture(Direct3D9ExRenderer &owner, const Misc::AnsiString &path);
 			/**
-			 * Erstellt eine leere Textur mit der entsprechenden Größe.
+			 * Erstellt eine leere Textur mit der entsprechenden GrÃ¶ÃŸe.
 			 *
 			 * \param owner Renderer Objekt, das die Textur erstellt hat
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 */
 			Direct3D9ExTexture(Direct3D9ExRenderer &owner, const SizeF &size);
 
 			/**
 			 * Erzeugt intern die verwendete Textur.
 			 *
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 * \param format D3DFORMAT der Textur
 			 */
 			virtual void CreateDirect3D9Texture(const SizeF &size, D3DFORMAT format) override;

@@ -18,7 +18,7 @@ namespace OSHGui
 	{
 	public:
 		/**
-		 * Prüft, ob sich der Punkt test innerhalb des von location und size aufgespannten Rechtecks liegt.
+		 * PrÃ¼ft, ob sich der Punkt test innerhalb des von location und size aufgespannten Rechtecks liegt.
 		 *
 		 * \param location
 		 * \param size

@@ -35,7 +35,7 @@ namespace OSHGui
 			void SetMouseClipArea(const Drawing::RectangleI &area);
 
 			/**
-			 * Ruft den Status der Ger‰te ab und erzeugt Eingabe Nachrichten.
+			 * Ruft den Status der Ger√§te ab und erzeugt Eingabe Nachrichten.
 			 *
 			 * \param message
 			 */

@@ -23,46 +23,46 @@ namespace OSHGui
 	typedef EventHandler<void(Control*, bool &canClose)> FormClosingEventHandler;
 
 	/**
-	 * Gibt Bezeichner an, die den Rückgabewert eines Dialogfelds angeben.
+	 * Gibt Bezeichner an, die den RÃ¼ckgabewert eines Dialogfelds angeben.
 	 */
 	enum class DialogResult
 	{
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Nothing.
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Nothing.
 		 */
 		None,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist OK (üblicherweise von der Schaltfläche OK gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist OK (Ã¼blicherweise von der SchaltflÃ¤che OK gesendet).
 		 */
 		OK,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Cancel (üblicherweise von der Schaltfläche Abbrechen gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Cancel (Ã¼blicherweise von der SchaltflÃ¤che Abbrechen gesendet).
 		 */
 		Cancel,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Abort (üblicherweise von der Schaltfläche Abbrechen gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Abort (Ã¼blicherweise von der SchaltflÃ¤che Abbrechen gesendet).
 		 */
 		Abort,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Retry (üblicherweise von der Schaltfläche Wiederholen gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Retry (Ã¼blicherweise von der SchaltflÃ¤che Wiederholen gesendet).
 		 */
 		Retry,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Ignore (üblicherweise von der Schaltfläche Ignorieren gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Ignore (Ã¼blicherweise von der SchaltflÃ¤che Ignorieren gesendet).
 		 */
 		Ignore,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist Yes (üblicherweise von der Schaltfläche Ja gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist Yes (Ã¼blicherweise von der SchaltflÃ¤che Ja gesendet).
 		 */
 		Yes,
 		/**
-		 * Der Rückgabewert des Dialogfelds ist No (üblicherweise von der Schaltfläche Nein gesendet).
+		 * Der RÃ¼ckgabewert des Dialogfelds ist No (Ã¼blicherweise von der SchaltflÃ¤che Nein gesendet).
 		 */
 		No
 	};
 
 	/**
-	 * Stellt ein Fenster dar, das die Benutzeroberfläche bildet.
+	 * Stellt ein Fenster dar, das die BenutzeroberflÃ¤che bildet.
 	 */
 	class OSHGUI_EXPORT Form : public Control
 	{
@@ -83,7 +83,7 @@ namespace OSHGui
 		 */
 		bool IsModal() const;
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -95,7 +95,7 @@ namespace OSHGui
 		 */
 		void SetText(const Misc::AnsiString &text);
 		/**
-		 * Gibt den Text zurück.
+		 * Gibt den Text zurÃ¼ck.
 		 *
 		 * \return der Text
 		 */
@@ -107,19 +107,19 @@ namespace OSHGui
 		 */
 		virtual void SetForeColor(const Drawing::Color &color) override;
 		/**
-		 * Gibt eine Liste der untergeordneten Steuerelemente zurück.
+		 * Gibt eine Liste der untergeordneten Steuerelemente zurÃ¼ck.
 		 *
 		 * \return parent
 		 */
 		virtual const std::deque<Control*>& GetControls() const override;
 		/**
-		 * Legt das DialogResult für das Fenster fest.
+		 * Legt das DialogResult fÃ¼r das Fenster fest.
 		 *
 		 * \param result
 		 */
 		void SetDialogResult(DialogResult result);
 		/**
-		 * Ruft das DialogResult für das Fenster ab.
+		 * Ruft das DialogResult fÃ¼r das Fenster ab.
 		 *
 		 * \return dialogResult
 		 */
@@ -147,11 +147,11 @@ namespace OSHGui
 		 * Zeigt die Form modal an.
 		 *
 		 * \param instance die aktuelle Instanz dieser Form
-		 * \param closeFunction diese Funktion wird ausgeführt, wenn die Form geschlossen wird (kann 0 sein)
+		 * \param closeFunction diese Funktion wird ausgefÃ¼hrt, wenn die Form geschlossen wird (kann 0 sein)
 		 */
 		void ShowDialog(const std::shared_ptr<Form> &instance, const std::function<void()> &closeFunction);
 		/**
-		 * Schließt die Form.
+		 * SchlieÃŸt die Form.
 		 */
 		void Close();
 

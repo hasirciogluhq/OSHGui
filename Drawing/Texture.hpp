@@ -22,13 +22,13 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Die abstrakte Klasse repräsentiert eine Textur und wird durch den Renderer erstellt.
+		 * Die abstrakte Klasse reprÃ¤sentiert eine Textur und wird durch den Renderer erstellt.
 		 */
 		class OSHGUI_EXPORT Texture
 		{
 		public:
 			/**
-			 * Auflistung der möglichen PixelFormate.
+			 * Auflistung der mÃ¶glichen PixelFormate.
 			 */
 			enum class PixelFormat
 			{
@@ -53,16 +53,16 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft die (eventuell gepaddete) Größe der Textur in Pixeln ab.
+			 * Ruft die (eventuell gepaddete) GrÃ¶ÃŸe der Textur in Pixeln ab.
 			 *
-			 * \return Größe der Textur
+			 * \return GrÃ¶ÃŸe der Textur
 			 */
 			virtual const SizeF& GetSize() const = 0;
 
 			/**
-			 * Ruft die Originalgröße der Daten der Textur ab, mit denen sie erstellt wurde.
+			 * Ruft die OriginalgrÃ¶ÃŸe der Daten der Textur ab, mit denen sie erstellt wurde.
 			 *
-			 * \return Originalgröße der Textur
+			 * \return OriginalgrÃ¶ÃŸe der Textur
 			 */
 			virtual const SizeF& GetOriginalDataSize() const = 0;
 
@@ -74,26 +74,26 @@ namespace OSHGui
 			virtual const std::pair<float, float>& GetTexelScaling() const = 0;
 
 			/**
-			 * Lädt die Textur aus einer Datei.
+			 * LÃ¤dt die Textur aus einer Datei.
 			 *
 			 * \param path Pfad zur Datei
 			 */
 			virtual void LoadFromFile(const Misc::AnsiString &path) = 0;
 
 			/**
-			 * Lädt die Textur aus dem Speicher. Die Daten im Buffer müssen im angegebenen Pixelformat vorliegen.
+			 * LÃ¤dt die Textur aus dem Speicher. Die Daten im Buffer mÃ¼ssen im angegebenen Pixelformat vorliegen.
 			 *
 			 * \param buffer
-			 * \param size die Größe des Bildes
+			 * \param size die GrÃ¶ÃŸe des Bildes
 			 * \param format
 			 */
 			virtual void LoadFromMemory(const void *buffer, const SizeF &size, PixelFormat format) = 0;
 
 			/**
-			 * Prüft, ob Texturen im angegebenen Format erstellt werden können.
+			 * PrÃ¼ft, ob Texturen im angegebenen Format erstellt werden kÃ¶nnen.
 			 *
 			 * \param format das PixelFormat
-			 * \return true falls das Format unterstützt wird
+			 * \return true falls das Format unterstÃ¼tzt wird
 			 */
 			virtual bool IsPixelFormatSupported(const PixelFormat format) const = 0;
 		};

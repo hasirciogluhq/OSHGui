@@ -23,17 +23,17 @@ namespace OSHGui
 		{
 		public:
 			/**
-			 * Erzeugt ein RenderTarget, das den OpenGL Viewport für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den OpenGL Viewport fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
 			 */
 			OpenGLViewportTarget(OpenGLRenderer &owner);
 
 			/**
-			 * Erzeugt ein RenderTarget, das den angegebenen Bereich für Zeichenoperationen verwendet.
+			 * Erzeugt ein RenderTarget, das den angegebenen Bereich fÃ¼r Zeichenoperationen verwendet.
 			 *
 			 * \param owner Renderer Objekt, das das RenderTarget erstellt hat
-			 * \param area Bereich für Zeichenoperationen
+			 * \param area Bereich fÃ¼r Zeichenoperationen
 			 */
 			OpenGLViewportTarget(OpenGLRenderer &owner, const RectangleF &area);
 

@@ -16,7 +16,7 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Spezielles RenderTarget, das ein Interface für ein TextureTarget bereitstellt.
+		 * Spezielles RenderTarget, das ein Interface fÃ¼r ein TextureTarget bereitstellt.
 		 */
 		class OSHGUI_EXPORT TextureTarget : public RenderTarget
 		{
@@ -29,16 +29,16 @@ namespace OSHGui
 			virtual TexturePtr GetTexture() const = 0;
 
 			/**
-			 * Legt die Größe des Zeichenbereichs fest.
+			 * Legt die GrÃ¶ÃŸe des Zeichenbereichs fest.
 			 *
-			 * \param size Größe des Zeichenbereichs
+			 * \param size GrÃ¶ÃŸe des Zeichenbereichs
 			 */
 			virtual void DeclareRenderSize(const SizeF& size) = 0;
 
 			virtual bool IsRenderingInverted() const = 0;
 
 			/**
-			 * Löscht den Inhalt der verwendeten Textur.
+			 * LÃ¶scht den Inhalt der verwendeten Textur.
 			 */
 			virtual void Clear() = 0;
 		};

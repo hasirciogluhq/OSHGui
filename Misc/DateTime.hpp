@@ -114,11 +114,11 @@ namespace OSHGui
 
 		public:
 			/**
-			 * Stellt den kleinstmöglichen Wert von DateTime dar.
+			 * Stellt den kleinstmÃ¶glichen Wert von DateTime dar.
 			 */
 			static const DateTime MinValue;
 			/**
-			 * Stellt den größtmöglichen Wert von DateTime dar.
+			 * Stellt den grÃ¶ÃŸtmÃ¶glichen Wert von DateTime dar.
 			 */
 			static const DateTime MaxValue;
 
@@ -144,15 +144,15 @@ namespace OSHGui
 			/**
 			 * Initialisiert eine neue Instanz der DateTime-Struktur mit der angegebenen Anzahl an Ticks.
 			 *
-			 * \param ticks Eine in der Einheit 100 Nanosekunden ausgedrückte Datums- und Uhrzeitangabe
+			 * \param ticks Eine in der Einheit 100 Nanosekunden ausgedrÃ¼ckte Datums- und Uhrzeitangabe
 			 */
 			DateTime(long long ticks);
 			/**
 			 * Initialisiert eine neue Instanz der DateTime-Struktur mit der angegebenen Anzahl an Ticks
 			 * und koordinierter Weltzeit (UTC) oder lokaler Zeit.
 			 *
-			 * \param ticks Eine in der Einheit 100 Nanosekunden ausgedrückte Datums- und Uhrzeitangabe
-			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthält
+			 * \param ticks Eine in der Einheit 100 Nanosekunden ausgedrÃ¼ckte Datums- und Uhrzeitangabe
+			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthÃ¤lt
 			 */
 			DateTime(long long ticks, DateTimeKind kind);
 			/**
@@ -184,7 +184,7 @@ namespace OSHGui
 			 * \param hour die Stunden (0 bis 23)
 			 * \param minute die Minuten (0 bis 59)
 			 * \param second die Sekunden (0 bis 59)
-			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthält
+			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthÃ¤lt
 			 */
 			DateTime(int year, int month, int day, int hour, int minute, int second, DateTimeKind kind);
 			/**
@@ -211,7 +211,7 @@ namespace OSHGui
 			 * \param minute die Minuten (0 bis 59)
 			 * \param second die Sekunden (0 bis 59)
 			 * \param millisecond die Millisekunden (0 bis 999)
-			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthält
+			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthÃ¤lt
 			 */
 			DateTime(int year, int month, int day, int hour, int minute, int second, int millisecond, DateTimeKind kind);
 			
@@ -222,7 +222,7 @@ namespace OSHGui
 			 */
 			DateTime GetDate() const;
 			/**
-			 * Ruft die Uhrzeit für diese Instanz ab.
+			 * Ruft die Uhrzeit fÃ¼r diese Instanz ab.
 			 *
 			 * \return die Uhrzeit
 			 */
@@ -258,25 +258,25 @@ namespace OSHGui
 			 */
 			int GetDayOfYear() const;
 			/**
-			 * Ruft die Komponente für die Stunden des Datums ab, das durch diese Instanz dargestellt wird.
+			 * Ruft die Komponente fÃ¼r die Stunden des Datums ab, das durch diese Instanz dargestellt wird.
 			 *
 			 * \return die Stunden
 			 */
 			int GetHour() const;
 			/**
-			 * Ruft die Komponente für die Minuten des Datums ab, das durch diese Instanz dargestellt wird.
+			 * Ruft die Komponente fÃ¼r die Minuten des Datums ab, das durch diese Instanz dargestellt wird.
 			 *
 			 * \return die Minuten
 			 */
 			int GetMinute() const;
 			/**
-			 * Ruft die Komponente für die Sekunden des Datums ab, das durch diese Instanz dargestellt wird.
+			 * Ruft die Komponente fÃ¼r die Sekunden des Datums ab, das durch diese Instanz dargestellt wird.
 			 *
 			 * \return die Sekunden
 			 */
 			int GetSecond() const;
 			/**
-			 * Ruft die Komponente für die Millisekunden des Datums ab, das durch diese Instanz dargestellt wird.
+			 * Ruft die Komponente fÃ¼r die Millisekunden des Datums ab, das durch diese Instanz dargestellt wird.
 			 *
 			 * \return die Millisekunden
 			 */
@@ -325,56 +325,56 @@ namespace OSHGui
 			 */
 			DateTime Add(TimeSpan value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Jahren zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Jahren zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Anzahl von Jahren. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddYears(int value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Monaten zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Monaten zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param months eine Anzahl von Monaten. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddMonths(int months) const;
 			/**
-			 * Addiert die angegebene Anzahl von Tagen zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Tagen zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Zahl, die aus ganzen Tagen und dem Bruchteil eines Tages besteht. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddDays(double value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Stunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Stunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Zahl, die aus ganzen Stunden und dem Bruchteil einer Stunde besteht. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddHours(double value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Minuten zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Minuten zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Zahl, die aus ganzen Minuten und dem Bruchteil einer Minute besteht. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddMinutes(double value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Sekunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Sekunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Zahl, die aus ganzen Sekunden und dem Bruchteil einer Sekunde besteht. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddSeconds(double value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Millisekunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Millisekunden zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Zahl, die aus ganzen Millisekunden und dem Bruchteil einer Millisekunde besteht. value kann negativ sein.
 			 * \return eine DateTime-Struktur
 			 */
 			DateTime AddMilliseconds(double value) const;
 			/**
-			 * Addiert die angegebene Anzahl von Ticks zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurück.
+			 * Addiert die angegebene Anzahl von Ticks zum Wert dieser Instanz und gibt die neue DateTime-Struktur zurÃ¼ck.
 			 *
 			 * \param value eine Anzahl von 100-Nanosekunden-Ticks. value kann negativ sein.
 			 * \return eine DateTime-Struktur
@@ -406,7 +406,7 @@ namespace OSHGui
 			 * DateTimeKind-Wert in Ortszeit, koordinierter Weltzeit (UTC) oder keinem von beidem angegeben ist.
 			 *
 			 * \param value die DateTime-Struktur
-			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthält
+			 * \param kind Einer der DateTimeKind-Werte, der angibt, ob ticks eine lokale Zeit, UTC angibt oder keine Angabe enthÃ¤lt
 			 * \return die neue DateTime-Struktur
 			 */
 			static DateTime SpecifyKind(DateTime value, DateTimeKind kind);
@@ -427,35 +427,35 @@ namespace OSHGui
 			static long long GetTimezoneOffset();
 
 			/**
-			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurück.
+			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurÃ¼ck.
 			 * Format: d.m.Y H:i:s => 23.04.2011 02:23:48
 			 *
 			 * \return die Zeichenfolgendarstellung
 			 */
 			AnsiString ToString() const;
 			/**
-			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurück.
+			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurÃ¼ck.
 			 * Format: l, d. F Y => Saturday, 23. April 2011
 			 *
 			 * \return die Zeichenfolgendarstellung
 			 */
 			AnsiString ToLongDateString() const;
 			/**
-			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurück.
+			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurÃ¼ck.
 			 * Format: H:i:s => 02:23:48
 			 *
 			 * \return die Zeichenfolgendarstellung
 			 */
 			AnsiString ToLongTimeString() const;
 			/**
-			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurück.
+			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurÃ¼ck.
 			 * Format: d.m.Y => 23.04.2011
 			 *
 			 * \return die Zeichenfolgendarstellung
 			 */
 			AnsiString ToShortDateString() const;
 			/**
-			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurück.
+			 * Gibt eine Zeichenfolgendarstellung des DateTime-Objekts zurÃ¼ck.
 			 * Format: H:i => 02:23
 			 *
 			 * \return die Zeichenfolgendarstellung

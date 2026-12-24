@@ -30,13 +30,13 @@ namespace OSHGui
 		TabPage();
 		
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
 		virtual void SetSize(const Drawing::SizeI &size) override;
 		/**
-		 * Legt das übergeordnete Steuerelement fest.
+		 * Legt das Ã¼bergeordnete Steuerelement fest.
 		 * Kann nur ein TabControl sein!
 		 *
 		 * \param parent
@@ -55,14 +55,14 @@ namespace OSHGui
 		 */
 		const Misc::AnsiString& GetText() const;
 		/**
-		 * Gibt eine Liste der untergeordneten Steuerelemente zurück.
+		 * Gibt eine Liste der untergeordneten Steuerelemente zurÃ¼ck.
 		 *
 		 * \return parent
 		 */
 		virtual const std::deque<Control*>& GetControls() const override;
 
 		/**
-		 * Fügt ein untergeordnetes Steuerelement hinzu.
+		 * FÃ¼gt ein untergeordnetes Steuerelement hinzu.
 		 *
 		 * \param control
 		 */

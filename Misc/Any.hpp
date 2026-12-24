@@ -78,7 +78,7 @@ namespace OSHGui
 			}
 
 			/**
-			 * Erzeugt ein Any-Objekt, das das angegebene Objekt enthält.
+			 * Erzeugt ein Any-Objekt, das das angegebene Objekt enthÃ¤lt.
 			 *
 			 * \param obj
 			 */
@@ -91,7 +91,7 @@ namespace OSHGui
 			}
 			
 			/**
-			 * Dieser Operator erlaubt per if (!any) { any ist leer } zu prüfen, ob das Any-Objekt leer ist.
+			 * Dieser Operator erlaubt per if (!any) { any ist leer } zu prÃ¼fen, ob das Any-Objekt leer ist.
 			 */
 			operator bool() const
 			{
@@ -100,7 +100,7 @@ namespace OSHGui
 
 			/**
 			 * Castet ein Any-Objekt zu dem in ihm befindlichen Datentyp. Falls ein falscher Datentyp angegeben wird,
-			 * wird eine Exception ausgelöst.
+			 * wird eine Exception ausgelÃ¶st.
 			 *
 			 * \return das aufgenommene Objekt
 			 */

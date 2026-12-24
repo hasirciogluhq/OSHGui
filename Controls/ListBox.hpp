@@ -17,7 +17,7 @@ namespace OSHGui
 	class ListItem;
 
 	/**
-	 * Tritt ein, wenn sich der Wert der SelectedIndex-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der SelectedIndex-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*)> SelectedIndexChangedEvent;
 	typedef EventHandler<void(Control*)> SelectedIndexChangedEventHandler;
@@ -37,7 +37,7 @@ namespace OSHGui
 		virtual ~ListBox();
 		
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -49,74 +49,74 @@ namespace OSHGui
 		 */
 		virtual void SetFont(const Drawing::FontPtr &font) override;
 		/**
-		 * Legt fest, ob die ListBox automatisch zum Element scrollen soll, wenn es hinzugefügt wird.
+		 * Legt fest, ob die ListBox automatisch zum Element scrollen soll, wenn es hinzugefÃ¼gt wird.
 		 *
 		 * \param autoScrollEnabled
 		 */
 		void SetAutoScrollEnabled(bool autoScrollEnabled);
 		/**
-		 * Ruft ab, ob die ListBox automatisch zum Element scrollen soll, wenn es hinzugefügt wird.
+		 * Ruft ab, ob die ListBox automatisch zum Element scrollen soll, wenn es hinzugefÃ¼gt wird.
 		 *
 		 * \return autoScrollEnabled
 		 */
 		bool GetAutoScrollEnabled() const;
 		/**
-		 * Gibt das Item an der Stelle index zurück.
+		 * Gibt das Item an der Stelle index zurÃ¼ck.
 		 *
 		 * \param index
 		 * \return das Item
 		 */
 		ListItem* GetItem(int index) const;
 		/**
-		 * Legt den ausgewählten Index fest.
+		 * Legt den ausgewÃ¤hlten Index fest.
 		 *
 		 * \param index
 		 */
 		void SetSelectedIndex(int index);
 		/**
-		 * Gibt den ausgewählten Index zurück.
+		 * Gibt den ausgewÃ¤hlten Index zurÃ¼ck.
 		 *
-		 * \return der ausgewählte Index
+		 * \return der ausgewÃ¤hlte Index
 		 */
 		int GetSelectedIndex() const;
 		/**
-		 * Legt das ausgewählte Item fest.
+		 * Legt das ausgewÃ¤hlte Item fest.
 		 *
 		 * \param item
 		 */
 		void SetSelectedItem(const Misc::AnsiString &item);
 		/**
-		 * Ruft das ausgewählte Item ab.
+		 * Ruft das ausgewÃ¤hlte Item ab.
 		 *
 		 * \return das Item
 		 */
 		ListItem* GetSelectedItem() const;
 		/**
-		 * Gibt die Anzahl der Items zurück.
+		 * Gibt die Anzahl der Items zurÃ¼ck.
 		 *
 		 * \return Anzahl der Items
 		 */
 		int GetItemsCount() const;
 		/**
-		 * Ruft das SelectedIndexEvent für das Steuerelement ab.
+		 * Ruft das SelectedIndexEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return selectedIndexEvent
 		 */
 		SelectedIndexChangedEvent& GetSelectedIndexChangedEvent();
 		/**
-		 * Erweitert die Größe damit die angegebene Anzahl an Items sichtbar ist.
+		 * Erweitert die GrÃ¶ÃŸe damit die angegebene Anzahl an Items sichtbar ist.
 		 */
 		void ExpandSizeToShowItems(int count);
 
 		/**
-		 * Fügt ein neues Item hinzu.
+		 * FÃ¼gt ein neues Item hinzu.
 		 *
 		 * \param text der Text des Items
 		 */
 		void AddItem(const Misc::AnsiString &text);
 		void AddItem(ListItem *item);
 		/**
-		 * Fügt ein neues Item am gewählten Index hinzu.
+		 * FÃ¼gt ein neues Item am gewÃ¤hlten Index hinzu.
 		 *
 		 * \param index
 		 * \param text der Text des Items
@@ -124,18 +124,18 @@ namespace OSHGui
 		void InsertItem(int index, const Misc::AnsiString &text);
 		void InsertItem(int index, ListItem *item);
 		/**
-		 * Löscht das Item am gewählten Index.
+		 * LÃ¶scht das Item am gewÃ¤hlten Index.
 		 *
 		 * \param index
 		 */
 		void RemoveItem(int index);
 		/**
-		 * Löscht alle Items.
+		 * LÃ¶scht alle Items.
 		 */
 		void Clear();
 
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein

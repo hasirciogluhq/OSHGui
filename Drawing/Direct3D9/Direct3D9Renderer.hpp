@@ -52,20 +52,20 @@ namespace OSHGui
 			LPDIRECT3DDEVICE9 GetDevice() const;
 
 			/**
-			 * Prüft, ob nicht-quadratische Texturgrößen unterstützt werden.
+			 * PrÃ¼ft, ob nicht-quadratische TexturgrÃ¶ÃŸen unterstÃ¼tzt werden.
 			 */
 			bool SupportsNonSquareTexture();
 
 			/**
-			 * Prüft, ob nicht-2^x Texturgrößen unterstützt werden.
+			 * PrÃ¼ft, ob nicht-2^x TexturgrÃ¶ÃŸen unterstÃ¼tzt werden.
 			 */
 			bool SupportsNPOTTextures();
 
 			/**
-			 * Rechnet die Größe in eine unterstützt Größe um.
+			 * Rechnet die GrÃ¶ÃŸe in eine unterstÃ¼tzt GrÃ¶ÃŸe um.
 			 *
 			 * \param size
-			 * \return umgewandelte Größe
+			 * \return umgewandelte GrÃ¶ÃŸe
 			 * \sa SupportsNonSquareTexture(), SupportsNPOTTextures()
 			 */
 			SizeF GetAdjustedSize(const SizeF &size);
@@ -89,21 +89,21 @@ namespace OSHGui
 
 		private:
 			/**
-			 * Ruft die Größe des Viewport ab.
+			 * Ruft die GrÃ¶ÃŸe des Viewport ab.
 			 *
-			 * \return Größe des Viewport
+			 * \return GrÃ¶ÃŸe des Viewport
 			 */
 			SizeF GetViewportSize();
 			/**
-			 * Berechnet die nächste Zweierpotenz, falss \a size keine Zweierpotenz ist.
+			 * Berechnet die nÃ¤chste Zweierpotenz, falss \a size keine Zweierpotenz ist.
 			 *
 			 * \param size
-			 * \return nächste Zweierpotenz
+			 * \return nÃ¤chste Zweierpotenz
 			 */
 			float GetSizeNextPOT(float size) const;
 
 			/**
-			 * Entfernt ungültige Referenzen zu Objekten, für die ein Reset ausgeführt werden muss.
+			 * Entfernt ungÃ¼ltige Referenzen zu Objekten, fÃ¼r die ein Reset ausgefÃ¼hrt werden muss.
 			 */
 			void RemoveWeakReferences();
 

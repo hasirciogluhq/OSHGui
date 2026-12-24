@@ -18,7 +18,7 @@
 namespace OSHGui
 {
 	/**
-	 * Event für Funktionen mit einem Parameter.
+	 * Event fÃ¼r Funktionen mit einem Parameter.
 	 */
 	template<typename Signature>
 	class OSHGUI_EXPORT Event

@@ -33,31 +33,31 @@ namespace OSHGui
 		TrackBar();
 
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
 		virtual void SetSize(const Drawing::SizeI &size) override;
 		/**
-		 * Legt den minimalen Wert für die Schiebereglerposition auf der TrackBar fest.
+		 * Legt den minimalen Wert fÃ¼r die Schiebereglerposition auf der TrackBar fest.
 		 *
 		 * \param minimum
 		 */
 		void SetMinimum(int minimum);
 		/**
-		 * Ruft den minimalen Wert für die Schiebereglerposition auf der TrackBar ab.
+		 * Ruft den minimalen Wert fÃ¼r die Schiebereglerposition auf der TrackBar ab.
 		 *
 		 * \return minimum
 		 */
 		int GetMinimum() const;
 		/**
-		 * Legt den maximalen Wert für die Schiebereglerposition auf der TrackBar fest.
+		 * Legt den maximalen Wert fÃ¼r die Schiebereglerposition auf der TrackBar fest.
 		 *
 		 * \param maximum
 		 */
 		void SetMaximum(int maximum);
 		/**
-		 * Ruft den maximalen Wert für die Schiebereglerposition auf der TrackBar ab.
+		 * Ruft den maximalen Wert fÃ¼r die Schiebereglerposition auf der TrackBar ab.
 		 *
 		 * \return maximum
 		 */
@@ -87,7 +87,7 @@ namespace OSHGui
 		 */
 		int GetValue() const;
 		/**
-		 * Ruft das ValueChangedEvent für das Steuerelement ab.
+		 * Ruft das ValueChangedEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return valueChangedEvent
 		 */

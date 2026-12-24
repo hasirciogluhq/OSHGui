@@ -12,7 +12,7 @@
 namespace OSHGui
 {
 	/**
-	 * Gibt Konstanten an, die definieren, welche Maustaste gedrückt wurde.
+	 * Gibt Konstanten an, die definieren, welche Maustaste gedrÃ¼ckt wurde.
 	 */
 	enum class MouseButton
 	{

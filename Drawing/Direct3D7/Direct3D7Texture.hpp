@@ -41,9 +41,9 @@ namespace OSHGui
 			LPDIRECTDRAWSURFACE7 GetDirect3D7Texture() const;
 
 			/**
-			 * Legt die ungepaddete Originalgröße der Texturdaten fest.
+			 * Legt die ungepaddete OriginalgrÃ¶ÃŸe der Texturdaten fest.
 			 * 
-			 * \param size Originalgröße
+			 * \param size OriginalgrÃ¶ÃŸe
 			 */
 			void SetOriginalDataSize(const SizeF& size);
 
@@ -83,17 +83,17 @@ namespace OSHGui
 			 */
 			Direct3D7Texture(Direct3D7Renderer &owner, const Misc::AnsiString &path);
 			/**
-			 * Erstellt eine leere Textur mit der entsprechenden Größe.
+			 * Erstellt eine leere Textur mit der entsprechenden GrÃ¶ÃŸe.
 			 *
 			 * \param owner Renderer Objekt, das die Textur erstellt hat
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 */
 			Direct3D7Texture(Direct3D7Renderer &owner, const SizeF &size);
 
 			/**
 			 * Erzeugt intern die verwendete Textur.
 			 *
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 * \param format D3DFORMAT der Textur
 			 */
 			void CreateDirect3D7Texture(const SizeF &size);
@@ -103,11 +103,11 @@ namespace OSHGui
 			void CleanupDirect3D7Texture();
 			
 			/**
-			 * Aktuallisiert die Skalierungswerte für die Pixel-Texel Berechnungen.
+			 * Aktuallisiert die Skalierungswerte fÃ¼r die Pixel-Texel Berechnungen.
 			 */
 			void UpdateCachedScaleValues();
 			/**
-			 * Aktuallisiert die Größe der Textur.
+			 * Aktuallisiert die GrÃ¶ÃŸe der Textur.
 			 */
 			void UpdateTextureSize();
 

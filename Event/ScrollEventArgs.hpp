@@ -12,7 +12,7 @@
 namespace OSHGui
 {
 	/**
-	 * Stellt Daten für das ScrollEvent bereit.
+	 * Stellt Daten fÃ¼r das ScrollEvent bereit.
 	 */
 	class OSHGUI_EXPORT ScrollEventArgs
 	{

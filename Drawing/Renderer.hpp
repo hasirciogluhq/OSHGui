@@ -56,7 +56,7 @@ namespace OSHGui
 			/**
 			 * Erzeugt ein neues TextureTarget zum Cachen von Zeichnungen.
 			 *
-			 * \return TextureTarget oder nullptr, falls nicht unterstützt
+			 * \return TextureTarget oder nullptr, falls nicht unterstÃ¼tzt
 			 */
 			virtual TextureTargetPtr CreateTextureTarget() = 0;
 
@@ -68,7 +68,7 @@ namespace OSHGui
 			virtual TexturePtr CreateTexture() = 0;
 
 			/**
-			 * Lädt eine Textur aus der angegebenen Datei.
+			 * LÃ¤dt eine Textur aus der angegebenen Datei.
 			 *
 			 * \param path Pfad zur Datei
 			 * \return Textur mit dem Inhalt der Datei
@@ -76,7 +76,7 @@ namespace OSHGui
 			virtual TexturePtr CreateTexture(const Misc::AnsiString &path) = 0;
 
 			/**
-			 * Erzeugt eine leere Textur mit der angegebenen Größe. Eventuell wird die Größe für die Hardware angepasst.
+			 * Erzeugt eine leere Textur mit der angegebenen GrÃ¶ÃŸe. Eventuell wird die GrÃ¶ÃŸe fÃ¼r die Hardware angepasst.
 			 *
 			 * \param size
 			 * \return Textur
@@ -94,30 +94,30 @@ namespace OSHGui
 			virtual void EndRendering() = 0;
 
 			/**
-			 * Legt die Größe des Zeichenbereichs fest.
+			 * Legt die GrÃ¶ÃŸe des Zeichenbereichs fest.
 			 *
 			 * \param size
 			 */
 			virtual void SetDisplaySize(const SizeF &size) = 0;
 
 			/**
-			 * Ruft die Größe des Zeichenbereichs ab.
+			 * Ruft die GrÃ¶ÃŸe des Zeichenbereichs ab.
 			 *
-			 * \return Größe des Zeichenbereichs
+			 * \return GrÃ¶ÃŸe des Zeichenbereichs
 			 */
 			virtual const SizeF& GetDisplaySize() const = 0;
 
 			/**
-			 * Ruft die Auflösung der Zeichenfläche in DPI ab.
+			 * Ruft die AuflÃ¶sung der ZeichenflÃ¤che in DPI ab.
 			 *
 			 * \return DPI
 			 */
 			virtual const PointF& GetDisplayDPI() const = 0;
 
 			/**
-			 * Ruft die größtmögliche Texturgröße ab.
+			 * Ruft die grÃ¶ÃŸtmÃ¶gliche TexturgrÃ¶ÃŸe ab.
 			 *
-			 * \return Texturgröße
+			 * \return TexturgrÃ¶ÃŸe
 			 */
 			virtual uint32_t GetMaximumTextureSize() const = 0;
 		};

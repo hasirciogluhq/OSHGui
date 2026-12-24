@@ -30,7 +30,7 @@ namespace OSHGui
 		GroupBox();
 
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -42,7 +42,7 @@ namespace OSHGui
 		 */
 		void SetText(const Misc::AnsiString &text);
 		/**
-		 * Gibt den Text zurück.
+		 * Gibt den Text zurÃ¼ck.
 		 *
 		 * \return der Text
 		 */
@@ -60,14 +60,14 @@ namespace OSHGui
 		 */
 		virtual void SetForeColor(const Drawing::Color &color) override;
 		/**
-		 * Gibt eine Liste der untergeordneten Steuerelemente zurück.
+		 * Gibt eine Liste der untergeordneten Steuerelemente zurÃ¼ck.
 		 *
 		 * \return parent
 		 */
 		virtual const std::deque<Control*>& GetControls() const override;
 		
 		/**
-		 * Fügt ein untergeordnetes Steuerelement hinzu.
+		 * FÃ¼gt ein untergeordnetes Steuerelement hinzu.
 		 *
 		 * \param control
 		 */

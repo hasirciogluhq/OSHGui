@@ -19,7 +19,7 @@ namespace OSHGui
 		typedef uint32_t argb_t;
 
 		/**
-		 * Stellt eine ARGB-Farbe (Alpha, Rot, Grün, Blau) dar.
+		 * Stellt eine ARGB-Farbe (Alpha, Rot, GrÃ¼n, Blau) dar.
 		 */
 		class OSHGUI_EXPORT Color
 		{
@@ -35,7 +35,7 @@ namespace OSHGui
 			 */
 			explicit Color(argb_t argb);
 			/**
-			 * Legt eine Farbe mit den Werten für Rot, Grün und Blau an.
+			 * Legt eine Farbe mit den Werten fÃ¼r Rot, GrÃ¼n und Blau an.
 			 *
 			 * \param red
 			 * \param green
@@ -43,7 +43,7 @@ namespace OSHGui
 			 */
 			explicit Color(float red, float green, float blue);
 			/**
-			 * Legt eine Farbe mit den Werten für Alpha, Rot, Grün und Blau an.
+			 * Legt eine Farbe mit den Werten fÃ¼r Alpha, Rot, GrÃ¼n und Blau an.
 			 *
 			 * \param alpha
 			 * \param red
@@ -56,63 +56,63 @@ namespace OSHGui
 			static Color FromARGB(uint8_t alpha, uint8_t red, uint8_t green, uint8_t blue);
 
 			/**
-			 * Gibt eine leere Farbe (ARGB = 0) zurück.
+			 * Gibt eine leere Farbe (ARGB = 0) zurÃ¼ck.
 			 */
 			static Color Empty();
 
 			/**
-			 * Gibt die Farbe Rot zurück (255, 255, 0, 0)
+			 * Gibt die Farbe Rot zurÃ¼ck (255, 255, 0, 0)
 			 */
 			static Color Red();
 			/**
-			 * Gibt die Farbe Lime zurück (255, 0, 255, 0)
+			 * Gibt die Farbe Lime zurÃ¼ck (255, 0, 255, 0)
 			 */
 			static Color Lime();
 			/**
-			 * Gibt die Farbe Blau zurück (255, 0, 0, 255)
+			 * Gibt die Farbe Blau zurÃ¼ck (255, 0, 0, 255)
 			 */
 			static Color Blue();
 
 			/**
-			 * Gibt die Farbe Schwarz zurück (255, 0, 0, 0)
+			 * Gibt die Farbe Schwarz zurÃ¼ck (255, 0, 0, 0)
 			 */
 			static Color Black();
 			/**
-			 * Gibt die Farbe Grau zurück (255, 128, 128, 128)
+			 * Gibt die Farbe Grau zurÃ¼ck (255, 128, 128, 128)
 			 */
 			static Color Gray();
 			/**
-			 * Gibt die Farbe Weiß zurück (255, 255, 255, 255)
+			 * Gibt die Farbe WeiÃŸ zurÃ¼ck (255, 255, 255, 255)
 			 */
 			static Color White();
 
 			/**
-			 * Gibt die Farbe Gelb zurück (255, 255, 255, 0)
+			 * Gibt die Farbe Gelb zurÃ¼ck (255, 255, 255, 0)
 			 */
 			static Color Yellow();
 			/**
-			 * Gibt die Farbe Fuchsia zurück (255, 255, 0, 255)
+			 * Gibt die Farbe Fuchsia zurÃ¼ck (255, 255, 0, 255)
 			 */
 			static Color Fuchsia();
 			/**
-			 * Gibt die Farbe Cyan zurück (255, 0, 255, 255)
+			 * Gibt die Farbe Cyan zurÃ¼ck (255, 0, 255, 255)
 			 */
 			static Color Cyan();
 			/**
-			 * Gibt die Farbe Orange zurück (255, 255, 128, 0)
+			 * Gibt die Farbe Orange zurÃ¼ck (255, 255, 128, 0)
 			 */
 			static Color Orange();
 
 			/**
-			 * Gibt die Farbe Maroon zurück (255, 128, 0, 0)
+			 * Gibt die Farbe Maroon zurÃ¼ck (255, 128, 0, 0)
 			 */
 			static Color Maroon();
 			/**
-			 * Gibt die Farbe Grün zurück (255, 0, 128, 0)
+			 * Gibt die Farbe GrÃ¼n zurÃ¼ck (255, 0, 128, 0)
 			 */
 			static Color Green();
 			/**
-			 * Gibt die Farbe Navy zurück (255, 0, 0, 128)
+			 * Gibt die Farbe Navy zurÃ¼ck (255, 0, 0, 128)
 			 */
 			static Color Navy();
 
@@ -131,9 +131,9 @@ namespace OSHGui
 			 */
 			float Hue() const;
 			/**
-			 * Berechnet die Sättigung der Farbe.
+			 * Berechnet die SÃ¤ttigung der Farbe.
 			 *
-			 * \return die Sättigung
+			 * \return die SÃ¤ttigung
 			 */
 			float Saturation() const;
 			/**
@@ -147,7 +147,7 @@ namespace OSHGui
 			 * Wandelt HSB Farbinformationen in ein Color-Objekt um.
 			 *
 			 * \param hue der Farbton
-			 * \param saturation die Sättigugn
+			 * \param saturation die SÃ¤ttigugn
 			 * \param brightness die Helligkeit
 			 * \return color
 			 */

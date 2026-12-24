@@ -55,7 +55,7 @@ namespace OSHGui
 		 */
 		const std::shared_ptr<Form>& GetMainForm() const;
 		/**
-		 * Prüft, ob das Fenster schon registriert ist.
+		 * PrÃ¼ft, ob das Fenster schon registriert ist.
 		 *
 		 * \param form das Fenster
 		 * \return true, falls registriert
@@ -68,7 +68,7 @@ namespace OSHGui
 		 */
 		void RegisterForm(const std::shared_ptr<Form> &form);
 		/**
-		 * Registriert das Fenster und legt die Funktion fest, die beim Schließen des Fensters aufgerufen werden soll.
+		 * Registriert das Fenster und legt die Funktion fest, die beim SchlieÃŸen des Fensters aufgerufen werden soll.
 		 *
 		 * \param form das Fenster
 		 * \param closeFunction
@@ -94,7 +94,7 @@ namespace OSHGui
 		 */
 		void BringToFront(const std::shared_ptr<Form> &form);
 		/**
-		 * Ruft einen Iterator für die Fenster ab.
+		 * Ruft einen Iterator fÃ¼r die Fenster ab.
 		 *
 		 * \return Fensteriterator
 		 */

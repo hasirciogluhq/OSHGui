@@ -91,9 +91,9 @@ namespace OSHGui
 
 		private:
 			/**
-			 * Ruft die Größe des Viewport ab.
+			 * Ruft die GrÃ¶ÃŸe des Viewport ab.
 			 *
-			 * \return Größe des Viewport
+			 * \return GrÃ¶ÃŸe des Viewport
 			 */
 			SizeF GetViewportSize();
 

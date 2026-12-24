@@ -25,13 +25,13 @@ namespace OSHGui
 			ImageGraphics(CustomizableImage &image);
 
 			/**
-			 * Löscht den Inhalt der Textur.
+			 * LÃ¶scht den Inhalt der Textur.
 			 */
 			void Clear();
 
 			void DrawLine(const ColorRectangle &color, const PointF &from, const PointF &to);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param origin
@@ -39,14 +39,14 @@ namespace OSHGui
 			 */
 			void DrawRectangle(const ColorRectangle &color, const PointF &origin, const SizeF &size);
 			/**
-			 * Füllt das Rechteck.
+			 * FÃ¼llt das Rechteck.
 			 *
 			 * \param color
 			 * \param rectangle
 			 */
 			void DrawRectangle(const ColorRectangle &color, const RectangleF &rectangle);
 			/**
-			 * Füllt die Textur mit einem Farbverlauf.
+			 * FÃ¼llt die Textur mit einem Farbverlauf.
 			 *
 			 * \param colors die Eckfarben
 			 * \param origin
@@ -54,7 +54,7 @@ namespace OSHGui
 			 */
 			void FillRectangle(const ColorRectangle &colors, const PointF &origin, const SizeF &size);
 			/**
-			 * Füllt die Textur mit einem Farbverlauf.
+			 * FÃ¼llt die Textur mit einem Farbverlauf.
 			 *
 			 * \param colors die Eckfarben
 			 * \param origin
@@ -62,13 +62,13 @@ namespace OSHGui
 			 */
 			void FillRectangle(const ColorRectangle &colors, const RectangleF &rectangle);
 			/**
-			 * Füllt den Bereich mit der Farbe, der zwischen den Ecken des Polygons liegt.
+			 * FÃ¼llt den Bereich mit der Farbe, der zwischen den Ecken des Polygons liegt.
 			 *
 			 * \param vertices
 			 */
 			void FillPolygon(const std::vector<PointF> &vertices, const ColorRectangle &color);
 			/**
-			 * Füllt einen Kreis.
+			 * FÃ¼llt einen Kreis.
 			 *
 			 * \param color
 			 * \param origin
@@ -76,7 +76,7 @@ namespace OSHGui
 			 */
 			void FillCircle(const ColorRectangle &color, const PointF &origin, float radius);
 			/**
-			 * Füllt eine Ellipse mit der entsprechenden Größe um den Mittelpunkt herum.
+			 * FÃ¼llt eine Ellipse mit der entsprechenden GrÃ¶ÃŸe um den Mittelpunkt herum.
 			 *
 			 * \param color
 			 * \param origin

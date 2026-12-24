@@ -24,7 +24,7 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		 * Die Klasse repräsentiert eine Schrift(art).
+		 * Die Klasse reprÃ¤sentiert eine Schrift(art).
 		 */
 		class OSHGUI_EXPORT Font
 		{
@@ -35,7 +35,7 @@ namespace OSHGui
 			virtual ~Font();
 
 			/**
-			 * Prüft, ob der entsprechende Codepoint gezeichnet werden kann.
+			 * PrÃ¼ft, ob der entsprechende Codepoint gezeichnet werden kann.
 			 *
 			 * \param cp Codepoint
 			 * \return true, falls der Codepoint gezeichnet werden kann
@@ -53,7 +53,7 @@ namespace OSHGui
 			 * \param position Position des Textes
 			 * \param clip Clippingregion
 			 * \param colors Farbe(n) der Glyphen
-			 * \param spaceExtra zusätzlicher Platz bei einem Leerzeichen
+			 * \param spaceExtra zusÃ¤tzlicher Platz bei einem Leerzeichen
 			 * \param scaleX Skalierungsfaktor (default = 1)
 			 * \param scaleY Skalierungsfaktor (default = 1)
 			 * \return End-X Koordinate des gezeichneten Textes
@@ -61,10 +61,10 @@ namespace OSHGui
 			virtual float DrawText(GeometryBuffer &buffer, const Misc::AnsiString &text, const PointF &position, const RectangleF *clip, const ColorRectangle &colors, const float spaceExtra = 0.0f, const float scaleX = 1.0f, const float scaleY = 1.0f) const;
 
 			/**
-			 * Ruft die Höhe einer Textzeile ab.
+			 * Ruft die HÃ¶he einer Textzeile ab.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)
-			 * \return Höhe einer Textzeile
+			 * \return HÃ¶he einer Textzeile
 			 */
 			float GetLineSpacing(float scaleY = 1.0f) const
 			{
@@ -72,10 +72,10 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft die Höhe der Schrift in Pixeln ab.
+			 * Ruft die HÃ¶he der Schrift in Pixeln ab.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)
-			 * \return Höhe der Schrift
+			 * \return HÃ¶he der Schrift
 			 */
 			float GetFontHeight(float scaleY = 1.0f) const
 			{
@@ -83,10 +83,10 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft die Höhe des größten Glyphen der Schrift in Pixeln ab.
+			 * Ruft die HÃ¶he des grÃ¶ÃŸten Glyphen der Schrift in Pixeln ab.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)
-			 * \return Höhe des größten Glyphen der Schrift
+			 * \return HÃ¶he des grÃ¶ÃŸten Glyphen der Schrift
 			 */
 			float GetBaseline(float scaleY = 1.0f) const
 			{
@@ -95,7 +95,7 @@ namespace OSHGui
 
 			/**
 			 * Ruft die Breite des gezeichneten Textes in Pixeln ab.
-			 * Dies ist die tatsächlich verwendete Breite, während \a GetTextAdvance die theoretische Breite des Textes berechnet.
+			 * Dies ist die tatsÃ¤chlich verwendete Breite, wÃ¤hrend \a GetTextAdvance die theoretische Breite des Textes berechnet.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)
 			 * \return Breite des gezeichneten Textes
@@ -104,7 +104,7 @@ namespace OSHGui
 			virtual float GetTextExtent(const Misc::AnsiString &text, float scaleX = 1.0f) const;
 
 			/**
-			 * Ruft die theoretisch Breite des gezeichneten Textes in Pixeln ab. "Theoretisch" bedeutet, dass schräge Glyphen breiter sein können, wie ihre eigentliche Breite.
+			 * Ruft die theoretisch Breite des gezeichneten Textes in Pixeln ab. "Theoretisch" bedeutet, dass schrÃ¤ge Glyphen breiter sein kÃ¶nnen, wie ihre eigentliche Breite.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)
 			 * \return Breite des gezeichneten Textes
@@ -113,7 +113,7 @@ namespace OSHGui
 			virtual float GetTextAdvance(const Misc::AnsiString &text, float scaleX = 1.0f) const;
 
 			/**
-			 * Ruft den Index des Zeichens ab, das am nächsten zu dem angegebenen Pixel liegt.
+			 * Ruft den Index des Zeichens ab, das am nÃ¤chsten zu dem angegebenen Pixel liegt.
 			 *
 			 * \param text Text
 			 * \param pixel Pixel, dessen Index gesucht wird
@@ -126,7 +126,7 @@ namespace OSHGui
 			}
 
 			/**
-			 * Ruft den Index des Zeichens ab, das am nächsten zu dem angegebenen Pixel liegt.
+			 * Ruft den Index des Zeichens ab, das am nÃ¤chsten zu dem angegebenen Pixel liegt.
 			 *
 			 * \param text Text
 			 * \param start Startindex im Text
@@ -137,7 +137,7 @@ namespace OSHGui
 			size_t GetCharAtPixel(const Misc::AnsiString& text, size_t start, float pixel, float scaleX = 1.0f) const;
 
 			/**
-			 * Ruft den zu \a codepoint gehörenden Glyph ab und rastert ihn eventuell.
+			 * Ruft den zu \a codepoint gehÃ¶renden Glyph ab und rastert ihn eventuell.
 			 *
 			 * \param codepoint Codepoint
 			 * \return nullptr, falls der Glyph nicht existiert
@@ -145,7 +145,7 @@ namespace OSHGui
 			const FontGlyph* GetGlyphData(uint32_t codepoint) const;
 
 			/**
-			* Legt die Display-Größe fest.
+			* Legt die Display-GrÃ¶ÃŸe fest.
 			*
 			* @param size
 			*/
@@ -161,12 +161,12 @@ namespace OSHGui
 			 * Initialisiert die Glyphen [\a startCodepoint, \a endCodepoint ]
 			 *
 			 * \param startCodepoint niedrigster Codepoint zum Rastern
-			 * \param endCodepoint höchster Codepoint zum Rastern
+			 * \param endCodepoint hÃ¶chster Codepoint zum Rastern
 			 */
 			virtual void Rasterise(uint32_t startCodepoint, uint32_t endCodepoint) const;
 
 			/**
-			 * Aktuallisiert die Schrift, falls sich ihre Eigenschaften geändert haben.
+			 * Aktuallisiert die Schrift, falls sich ihre Eigenschaften geÃ¤ndert haben.
 			 */
 			virtual void UpdateFont() = 0;
 
@@ -176,7 +176,7 @@ namespace OSHGui
 			void SetMaxCodepoint(uint32_t codepoint);
 
 			/**
-			 * Ruft den zugehörigen Glyphen ab.
+			 * Ruft den zugehÃ¶rigen Glyphen ab.
 			 *
 			 * \param codepoint Codepoint
 			 * \return nullptr, falls Glyph nicht vorhanden

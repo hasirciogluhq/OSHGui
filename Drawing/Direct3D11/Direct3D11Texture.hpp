@@ -47,9 +47,9 @@ namespace OSHGui
 			ID3D11ShaderResourceView* GetDirect3DShaderResourceView() const;
 
 			/**
-			 * Legt die ungepaddete Originalgröße der Texturdaten fest.
+			 * Legt die ungepaddete OriginalgrÃ¶ÃŸe der Texturdaten fest.
 			 * 
-			 * \param size Originalgröße
+			 * \param size OriginalgrÃ¶ÃŸe
 			 */
 			void SetOriginalDataSize(const SizeF& size);
 
@@ -80,17 +80,17 @@ namespace OSHGui
 			 */
 			Direct3D11Texture(Direct3D11Renderer::IDevice11 &device, const Misc::AnsiString &path);
 			/**
-			 * Erstellt eine leere Textur mit der entsprechenden Größe.
+			 * Erstellt eine leere Textur mit der entsprechenden GrÃ¶ÃŸe.
 			 *
 			 * \param owner Renderer Objekt, das die Textur erstellt hat
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 */
 			Direct3D11Texture(Direct3D11Renderer::IDevice11 &device, const SizeF &size);
 
 			/**
 			 * Erzeugt intern die verwendete Textur.
 			 *
-			 * \param size Größe der Textur
+			 * \param size GrÃ¶ÃŸe der Textur
 			 * \param format D3DFORMAT der Textur
 			 */
 			void CreateDirect3D11Texture(const SizeF &size, DXGI_FORMAT format, D3D11_SUBRESOURCE_DATA *subresourceData);
@@ -100,15 +100,15 @@ namespace OSHGui
 			void CleanupDirect3D11Texture();
 			
 			/**
-			 * Aktuallisiert die Skalierungswerte für die Pixel-Texel Berechnungen.
+			 * Aktuallisiert die Skalierungswerte fÃ¼r die Pixel-Texel Berechnungen.
 			 */
 			void UpdateCachedScaleValues();
 			/**
-			 * Aktuallisiert die Größe der Textur.
+			 * Aktuallisiert die GrÃ¶ÃŸe der Textur.
 			 */
 			void UpdateTextureSize();
 			/**
-			 * Erzeugt die Shader Resource View für die Textur.
+			 * Erzeugt die Shader Resource View fÃ¼r die Textur.
 			 */
 			void InitialiseShaderResourceView();
 

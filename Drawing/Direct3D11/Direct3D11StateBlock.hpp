@@ -15,7 +15,7 @@ namespace OSHGui
 	namespace Drawing
 	{
 		/**
-		* Status-Speicher für D3D11
+		* Status-Speicher fÃ¼r D3D11
 		*/
 		class Direct3D11StateBlock
 		{

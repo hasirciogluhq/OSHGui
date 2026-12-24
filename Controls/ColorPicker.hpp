@@ -16,13 +16,13 @@
 namespace OSHGui
 {
 	/**
-	 * Tritt ein, wenn sich der Wert der Color-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der Color-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*, const Drawing::Color &color)> ColorChangedEvent;
 	typedef EventHandler<void(Control*, const Drawing::Color &color)> ColorChangedEventHandler;
 
 	/**
-	 * Wird zum Auswählen einer Farbe verwendet.
+	 * Wird zum AuswÃ¤hlen einer Farbe verwendet.
 	 */
 	class OSHGUI_EXPORT ColorPicker : public Control
 	{
@@ -35,19 +35,19 @@ namespace OSHGui
 		ColorPicker();
 		
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
 		virtual void SetSize(const Drawing::SizeI &size) override;
 		/**
-		 * Legt die ausgewählte Farbe fest.
+		 * Legt die ausgewÃ¤hlte Farbe fest.
 		 *
 		 * \param color die Farbe
 		 */
 		void SetColor(const Drawing::Color &color);
 		/**
-		 * Ruft die ausgewählte Farbe ab.
+		 * Ruft die ausgewÃ¤hlte Farbe ab.
 		 *
 		 * \return color
 		 */
@@ -61,7 +61,7 @@ namespace OSHGui
 		Drawing::Color GetColorAtPoint(const Drawing::PointI &point) const;
 
 		/**
-		 * Ruft das ColorChangeEvent für das Steuerelement ab.
+		 * Ruft das ColorChangeEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return colorChangeEvent
 		 */

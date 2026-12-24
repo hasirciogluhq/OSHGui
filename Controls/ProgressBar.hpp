@@ -32,7 +32,7 @@ namespace OSHGui
 		 */
 		void SetMin(int min);
 		/**
-		 * Gibt den minimalen Wert zurück.
+		 * Gibt den minimalen Wert zurÃ¼ck.
 		 *
 		 * \return der minimale Wert
 		 */
@@ -44,7 +44,7 @@ namespace OSHGui
 		 */
 		void SetMax(int max);
 		/**
-		 * Gibt den maximalen Wert zurück.
+		 * Gibt den maximalen Wert zurÃ¼ck.
 		 *
 		 * \return der maximale Wert
 		 */
@@ -68,14 +68,14 @@ namespace OSHGui
 		 */
 		void SetBarColor(const Drawing::Color &color);
 		/**
-		 * Gibt die Farbe des Fortschrittsbalken zurück.
+		 * Gibt die Farbe des Fortschrittsbalken zurÃ¼ck.
 		 *
 		 * \return die Farbe
 		 */
 		const Drawing::Color& GetBarColor() const;
 
 		/**
-		 * Überprüft, ob sich der Punkt innerhalb des Steuerelements befindet.
+		 * ÃœberprÃ¼ft, ob sich der Punkt innerhalb des Steuerelements befindet.
 		 *
 		 * \param point
 		 * \return ja / nein

@@ -18,13 +18,13 @@ namespace OSHGui
 	class TabPage;
 
 	/**
-	 * Tritt ein, wenn sich der Wert der SelectedIndex-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der SelectedIndex-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*)> SelectedIndexChangedEvent;
 	typedef EventHandler<void(Control*)> SelectedIndexChangedEventHandler;
 
 	/**
-	 * Verwaltet eine Gruppe zusammengehöriger Registerkarten.
+	 * Verwaltet eine Gruppe zusammengehÃ¶riger Registerkarten.
 	 */
 	class OSHGUI_EXPORT TabControl : public Control
 	{
@@ -39,7 +39,7 @@ namespace OSHGui
 		TabControl();
 
 		/**
-		 * Legt die Höhe und Breite des Steuerelements fest.
+		 * Legt die HÃ¶he und Breite des Steuerelements fest.
 		 *
 		 * \param size
 		 */
@@ -71,38 +71,38 @@ namespace OSHGui
 		 */
 		TabPage* GetTabPage(int index) const;
 		/**
-		 * Legt den Index der derzeit ausgewählten Registerkarte fest.
+		 * Legt den Index der derzeit ausgewÃ¤hlten Registerkarte fest.
 		 *
 		 * \param index
 		 */
 		void SetSelectedIndex(int index);
 		/**
-		 * Ruft den Index der derzeit ausgewählten Registerkarte ab.
+		 * Ruft den Index der derzeit ausgewÃ¤hlten Registerkarte ab.
 		 *
 		 * \return index
 		 */
 		int GetSelectedIndex() const;
 		/**
-		 * Legt die derzeit ausgewählte Registerkarte fest.
+		 * Legt die derzeit ausgewÃ¤hlte Registerkarte fest.
 		 *
 		 * \param tabPage
 		 */
 		void SetSelectedTabPage(TabPage *tabPage);
 		/**
-		 * Ruft die derzeit ausgewählte Registerkarte ab.
+		 * Ruft die derzeit ausgewÃ¤hlte Registerkarte ab.
 		 *
 		 * \return selectedTabPage
 		 */
 		TabPage* GetSelectedTabPage() const;
 		/**
-		 * Ruft das SelectedIndexEvent für das Steuerelement ab.
+		 * Ruft das SelectedIndexEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return selectedIndexEvent
 		 */
 		SelectedIndexChangedEvent& GetSelectedIndexChangedEvent();
 		
 		/**
-		 * Fügt dem TabControl eine neue TabPage hinzu.
+		 * FÃ¼gt dem TabControl eine neue TabPage hinzu.
 		 *
 		 * \param tabPage
 		 */

@@ -16,7 +16,7 @@ namespace OSHGui
 	class Label;
 
 	/**
-	 * Tritt ein, wenn sich der Wert der Checked-Eigenschaft ändert.
+	 * Tritt ein, wenn sich der Wert der Checked-Eigenschaft Ã¤ndert.
 	 */
 	typedef Event<void(Control*)> CheckedChangedEvent;
 	typedef EventHandler<void(Control*)> CheckedChangedEventHandler;
@@ -39,13 +39,13 @@ namespace OSHGui
 		 */
 		virtual void SetChecked(bool checked);
 		/**
-		 * Gibt den checked-Status zurück.
+		 * Gibt den checked-Status zurÃ¼ck.
 		 *
 		 * \return ja / nein
 		 */
 		virtual bool GetChecked() const;
 		/**
-		 * Legt den Text fest. Falls autoSize = true, wird die Größe automatisch angepasst.
+		 * Legt den Text fest. Falls autoSize = true, wird die GrÃ¶ÃŸe automatisch angepasst.
 		 *
 		 * \param text
 		 */
@@ -69,7 +69,7 @@ namespace OSHGui
 		 */
 		virtual void SetForeColor(const Drawing::Color &color) override;
 		/**
-		 * Ruft das CheckedChangeEvent für das Steuerelement ab.
+		 * Ruft das CheckedChangeEvent fÃ¼r das Steuerelement ab.
 		 *
 		 * \return checkedChangeEvent
 		 */

@@ -14,8 +14,8 @@
 namespace OSHGui
 {
 	/**
-	 * Ermöglicht Benutzern bei Verwendung weiterer RadioButton-Steuerelemete
-	 * die Auswahl einer Option aus mehreren Auswahlmöglichkeiten.
+	 * ErmÃ¶glicht Benutzern bei Verwendung weiterer RadioButton-Steuerelemete
+	 * die Auswahl einer Option aus mehreren AuswahlmÃ¶glichkeiten.
 	 */
 	class OSHGUI_EXPORT RadioButton : public CheckBox
 	{

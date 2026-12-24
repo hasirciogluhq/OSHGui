@@ -21,11 +21,11 @@ namespace OSHGui
 		 */
 		Unknown,
 		/**
-		 * Taste wurde gedrückt
+		 * Taste wurde gedrÃ¼ckt
 		 */
 		KeyDown,
 		/**
-		 * enthält das Zeichen der gedrückten Taste
+		 * enthÃ¤lt das Zeichen der gedrÃ¼ckten Taste
 		 */
 		Character,
 		/**
@@ -85,7 +85,7 @@ namespace OSHGui
 		}
 
 		/**
-		 * Prüft, ob das Zeichen alphanumerisch ist.
+		 * PrÃ¼ft, ob das Zeichen alphanumerisch ist.
 		 *
 		 * \return ja / nein
 		 */
