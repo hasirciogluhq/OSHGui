@@ -1,0 +1,106 @@
+name: Release
+
+# 1. Every push to master is built and tested on all platforms.
+# 2. If the version in the manifest is new (the release pull request was merged), the finished build is published.
+#    The release never exists without its files, and nothing is released if a build or a test fails.
+# 3. release-please updates the pull request of the next release. It does not create releases itself.
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er '."."' .release-please-manifest.json)
+          published=$(gh release list --limit 1000 --json tagName,isDraft --jq ".[] | select(.tagName == \"v$version\" and (.isDraft | not)) | .tagName")
+          release=true
+          if [ "$version" = 0.0.0 ] || [ -n "$published" ]; then release=false; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "version $version, release: $release"
+
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: [plan, build]
+    if: needs.plan.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.plan.outputs.version }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: oshgui-*
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        run: |
+          test "$(ls dist | wc -l)" -eq 12
+          (cd dist && sha256sum * > SHA256SUMS)
+          # the first section of the changelog
+          awk '/^## /{ if (found++) exit; next } found' CHANGELOG.md > notes.md
+          # remove the draft of a failed run
+          gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null | grep -qx true && gh release delete "$TAG" --yes
+          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md dist/*
+          gh release edit "$TAG" --draft=false --latest
+      - name: Mark the pull request as released
+        run: |
+          gh label create "autorelease: tagged" --force
+          for number in $(gh pr list --state merged --label "autorelease: pending" --json number --jq '.[].number'); do
+            gh pr edit "$number" --remove-label "autorelease: pending" --add-label "autorelease: tagged"
+          done
+
+  release-please:
+    needs: [plan, build, publish]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - id: release-please
+        uses: googleapis/release-please-action@v5
+        with:
+          skip-github-release: true
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - uses: actions/checkout@v7
+        if: steps.release-please.outputs.prs_created == 'true'
+        with:
+          fetch-depth: 0
+      - name: Use the author of the last commit for the release commit
+        if: steps.release-please.outputs.prs_created == 'true'
+        env:
+          BRANCH: ${{ fromJSON(steps.release-please.outputs.pr || '{}').headBranchName }}
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git fetch origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+          git commit --amend --no-edit --reset-author
+          git push --force-with-lease origin "$BRANCH"

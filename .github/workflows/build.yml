@@ -1,0 +1,117 @@
+name: Build
+
+on:
+  pull_request:
+  workflow_dispatch:
+  # called by release.yml for every push to master
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  library:
+    name: ${{ matrix.target.name }} ${{ matrix.kind }}
+    runs-on: ${{ matrix.target.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [static, shared]
+        target:
+          - { name: windows-x64, runner: windows-2022, arch: x64, rust: x86_64-pc-windows-msvc }
+          - { name: windows-x86, runner: windows-2022, arch: x86, rust: i686-pc-windows-msvc }
+          - { name: macos-arm64, runner: macos-15, arch: arm64, rust: aarch64-apple-darwin }
+          - { name: macos-x64, runner: macos-15-intel, arch: x86_64, rust: x86_64-apple-darwin }
+          - { name: linux-x64, runner: ubuntu-22.04, arch: x86_64, rust: x86_64-unknown-linux-gnu }
+          - { name: linux-arm64, runner: ubuntu-22.04-arm, arch: arm64, rust: aarch64-unknown-linux-gnu }
+    defaults:
+      run:
+        shell: bash
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.1.1"
+
+      - name: Build
+        run: |
+          options=()
+          if [ "$RUNNER_OS" = macOS ]; then options+=(--target_minver=$MACOSX_DEPLOYMENT_TARGET); fi
+          xmake config -y -m release -k ${{ matrix.kind }} -a ${{ matrix.target.arch }} --tests=y "${options[@]}"
+          xmake build -y -a
+
+      - name: Test
+        run: xmake test -v
+
+      - name: Package
+        run: |
+          package=oshgui-${{ matrix.target.name }}-${{ matrix.kind }}
+          xmake install -y -o "package/$package" oshgui
+          cp LICENSE THIRD_PARTY_NOTICES.txt README.md "package/$package"
+          find package -type f
+          test -f "package/$package/include/OSHGui/Bindings/oshgui.hpp"
+          mkdir dist
+          if [ "$RUNNER_OS" = Windows ]; then
+            (cd package && 7z a "../dist/$package.zip" "$package")
+          else
+            tar -czf "dist/$package.tar.gz" -C package "$package"
+          fi
+
+      - name: Test the package with Rust
+        working-directory: rust
+        run: |
+          rustup toolchain install stable --profile minimal --target ${{ matrix.target.rust }}
+          package="$GITHUB_WORKSPACE/package/oshgui-${{ matrix.target.name }}-${{ matrix.kind }}"
+          if [ "$RUNNER_OS" = Windows ]; then
+            export OSHGUI_LIB_DIR="$(cygpath -w "$package/lib")"
+            export PATH="$package/bin:$PATH"
+          else
+            export OSHGUI_LIB_DIR="$package/lib"
+            export LD_LIBRARY_PATH="$package/lib" DYLD_LIBRARY_PATH="$package/lib"
+          fi
+          features=()
+          if [ ${{ matrix.kind }} = shared ]; then features+=(--features shared); fi
+          cargo +stable test --target ${{ matrix.target.rust }} "${features[@]}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: oshgui-${{ matrix.target.name }}-${{ matrix.kind }}
+          path: dist/*
+          if-no-files-found: error
+
+  example:
+    name: example ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, macos-15, ubuntu-22.04]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.1.1"
+      - name: Build
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update; fi
+          xmake config -y -m release --examples=y
+          xmake build -y example
+      - name: Take a screenshot
+        env:
+          SDL_VIDEO_DRIVER: dummy
+          SDL_RENDER_DRIVER: software
+        run: |
+          xmake run example "$PWD/example.bmp"
+          test -s example.bmp
+      - uses: actions/upload-artifact@v7
+        with:
+          # does not match oshgui-*, so it is not part of the release
+          name: screenshot-${{ matrix.runner }}
+          path: example.bmp

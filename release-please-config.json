@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "2c23ee2",
+  "include-component-in-tag": false,
+  "pull-request-title-pattern": "chore: release ${version}",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "oshgui",
+      "initial-version": "1.0.0",
+      "extra-files": [
+        "xmake.lua",
+        { "type": "toml", "path": "rust/Cargo.toml", "jsonpath": "$.package.version" }
+      ]
+    }
+  }
+}
