@@ -9,6 +9,7 @@
 #include "TabControl.hpp"
 #include "TabPage.hpp"
 #include "Label.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/TextHelper.hpp"
 #include "../Misc/Exceptions.hpp"
 #include <algorithm>
@@ -123,7 +124,7 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	TabPage* TabControl::GetTabPage(int index) const
 	{
-		if (index > 0 && index < static_cast<int>(bindings_.size()))
+		if (index >= 0 && index < static_cast<int>(bindings_.size()))
 		{
 			return bindings_[index]->TabPage;
 		}
@@ -146,7 +147,7 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	int TabControl::GetSelectedIndex() const
 	{
-		return selected_->Index;
+		return selected_ != nullptr ? selected_->Index : -1;
 	}
 	//---------------------------------------------------------------------------
 	void TabControl::SetSelectedTabPage(TabPage *tabPage)
@@ -164,7 +165,20 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	TabPage* TabControl::GetSelectedTabPage() const
 	{
-		return selected_->TabPage;
+		return selected_ != nullptr ? selected_->TabPage : nullptr;
+	}
+	//---------------------------------------------------------------------------
+	bool TabControl::IsNested() const
+	{
+		for (auto parent = parent_; parent != nullptr; parent = parent->GetParent())
+		{
+			if (parent->GetType() == ControlType::TabPage || parent->GetType() == ControlType::GroupBox)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 	//---------------------------------------------------------------------------
 	SelectedIndexChangedEvent& TabControl::GetSelectedIndexChangedEvent()
@@ -241,6 +255,8 @@ namespace OSHGui
 		{
 			if (binding->TabPage == tabPage)
 			{
+				const auto wasSelected = selected_ == binding.get();
+
 				RemoveControl(binding->Button);
 				delete binding->Button;
 				binding->TabPage->button_ = nullptr;
@@ -248,20 +264,22 @@ namespace OSHGui
 
 				bindings_.erase(std::remove(std::begin(bindings_), std::end(bindings_), binding), std::end(bindings_));
 
-				if (selected_->TabPage == tabPage)
+				startIndex_ = 0;
+				for (auto i = 0; i < static_cast<int>(bindings_.size()); ++i)
 				{
-					if (!bindings_.empty())
+					bindings_[i]->Index = i;
+				}
+
+				if (wasSelected)
+				{
+					selected_ = bindings_.empty() ? nullptr : bindings_.front().get();
+					if (selected_ != nullptr)
 					{
-						selected_ = bindings_.front().get();
 						selected_->Button->SetActive(true);
-					}
-					else
-					{
-						selected_->Index = -1;
-						selected_->TabPage = nullptr;
-						selected_->Button = nullptr;
+						selected_->TabPage->SetVisible(true);
 					}
 				}
+
 
 				break;
 			}
@@ -281,26 +299,36 @@ namespace OSHGui
 	{
 		if (!bindings_.empty())
 		{
-			maxIndex_ = startIndex_;
-
-			auto tempWidth = 0;
-			const auto maxWidth = size_.Width - TabControlSwitchButton::DefaultSize.Width;
+			const auto count = static_cast<int>(bindings_.size());
+			auto minimumWidth = 0;
 			for (auto &binding : bindings_)
 			{
-				auto button = binding->Button;
-				button->SetVisible(false);
+				binding->Button->SetVisible(false);
+				minimumWidth = std::max(minimumWidth, binding->Button->GetMinimumWidth());
+			}
 
-				if (tempWidth + button->GetSize().Width <= maxWidth)
+			//the buttons share their borders
+			if (minimumWidth * count <= size_.Width)
+			{
+				startIndex_ = 0;
+				maxIndex_ = count;
+				for (auto i = 0; i < count; ++i)
 				{
-					button->SetLocation(tempWidth, 0);
-					button->SetVisible(true);
-
-					++maxIndex_;
-					tempWidth += button->GetSize().Width + 2;
+					const auto left = i * (size_.Width - 1) / count;
+					bindings_[i]->Button->Arrange(left, (i + 1) * (size_.Width - 1) / count - left + 1);
 				}
-				else
+			}
+			else
+			{
+				maxIndex_ = startIndex_;
+
+				auto left = 0;
+				const auto maxWidth = size_.Width - TabControlSwitchButton::DefaultSize.Width;
+				while (maxIndex_ < count && left + bindings_[maxIndex_]->Button->GetMinimumWidth() <= maxWidth)
 				{
-					break;
+					const auto button = bindings_[maxIndex_++]->Button;
+					button->Arrange(left, button->GetMinimumWidth());
+					left += button->GetWidth() - 1;
 				}
 			}
 
@@ -332,8 +360,11 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void TabControl::SelectBinding(TabPageButtonBinding &binding)
 	{
-		selected_->TabPage->SetVisible(false);
-		selected_->Button->SetActive(false);
+		if (selected_ != nullptr)
+		{
+			selected_->TabPage->SetVisible(false);
+			selected_->Button->SetActive(false);
+		}
 		selected_ = &binding;
 		selected_->Button->SetActive(true);
 		selected_->TabPage->SetVisible(true);
@@ -374,19 +405,16 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	//TabControl::TabControlButton
 	//---------------------------------------------------------------------------
-	const Drawing::PointI TabControl::TabControlButton::DefaultLabelOffset(4, 2);
-	//---------------------------------------------------------------------------
 	TabControl::TabControlButton::TabControlButton(TabPageButtonBinding &binding)
 		: binding_(binding),
 		  label_(new Label())
 	{
 		active_ = false;
 
-		label_->SetLocation(DefaultLabelOffset);
 		label_->SetText(binding.TabPage->GetText());
 		label_->SetBackColor(Drawing::Color::Empty());
 
-		size_ = label_->GetSize().InflateEx(DefaultLabelOffset.Left * 2, DefaultLabelOffset.Top * 2);
+		size_ = Drawing::SizeI(GetMinimumWidth(), DefaultHeight);
 	}
 	//---------------------------------------------------------------------------
 	void TabControl::TabControlButton::SetForeColor(const Drawing::Color &color)
@@ -400,7 +428,23 @@ namespace OSHGui
 	{
 		label_->SetText(text);
 
-		size_ = label_->GetSize().InflateEx(DefaultLabelOffset.Left * 2, DefaultLabelOffset.Top * 2);
+		if (parent_ != nullptr)
+		{
+			static_cast<TabControl*>(parent_)->CalculateButtonLocationAndCount();
+		}
+	}
+	//---------------------------------------------------------------------------
+	int TabControl::TabControlButton::GetMinimumWidth() const
+	{
+		return label_->GetWidth() + 12;
+	}
+	//---------------------------------------------------------------------------
+	void TabControl::TabControlButton::Arrange(int left, int width)
+	{
+		SetSize(Drawing::SizeI(width, DefaultHeight));
+		label_->SetLocation(Drawing::PointI((width - label_->GetWidth()) / 2, (DefaultHeight - label_->GetHeight()) / 2));
+		SetLocation(Drawing::PointI(left, 0));
+		SetVisible(true);
 	}
 	//---------------------------------------------------------------------------
 	void TabControl::TabControlButton::SetActive(bool active)
@@ -443,17 +487,12 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
+		const auto color = Theme::Get(active_ ? ThemeColor::TabActive : ThemeColor::Tab);
+		g.FillRectangle(Theme::Get(ThemeColor::TabOutline), PointF(0, 0), GetSize());
+		g.FillRectangleGradient(ColorRectangle(isInside_ && !active_ ? Theme::Shade(color, 1.15f) : color, Theme::Shade(color, active_ ? 0.68f : 0.51f)), PointF(1, 1), GetSize() - SizeF(2, 1));
 		if (active_)
 		{
-			g.FillRectangleGradient(ColorRectangle(GetBackColor() + Color::FromARGB(0, 43, 43, 43), GetBackColor() - Color::FromARGB(0, 10, 10, 10)), PointF(0, 0), GetSize());
-			g.FillRectangleGradient(ColorRectangle(GetBackColor(), GetBackColor() - Color::FromARGB(0, 42, 42, 42)), PointF(1, 1), GetSize() - SizeF(2, 0));
-		}
-		else
-		{
-			const auto backInactive = (isInside_ ? GetBackColor() + Color::FromARGB(0, 50, 50, 50) : GetBackColor()) - Color::FromARGB(0, 47, 47, 47);
-
-			g.FillRectangle(backInactive + Color::FromARGB(0, 9, 9, 9), PointF(0, 0), GetSize());
-			g.FillRectangleGradient(ColorRectangle(backInactive, backInactive - Color::FromARGB(0, 20, 20, 20)), PointF(1, 1), GetSize() - SizeF(2, 1));
+			g.FillRectangle(Theme::Accent(), PointF(1, GetHeight() - 1), SizeF(GetWidth() - 2, 1));
 		}
 	}
 	//---------------------------------------------------------------------------
@@ -473,8 +512,8 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		const auto base = isInside_ ? GetBackColor() : GetBackColor() - Color::FromARGB(0, 47, 47, 47);
-		const auto borderColor = GetBackColor() + Color::FromARGB(0, 9, 9, 9);
+		const auto base = Theme::Get(isInside_ ? ThemeColor::TabActive : ThemeColor::Tab);
+		const auto borderColor = Theme::Get(ThemeColor::TabOutline);
 
 		g.FillRectangle(borderColor, PointF(0, 0), GetSize());
 		g.FillRectangle(base, PointF(1, 1), GetSize() - SizeF(2, 2));

@@ -91,6 +91,11 @@ namespace OSHGui
 		 */
 		void SetDefaultFont(const Drawing::FontPtr &font);
 		/**
+		 * The bold font is used for the captions of group boxes and the values of track bars.
+		 */
+		void SetDefaultFont(const Drawing::FontPtr &font, const Drawing::FontPtr &boldFont);
+		const Drawing::FontPtr& GetBoldFont() const;
+		/**
 		 * Ruft die Standardschrift für das Gui ab.
 		 *
 		 * \return Standardschrift
@@ -225,6 +230,7 @@ namespace OSHGui
 		std::unique_ptr<Drawing::Renderer> renderer_;
 		GuiRenderSurface guiSurface_;
 		Drawing::FontPtr defaultFont_;
+		Drawing::FontPtr boldFont_;
 		
 		Drawing::Style _currentStyle;
 	

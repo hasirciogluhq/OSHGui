@@ -35,7 +35,7 @@ fn gui() -> Result<()> {
         assert!(!frame.vertices()[command.vertices()].is_empty());
     }
 
-    let (x, y) = (100 + 6 + 30, 100 + 6 + 17 + 50);
+    let (x, y) = (100 + 8 + 30, 100 + 28 + 50);
     assert!(gui.mouse_move(x, y));
     gui.mouse_button(MouseButton::Left, true, x, y);
     gui.mouse_button(MouseButton::Left, false, x, y);
@@ -49,6 +49,20 @@ fn gui() -> Result<()> {
     combo.add_item("one")?;
     combo.set_value(0)?;
     assert!(combo.set_value(1).is_err());
+
+    gui.set_theme_color(ThemeColor::ScrollBar, 0xFF123456)?;
+    assert_eq!(gui.theme_color(ThemeColor::ScrollBar)?, 0xFF123456);
+    let font = gui.font_builtin(12.0, true)?;
+    label.set_font(font)?;
+    font.free()?;
+    assert!(label.set_font(font).is_err());
+    let color = form.color_button(10, 230)?;
+    color.set_color(0xFF00FF00)?;
+    assert_eq!(color.color()?, 0xFF00FF00);
+    let hotkey = form.hotkey(40, 230)?;
+    hotkey.set_value(65)?;
+    assert_eq!(hotkey.value()?, 65);
+    track.set_suffix("%")?;
 
     // the handlers are freed and the old handles are errors
     drop(gui);

@@ -70,8 +70,8 @@ namespace OSHGui
 		textLabel->SetText(text);
 		this->AddControl(textLabel);
 		
-		int formWidth = textLabel->GetWidth() + 20;
-		int formHeight = textLabel->GetHeight() + 40;
+		int formWidth = textLabel->GetWidth() + 36;
+		int formHeight = textLabel->GetHeight() + 60;
 
 		auto button = new Button();
 		int buttonWidth = 60;//button->GetWidth();
@@ -85,7 +85,7 @@ namespace OSHGui
 		{
 			default:
 			case MessageBoxButtons::OK:
-				neededWidthForButtons = buttonWidth + 20;
+				neededWidthForButtons = buttonWidth + 36;
 
 				labels.push_back("OK");
 				eventHandler.push_back(ClickEventHandler([this](Control *control)
@@ -95,7 +95,7 @@ namespace OSHGui
 				}));
 				break;
 			case MessageBoxButtons::OKCancel:
-				neededWidthForButtons = 2 * (buttonWidth + 10) + 10;
+				neededWidthForButtons = 2 * (buttonWidth + 10) + 26;
 
 				labels.push_back("Cancel");
 				labels.push_back("OK");
@@ -111,7 +111,7 @@ namespace OSHGui
 				}));
 				break;
 			case MessageBoxButtons::AbortRetryIgnore:
-				neededWidthForButtons = 3 * (buttonWidth + 10) + 10;
+				neededWidthForButtons = 3 * (buttonWidth + 10) + 26;
 
 				labels.push_back("Ignore");
 				labels.push_back("Retry");
@@ -133,7 +133,7 @@ namespace OSHGui
 				}));
 				break;
 			case MessageBoxButtons::YesNo:
-				neededWidthForButtons = 2 * (buttonWidth + 10) + 10;
+				neededWidthForButtons = 2 * (buttonWidth + 10) + 26;
 
 				labels.push_back("No");
 				labels.push_back("Yes");
@@ -149,7 +149,7 @@ namespace OSHGui
 				}));
 				break;
 			case MessageBoxButtons::YesNoCancel:
-				neededWidthForButtons = 3 * (buttonWidth + 10) + 10;
+				neededWidthForButtons = 3 * (buttonWidth + 10) + 26;
 
 				labels.push_back("Cancel");
 				labels.push_back("No");
@@ -171,7 +171,7 @@ namespace OSHGui
 				}));
 				break;
 			case MessageBoxButtons::RetryCancel:
-				neededWidthForButtons = 2 * (buttonWidth + 10) + 10;
+				neededWidthForButtons = 2 * (buttonWidth + 10) + 26;
 
 				labels.push_back("Cancel");
 				labels.push_back("Retry");
@@ -215,7 +215,7 @@ namespace OSHGui
 			button->SetSize(60, button->GetSize().Height);
 			button->SetText(label[i]);
 			button->GetClickEvent() += ClickEventHandler(eventHandler[i]);
-			button->SetLocation(GetWidth() - (i + 1) * (button->GetWidth() + 10) , GetHeight() - button->GetHeight() - 25);
+			button->SetLocation(GetWidth() - 16 - (i + 1) * (button->GetWidth() + 10), GetHeight() - button->GetHeight() - 46);
 
 			AddControl(button);
 

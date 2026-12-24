@@ -44,9 +44,9 @@ namespace OSHGui
 			static FontPtr LoadFontFromFile(const Misc::AnsiString &file, float pointSize, bool antiAliased);
 			static FontPtr LoadFontFromMemory(const Misc::RawDataContainer &data, float pointSize, bool antiAliased);
 			/**
-			 * Loads the font that is part of the library (Droid Sans).
+			 * Loads the font that is part of the library (DejaVu Sans).
 			 */
-			static FontPtr LoadBuiltInFont(float pointSize, bool antiAliased);
+			static FontPtr LoadBuiltInFont(float pointSize, bool antiAliased, bool bold = false);
 
 			/**
 			* Legt die Display-Größe fest.

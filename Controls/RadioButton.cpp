@@ -8,6 +8,7 @@
 
 #include "RadioButton.hpp"
 #include "Label.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 
 namespace OSHGui
@@ -60,18 +61,16 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		g.FillRectangle(GetBackColor(), RectangleF(PointF(0, 0), SizeF(DefaultCheckBoxSize, DefaultCheckBoxSize)));
-
-		g.FillRectangleGradient(ColorRectangle(Color::White(), Color::White() - Color::FromARGB(0, 137, 137, 137)), RectangleF(PointF(1, 1), SizeF(15, 15)));
-		g.FillRectangleGradient(ColorRectangle(GetBackColor(), GetBackColor() + Color::FromARGB(0, 55, 55, 55)), RectangleF(PointF(2, 2), SizeF(13, 13)));
-
-		if (checked_)
-		{
-			g.FillRectangle(Color::White() - Color::FromARGB(0, 128, 128, 128), RectangleF(PointF(5, 7), SizeF(7, 3)));
-			const ColorRectangle colors(Color::White(), Color::White() - Color::FromARGB(0, 137, 137, 137));
-			g.FillRectangleGradient(colors, RectangleF(PointF(7, 5), SizeF(3, 7)));
-			g.FillRectangleGradient(colors, RectangleF(PointF(6, 6), SizeF(5, 5)));
-		}
+		//a rounded check box
+		const PointF location = checkBoxLocation_;
+		const float size = DefaultCheckBoxSize;
+		g.FillRectangle(Theme::Border(), location + PointF(1, 0), SizeF(size - 2, size));
+		g.FillRectangle(Theme::Border(), location + PointF(0, 1), SizeF(size, size - 2));
+		const auto color = isInside_ ? Theme::Shade(GetBackColor(), 1.3f) : GetBackColor();
+		const auto colors = checked_ ? Theme::AccentGradient() : ColorRectangle(color);
+		g.FillRectangleGradient(colors, location + PointF(2, 1), SizeF(size - 4, size - 2));
+		g.FillRectangleGradient(colors, location + PointF(1, 2), SizeF(1, size - 4));
+		g.FillRectangleGradient(colors, location + PointF(size - 2, 2), SizeF(1, size - 4));
 	}
 	//---------------------------------------------------------------------------
 	//Event-Handling

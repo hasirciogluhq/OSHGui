@@ -104,6 +104,11 @@ namespace OSHGui
 			virtual float GetTextExtent(const Misc::AnsiString &text, float scaleX = 1.0f) const;
 
 			/**
+			 * Returns the text, or its beginning with "..." if it is wider than the given width.
+			 */
+			Misc::AnsiString Shorten(const Misc::AnsiString &text, float width) const;
+
+			/**
 			 * Ruft die theoretisch Breite des gezeichneten Textes in Pixeln ab. "Theoretisch" bedeutet, dass schräge Glyphen breiter sein können, wie ihre eigentliche Breite.
 			 *
 			 * \param scaleY Skalierungsfaktor (default = 1)

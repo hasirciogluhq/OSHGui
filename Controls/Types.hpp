@@ -37,6 +37,7 @@ namespace OSHGui
 		TabPage,
 		TextBox,
 		Timer,
-		TrackBar
+		TrackBar,
+		ColorButton
 	};
 }

@@ -45,6 +45,17 @@ namespace oshgui
 		static Image rgba(const void *pixels, uint32_t width, uint32_t height) { return { detail::check(oshgui_image_rgba(pixels, width, height)) }; }
 	};
 
+	/** Any number of fonts can be used at the same time. */
+	struct Font
+	{
+		oshgui_font id = 0;
+
+		static Font builtin(float point_size, bool bold = false) { return { detail::check(oshgui_font_builtin(point_size, bold)) }; }
+		static Font name(const std::string &name, float point_size) { return { detail::check(oshgui_font_name(name.c_str(), point_size)) }; }
+		static Font file(const std::string &path, float point_size) { return { detail::check(oshgui_font_file(path.c_str(), point_size)) }; }
+		static Font memory(const void *data, size_t size, float point_size) { return { detail::check(oshgui_font_memory(data, size, point_size)) }; }
+	};
+
 	/**
 	 * Handle of a control. Copies are cheap and refer to the same control. The GUI owns the control.
 	 */
@@ -60,6 +71,7 @@ namespace oshgui
 		void set_enabled(bool enabled) const { detail::check(oshgui_set_enabled(id_, enabled)); }
 		void set_location(int x, int y) const { detail::check(oshgui_set_location(id_, x, y)); }
 		void set_size(int width, int height) const { detail::check(oshgui_set_size(id_, width, height)); }
+		void set_font(const Font &font) const { detail::check(oshgui_set_font(id_, font.id)); }
 		void set_fore_color(uint32_t argb) const { detail::check(oshgui_set_fore_color(id_, argb)); }
 		void set_back_color(uint32_t argb) const { detail::check(oshgui_set_back_color(id_, argb)); }
 
@@ -204,6 +216,15 @@ namespace oshgui
 	struct TrackBar : detail::Value<Control>
 	{
 		TrackBar(const Container &parent, int32_t minimum, int32_t maximum, int x, int y) : Value(oshgui_track_bar(parent.id(), minimum, maximum, x, y)) {}
+
+		/** Text after the value, for example "%" */
+		void set_suffix(const std::string &text) const { detail::check(oshgui_set_text(id(), text.c_str())); }
+	};
+
+	/** The value is the key code, 0 if there is none. */
+	struct Hotkey : detail::Value<Control>
+	{
+		Hotkey(const Container &parent, int x, int y) : Value(oshgui_hotkey(parent.id(), x, y)) {}
 	};
 
 	struct ProgressBar : Control
@@ -223,18 +244,33 @@ namespace oshgui
 		ListBox(const Container &parent, int x, int y) : Items(oshgui_list_box(parent.id(), x, y)) {}
 	};
 
-	struct ColorPicker : Control
+	namespace detail
 	{
-		ColorPicker(const Container &parent, int x, int y) : Control(oshgui_color_picker(parent.id(), x, y)) {}
-
-		void set_color(uint32_t argb) const { detail::check(oshgui_set_color(id(), argb)); }
-		uint32_t color() const
+		class Color : public Control
 		{
-			uint32_t result = 0;
-			detail::check(oshgui_get_color(id(), &result));
-			return result;
-		}
-		void on_change(std::function<void()> handler) const { on(OSHGUI_EVENT_CHANGE, std::move(handler)); }
+		public:
+			using Control::Control;
+
+			void set_color(uint32_t argb) const { check(oshgui_set_color(id(), argb)); }
+			uint32_t color() const
+			{
+				uint32_t result = 0;
+				check(oshgui_get_color(id(), &result));
+				return result;
+			}
+			void on_change(std::function<void()> handler) const { on(OSHGUI_EVENT_CHANGE, std::move(handler)); }
+		};
+	}
+
+	struct ColorPicker : detail::Color
+	{
+		ColorPicker(const Container &parent, int x, int y) : Color(oshgui_color_picker(parent.id(), x, y)) {}
+	};
+
+	/** Small color field that opens a color picker. */
+	struct ColorButton : detail::Color
+	{
+		ColorButton(const Container &parent, int x, int y) : Color(oshgui_color_button(parent.id(), x, y)) {}
 	};
 
 	/**
@@ -281,9 +317,16 @@ namespace oshgui
 
 		void set_display_size(uint32_t width, uint32_t height) { detail::check(oshgui_set_display_size(width, height)); }
 		void set_cursor_visible(bool visible) { detail::check(oshgui_set_cursor_visible(visible)); }
-		void set_font(const std::string &name, float point_size) { detail::check(oshgui_set_font(name.c_str(), point_size)); }
-		void set_font_file(const std::string &path, float point_size) { detail::check(oshgui_set_font_file(path.c_str(), point_size)); }
-		void set_font_memory(const void *data, size_t size, float point_size) { detail::check(oshgui_set_font_memory(data, size, point_size)); }
+		/** Call it before controls are created. */
+		void set_default_font(const Font &font, const Font &bold_font = {}) { detail::check(oshgui_set_default_font(font.id, bold_font.id)); }
+		/** id is one of OSHGUI_THEME_... */
+		void set_theme_color(int id, uint32_t argb) { detail::check(oshgui_set_theme_color(id, argb)); }
+		uint32_t theme_color(int id) const
+		{
+			uint32_t result = 0;
+			detail::check(oshgui_get_theme_color(id, &result));
+			return result;
+		}
 
 		/** These return true if the GUI used the input. */
 		bool mouse_move(int x, int y) { return oshgui_mouse_move(x, y) != 0; }

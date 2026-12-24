@@ -172,6 +172,8 @@ namespace OSHGui
 		 */
 		virtual void Focus() override;
 	
+		virtual void ApplyStyle(const Drawing::Style &style) override;
+
 	protected:
 		virtual void DrawSelf(Drawing::RenderContext &context) override;
 
@@ -183,6 +185,7 @@ namespace OSHGui
 		
 		int maxShowItems_;
 		bool droppedDown_;
+		Misc::AnsiString text_;
 		
 		Drawing::Color dropDownColor_;
 		

@@ -166,6 +166,7 @@ namespace OSHGui
 	private:
 		static const Drawing::PointI DefaultLocation;
 		static const Drawing::SizeI DefaultSize;
+		static const int DefaultBorderPadding = 8;
 
 		std::weak_ptr<Form> instance_;
 
@@ -200,7 +201,8 @@ namespace OSHGui
 			};
 
 		public:
-			static const int DefaultCaptionBarHeight = 17;
+			static const int DefaultCaptionBarHeight = 28;
+			static const int EmptyCaptionBarHeight = 10;
 
 			CaptionBar();
 
@@ -217,7 +219,7 @@ namespace OSHGui
 			virtual void OnMouseUp(const MouseMessage &mouse) override;
 
 		private:
-			static const int DefaultButtonPadding = 6;
+			static const int DefaultButtonPadding = 10;
 			static const Drawing::PointI DefaultTitleOffset;
 
 			bool drag_;

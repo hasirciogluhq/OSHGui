@@ -84,7 +84,9 @@ namespace OSHGui
 	
 	protected:
 		static const Drawing::PointI DefaultLabelOffset;
-		static const int DefaultCheckBoxSize = 17;
+		static const int DefaultCheckBoxSize = 8;
+
+		void Arrange();
 
 		virtual void PopulateGeometry() override;
 

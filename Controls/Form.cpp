@@ -12,6 +12,8 @@
 #include "../Misc/Exceptions.hpp"
 #include "Label.hpp"
 #include "Panel.hpp"
+#include <algorithm>
+#include "../Drawing/Theme.hpp"
 
 namespace OSHGui
 {
@@ -39,7 +41,6 @@ namespace OSHGui
 		AddSubControl(captionBar_);
 
 		containerPanel_ = new Panel();
-		containerPanel_->SetLocation(Drawing::PointI(DefaultBorderPadding, DefaultBorderPadding + CaptionBar::DefaultCaptionBarHeight));
 		containerPanel_->SetBackColor(Drawing::Color::Empty());
 		AddSubControl(containerPanel_);
 
@@ -56,12 +57,18 @@ namespace OSHGui
 		Control::SetSize(size);
 
 		captionBar_->SetSize(size);
-		containerPanel_->SetSize(size.InflateEx(-DefaultBorderPadding * 2, -DefaultBorderPadding * 2 - CaptionBar::DefaultCaptionBarHeight));
+
+		const auto top = captionBar_->GetHeight();
+		containerPanel_->SetLocation(Drawing::PointI(DefaultBorderPadding, top));
+		containerPanel_->SetSize(size.InflateEx(-DefaultBorderPadding * 2, -DefaultBorderPadding - top));
 	}
 	//---------------------------------------------------------------------------
 	void Form::SetText(const Misc::AnsiString &text)
 	{
 		captionBar_->SetText(text);
+
+		//without a title there is no caption bar
+		SetSize(GetSize());
 	}
 	//---------------------------------------------------------------------------
 	const Misc::AnsiString& Form::GetText() const
@@ -168,16 +175,29 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		g.FillRectangle(GetBackColor() - Color::FromARGB(0, 100, 100, 100), RectangleF(PointF(), GetSize()));
-		const auto color = GetBackColor() - Color::FromARGB(0, 90, 90, 90);
-		g.FillRectangleGradient(ColorRectangle(GetBackColor(), GetBackColor(), color, color), RectangleF(PointF(1, 1), GetSize() - SizeF(2, 2)));
-		g.FillRectangle(GetBackColor() - Color::FromARGB(0, 50, 50, 50), RectangleF(PointF(5, captionBar_->GetBottom() + 2), SizeF(GetWidth() - 10, 1)));
+		const SizeF size = GetSize();
+		const auto outline = Theme::Get(ThemeColor::WindowOutline);
+		const auto top = Theme::Get(ThemeColor::WindowTop);
+		const auto inset = [&](float border) { return size - SizeF(border * 2, border * 2); };
+		Theme::DrawFrame(g, GetBackColor(), PointF(0, 0), size);
+		Theme::DrawFrame(g, outline, PointF(1, 1), inset(1));
+		for (auto i = 2; i < 6; ++i)
+		{
+			Theme::DrawFrame(g, Theme::Get(ThemeColor::WindowFrame), PointF(i, i), inset(i));
+		}
+		Theme::DrawFrame(g, outline, PointF(6, 6), inset(6));
+		Theme::DrawFrame(g, top, PointF(7, 7), inset(7));
+
+		const auto fade = std::min(40.0f, size.Height - 16);
+		g.FillRectangleGradient(ColorRectangle(top, GetBackColor()), PointF(8, 8), SizeF(size.Width - 16, fade));
+		g.FillRectangle(GetBackColor(), PointF(8, 8 + fade), SizeF(size.Width - 16, size.Height - 16 - fade));
+		g.FillRectangle(Theme::Accent(), PointF(8, 8), SizeF(size.Width - 16, 2));
 	}
 	//---------------------------------------------------------------------------
 	//Form::Captionbar::Button
 	//---------------------------------------------------------------------------
 	const Drawing::SizeI Form::CaptionBar::CaptionBarButton::DefaultSize(17, 17);
-	const Drawing::PointI Form::CaptionBar::CaptionBarButton::DefaultCrossOffset(8, 6);
+	const Drawing::PointI Form::CaptionBar::CaptionBarButton::DefaultCrossOffset(5, 5);
 	//---------------------------------------------------------------------------
 	Form::CaptionBar::CaptionBarButton::CaptionBarButton()
 	{
@@ -211,18 +231,13 @@ namespace OSHGui
 
 		const auto color = GetParent()->GetForeColor();
 
-		for (auto i = 0; i < 4; ++i)
-		{
-			g.FillRectangle(color, PointF(i, i), SizeF(3, 1));
-			g.FillRectangle(color, PointF(6 - i, i), SizeF(3, 1));
-			g.FillRectangle(color, PointF(i, 7 - i), SizeF(3, 1));
-			g.FillRectangle(color, PointF(6 - i, 7 - i), SizeF(3, 1));
-		}
+		Theme::DrawCross(g, color, PointF(0, 0), 7);
+
 	}
 	//---------------------------------------------------------------------------
 	//Form::Captionbar
 	//---------------------------------------------------------------------------
-	const Drawing::PointI Form::CaptionBar::DefaultTitleOffset(4, 4);
+	const Drawing::PointI Form::CaptionBar::DefaultTitleOffset(16, 13);
 	//---------------------------------------------------------------------------
 	Form::CaptionBar::CaptionBar()
 	{
@@ -230,6 +245,7 @@ namespace OSHGui
 		drag_ = false;
 
 		titleLabel_ = new Label();
+		titleLabel_->SetFont(Application::Instance().GetBoldFont());
 		titleLabel_->SetLocation(DefaultTitleOffset);
 		titleLabel_->SetBackColor(Drawing::Color::Empty());
 
@@ -243,9 +259,13 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void Form::CaptionBar::SetSize(const Drawing::SizeI &size)
 	{
-		Control::SetSize(Drawing::SizeI(size.Width, DefaultCaptionBarHeight));
+		const auto hasTitle = !GetText().empty();
 
-		closeButton_->SetLocation(Drawing::PointI(size.Width - CaptionBarButton::DefaultSize.Width - DefaultButtonPadding, 0));
+		Control::SetSize(Drawing::SizeI(size.Width, hasTitle ? DefaultCaptionBarHeight : EmptyCaptionBarHeight));
+
+		titleLabel_->SetVisible(hasTitle);
+		closeButton_->SetVisible(hasTitle);
+		closeButton_->SetLocation(Drawing::PointI(size.Width - CaptionBarButton::DefaultSize.Width - DefaultButtonPadding, 11));
 	}
 	//---------------------------------------------------------------------------
 	void Form::CaptionBar::SetText(const Misc::AnsiString &text)

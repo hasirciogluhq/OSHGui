@@ -7,6 +7,7 @@
  *  - Strings are UTF-8. Western European and Turkish letters are supported, others are replaced with '?'.
  *  - Colors are 0xAARRGGBB, coordinates are pixels.
  *  - Controls are ids, never pointers. 0 is no control. An id that is not valid anymore is an error, not a crash.
+ *  - Everything looks like the default theme until it is changed, see oshgui_set_theme_color and oshgui_set_default_font.
  *  - Controls belong to their parent and live until oshgui_shutdown.
  *  - Functions that return oshgui_bool return 0 on failure, see oshgui_last_error.
  */
@@ -34,6 +35,7 @@ extern "C" {
 typedef int32_t oshgui_bool;
 typedef uint32_t oshgui_control;
 typedef uint32_t oshgui_image;
+typedef uint32_t oshgui_font;
 
 /* ---- Lifetime ---- */
 
@@ -53,10 +55,52 @@ OSHGUI_API oshgui_bool oshgui_set_display_size(uint32_t width, uint32_t height);
 /* Draw the mouse cursor of the GUI (on by default). */
 OSHGUI_API oshgui_bool oshgui_set_cursor_visible(oshgui_bool visible);
 
-/* A font is built in (Droid Sans). Use these for another one: an installed font, or any TTF/OTF. */
-OSHGUI_API oshgui_bool oshgui_set_font(const char *name, float point_size);
-OSHGUI_API oshgui_bool oshgui_set_font_file(const char *path, float point_size);
-OSHGUI_API oshgui_bool oshgui_set_font_memory(const void *data, size_t size, float point_size);
+/* ---- Fonts: return 0 on failure. Any number of fonts can be used at the same time ---- */
+
+/* DejaVu Sans, it is part of the library. The default is 7.5 points. */
+OSHGUI_API oshgui_font oshgui_font_builtin(float point_size, oshgui_bool bold);
+/* An installed font, for example "Arial" */
+OSHGUI_API oshgui_font oshgui_font_name(const char *name, float point_size);
+/* TTF or OTF */
+OSHGUI_API oshgui_font oshgui_font_file(const char *path, float point_size);
+OSHGUI_API oshgui_font oshgui_font_memory(const void *data, size_t size, float point_size);
+/* Optional. Controls that use the font keep it. */
+OSHGUI_API oshgui_bool oshgui_font_free(oshgui_font font);
+/* bold_font is for captions and the values of track bars, 0 uses font. Call it before controls are created. */
+OSHGUI_API oshgui_bool oshgui_set_default_font(oshgui_font font, oshgui_font bold_font);
+
+/* ---- Theme ---- */
+
+enum
+{
+	OSHGUI_THEME_ACCENT = 0, /* selected tabs, checked boxes, bars and selected items */
+	OSHGUI_THEME_TEXT,
+	OSHGUI_THEME_FIELD_TEXT,
+	OSHGUI_THEME_BORDER,
+	OSHGUI_THEME_WINDOW,
+	OSHGUI_THEME_WINDOW_TOP,
+	OSHGUI_THEME_WINDOW_FRAME,
+	OSHGUI_THEME_WINDOW_OUTLINE,
+	OSHGUI_THEME_TAB,
+	OSHGUI_THEME_TAB_ACTIVE,
+	OSHGUI_THEME_TAB_OUTLINE,
+	OSHGUI_THEME_PAGE,
+	OSHGUI_THEME_PAGE_OUTLINE,
+	OSHGUI_THEME_GROUP,
+	OSHGUI_THEME_GROUP_OUTLINE,
+	OSHGUI_THEME_FIELD, /* buttons, text boxes, combo boxes and hotkeys */
+	OSHGUI_THEME_LIST,
+	OSHGUI_THEME_SELECTION,
+	OSHGUI_THEME_CHECK_BOX,
+	OSHGUI_THEME_BAR,
+	OSHGUI_THEME_SCROLL_BAR,
+	OSHGUI_THEME_COUNT
+};
+
+/* Changes the color for all controls, also for those that are created later. It replaces the colors that were set for
+   single controls. */
+OSHGUI_API oshgui_bool oshgui_set_theme_color(int32_t id, uint32_t color);
+OSHGUI_API oshgui_bool oshgui_get_theme_color(int32_t id, uint32_t *color);
 
 /* ---- Images and icons: return 0 on failure ---- */
 
@@ -152,7 +196,7 @@ OSHGUI_API oshgui_bool oshgui_text(const char *text);
 
 /* ---- Controls: return 0 on failure ---- */
 
-/* Forms are hidden until oshgui_show. */
+/* Forms are hidden until oshgui_show. A form with an empty title has no caption bar and no close button. */
 OSHGUI_API oshgui_control oshgui_form(const char *title, int32_t x, int32_t y, int32_t width, int32_t height);
 OSHGUI_API oshgui_control oshgui_label(oshgui_control parent, const char *text, int32_t x, int32_t y);
 OSHGUI_API oshgui_control oshgui_link_label(oshgui_control parent, const char *text, int32_t x, int32_t y);
@@ -165,6 +209,10 @@ OSHGUI_API oshgui_control oshgui_track_bar(oshgui_control parent, int32_t minimu
 OSHGUI_API oshgui_control oshgui_progress_bar(oshgui_control parent, int32_t minimum, int32_t maximum, int32_t x, int32_t y);
 OSHGUI_API oshgui_control oshgui_combo_box(oshgui_control parent, int32_t x, int32_t y);
 OSHGUI_API oshgui_control oshgui_list_box(oshgui_control parent, int32_t x, int32_t y);
+/* A field that shows a key. The user clicks it and presses the key. */
+OSHGUI_API oshgui_control oshgui_hotkey(oshgui_control parent, int32_t x, int32_t y);
+/* A small color field that opens a color picker. */
+OSHGUI_API oshgui_control oshgui_color_button(oshgui_control parent, int32_t x, int32_t y);
 OSHGUI_API oshgui_control oshgui_color_picker(oshgui_control parent, int32_t x, int32_t y);
 /* Has the size of the image. The image is stretched with oshgui_set_size. */
 OSHGUI_API oshgui_control oshgui_picture_box(oshgui_control parent, oshgui_image image, int32_t x, int32_t y);
@@ -185,19 +233,22 @@ OSHGUI_API oshgui_bool oshgui_get_bounds(oshgui_control control, int32_t *x, int
 OSHGUI_API oshgui_bool oshgui_set_fore_color(oshgui_control control, uint32_t color);
 OSHGUI_API oshgui_bool oshgui_set_back_color(oshgui_control control, uint32_t color);
 
+OSHGUI_API oshgui_bool oshgui_set_font(oshgui_control control, oshgui_font font);
+
+/* Track bar: the text after the value, for example "%" */
 OSHGUI_API oshgui_bool oshgui_set_text(oshgui_control control, const char *text);
 /* Copies the zero-terminated text and returns its full length without the zero. buffer may be NULL if size is 0. */
 OSHGUI_API size_t oshgui_get_text(oshgui_control control, char *buffer, size_t size);
 
 /* Check box and radio button: 0 or 1. Track bar and progress bar: the value.
-   Combo box, list box and tab control: the selected index, -1 if there is none. */
+   Combo box, list box and tab control: the selected index, -1 if there is none. Hotkey: the key code, 0 if there is none. */
 OSHGUI_API oshgui_bool oshgui_set_value(oshgui_control control, int32_t value);
 OSHGUI_API oshgui_bool oshgui_get_value(oshgui_control control, int32_t *value);
 
 /* Picture box, or the icon of a button. 0 removes it. */
 OSHGUI_API oshgui_bool oshgui_set_image(oshgui_control control, oshgui_image image);
 
-/* Color picker */
+/* Color picker and color button */
 OSHGUI_API oshgui_bool oshgui_set_color(oshgui_control control, uint32_t color);
 OSHGUI_API oshgui_bool oshgui_get_color(oshgui_control control, uint32_t *color);
 

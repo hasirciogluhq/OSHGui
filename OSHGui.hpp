@@ -60,6 +60,7 @@
 #include "Controls/TabPage.hpp"
 #include "Controls/PictureBox.hpp"
 #include "Controls/ColorPicker.hpp"
+#include "Controls/ColorButton.hpp"
 #include "Controls/ColorBar.hpp"
 #include "Controls/ScrollBar.hpp"
 #include "Controls/HotkeyControl.hpp"

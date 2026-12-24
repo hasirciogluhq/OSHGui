@@ -9,6 +9,7 @@
 #include <locale>
 #include "ListBox.hpp"
 #include "ScrollBar.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 #include "../Misc/Intersection.hpp"
 
@@ -296,25 +297,21 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
+		g.FillRectangle(Theme::Border(), PointF(0, 0), GetSize());
 		g.FillRectangle(GetBackColor(), PointF(1, 1), GetSize() - SizeF(2, 2));
-
-		const auto color = GetBackColor() + Color::FromARGB(0, 54, 53, 52);
-		g.FillRectangle(color, PointF(1, 0), SizeF(GetWidth() - 2, 1));
-		g.FillRectangle(color, PointF(0, 1), SizeF(1, GetHeight() - 2));
-		g.FillRectangle(color, PointF(GetWidth() - 1, 1), SizeF(1, GetHeight() - 2));
-		g.FillRectangle(color, PointF(1, GetHeight() - 1), SizeF(GetWidth() - 2, 1));
 
 		const auto itemX = 4;
 		const auto itemY = 5;
 		const auto padding = GetFont()->GetFontHeight() + DefaultItemPadding;
 		for (int i = 0; i < maxVisibleItems_ && i + firstVisibleItemIndex_ < static_cast<int>(items_.size()); ++i)
 		{
-			if (firstVisibleItemIndex_ + i == selectedIndex_)
+			const auto selected = firstVisibleItemIndex_ + i == selectedIndex_;
+			if (selected)
 			{
-				g.FillRectangle(Color::Red(), PointF(itemX - 1, itemY + i * padding - 1), SizeF(itemAreaSize_.Width + 2, padding));
+				g.FillRectangle(Theme::Get(ThemeColor::Selection), PointF(1, itemY + i * padding - 1), SizeF(itemAreaSize_.Width + 6, padding));
 			}
 
-			g.DrawString(items_[firstVisibleItemIndex_ + i]->GetItemText(), GetFont(), GetForeColor(), PointF(itemX + 1, itemY + i * padding));
+			g.DrawString(GetFont()->Shorten(items_[firstVisibleItemIndex_ + i]->GetItemText(), itemAreaSize_.Width), GetFont(), selected ? Theme::Accent() : GetForeColor(), PointF(itemX + 1, itemY + i * padding));
 		}
 	}
 	//---------------------------------------------------------------------------

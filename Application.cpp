@@ -27,32 +27,7 @@ namespace OSHGui
 		  MouseEnteredControl(nullptr),
 		  isEnabled_(false)
 	{
-		Drawing::Style style;
-
-		#define MakeStyle(type, color1, color2) style.SetControlStyle(type, { color1, color2 })
-
-		MakeStyle(ControlType::Label,		Drawing::Color::White(), Drawing::Color::Empty());
-		MakeStyle(ControlType::LinkLabel,	Drawing::Color::White(), Drawing::Color::Empty());
-		MakeStyle(ControlType::Button,		Drawing::Color::White(), Drawing::Color(0xFF4E4E4E));
-		MakeStyle(ControlType::CheckBox,	Drawing::Color::White(), Drawing::Color(0xFF222222));
-		MakeStyle(ControlType::RadioButton, Drawing::Color::White(), Drawing::Color(0xFF222222));
-		MakeStyle(ControlType::ColorBar,	Drawing::Color::White(), Drawing::Color::Empty());
-		MakeStyle(ControlType::ColorPicker,	Drawing::Color::Empty(),	Drawing::Color::Empty());
-		MakeStyle(ControlType::ComboBox,	Drawing::Color::White(), Drawing::Color(0xFF4E4E4E));
-		MakeStyle(ControlType::Form,		Drawing::Color::White(), Drawing::Color(0xFF7C7B79));
-		MakeStyle(ControlType::GroupBox,	Drawing::Color::White(), Drawing::Color::Empty());
-		MakeStyle(ControlType::ListBox,		Drawing::Color::White(), Drawing::Color(0xFF171614));
-		MakeStyle(ControlType::Panel,		Drawing::Color::Empty(),	Drawing::Color::Empty());
-		MakeStyle(ControlType::PictureBox,	Drawing::Color::Empty(),	Drawing::Color::Empty());
-		MakeStyle(ControlType::ProgressBar,	Drawing::Color(0xFF5A5857),	Drawing::Color::Empty());
-		MakeStyle(ControlType::ScrollBar,	Drawing::Color(0xFFAFADAD), Drawing::Color(0xFF585552));
-		MakeStyle(ControlType::TabControl,	Drawing::Color::White(), Drawing::Color(0xFF737373));
-		MakeStyle(ControlType::TabPage,		Drawing::Color::White(), Drawing::Color(0xFF474747));
-		MakeStyle(ControlType::TextBox,		Drawing::Color::White(), Drawing::Color(0xFF242321));
-		MakeStyle(ControlType::TrackBar,	Drawing::Color::White(), Drawing::Color::Empty());
-		MakeStyle(ControlType::HotkeyControl, Drawing::Color::White(), Drawing::Color(0xFF242321));
-
-		SetStyle(style);
+		SetStyle(Drawing::Style());
 	}
 	//---------------------------------------------------------------------------
 	Application& Application::Instance()
@@ -121,9 +96,20 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void Application::SetDefaultFont(const Drawing::FontPtr &defaultFont)
 	{
+		SetDefaultFont(defaultFont, defaultFont);
+	}
+	//---------------------------------------------------------------------------
+	void Application::SetDefaultFont(const Drawing::FontPtr &defaultFont, const Drawing::FontPtr &boldFont)
+	{
 		defaultFont_ = defaultFont;
+		boldFont_ = boldFont;
 
 		guiSurface_.Invalidate();
+	}
+	//---------------------------------------------------------------------------
+	const Drawing::FontPtr& Application::GetBoldFont() const
+	{
+		return boldFont_;
 	}
 	//---------------------------------------------------------------------------
 	const Drawing::PointF& Application::GetCursorLocation() const

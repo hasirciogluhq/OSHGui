@@ -11,13 +11,14 @@
 #include <iterator>
 #include "HotkeyControl.hpp"
 #include "TextBox.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 #include "../Misc/Intersection.hpp"
 
 namespace OSHGui
 {
 	std::map<Key, Misc::AnsiString> HotkeyControl::HotkeyNames;
-	const Drawing::SizeI HotkeyControl::DefaultSize(100, 24);
+	const Drawing::SizeI HotkeyControl::DefaultSize(160, 20);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -29,7 +30,7 @@ namespace OSHGui
 		if (HotkeyNames.empty())
 		{
 			#define EnumToString(x) #x
-			HotkeyNames[Key::None] = EnumToString(None);
+			HotkeyNames[Key::None] = "";
 			HotkeyNames[Key::LButton] = EnumToString(LButton);
 			HotkeyNames[Key::RButton] = EnumToString(RButton);
 			HotkeyNames[Key::Cancel] = EnumToString(Cancel);
@@ -374,13 +375,7 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		for (auto i = 0; i < 4; ++i)
-		{
-			g.FillRectangle(GetForeColor(), clearButtonLocation_ + PointF(i, i), SizeF(3, 1));
-			g.FillRectangle(GetForeColor(), clearButtonLocation_ + PointF(6 - i, i), SizeF(3, 1));
-			g.FillRectangle(GetForeColor(), clearButtonLocation_ + PointF(i, 7 - i), SizeF(3, 1));
-			g.FillRectangle(GetForeColor(), clearButtonLocation_ + PointF(6 - i, 7 - i), SizeF(3, 1));
-		}
+		Theme::DrawCross(g, GetForeColor(), clearButtonLocation_ + PointF(1, 2), 5);
 	}
 	//---------------------------------------------------------------------------
 	//Event-Handling

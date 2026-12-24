@@ -121,8 +121,8 @@ namespace OSHGui
 		
 		Drawing::PointI clearButtonLocation_;
 
-		Key hotkey_;
-		Key modifier_;
+		Key hotkey_ = Key::None;
+		Key modifier_ = Key::None;
 
 		HotkeyChangedEvent hotkeyChangedEvent_;
 	};

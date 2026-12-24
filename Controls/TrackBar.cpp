@@ -7,16 +7,16 @@
  */
 
 #include "TrackBar.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
-#include "../Misc/Intersection.hpp"
+#include <algorithm>
 
 namespace OSHGui
 {
 	//---------------------------------------------------------------------------
 	//static attributes
 	//---------------------------------------------------------------------------
-	const Drawing::SizeI TrackBar::SliderSize(8, 16);
-	const Drawing::SizeI TrackBar::DefaultSize(110, TrackBar::SliderSize.Height + 2);
+	const Drawing::SizeI TrackBar::DefaultSize(160, 16);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -24,14 +24,12 @@ namespace OSHGui
 		: drag_(false),
 		  minimum_(1),
 		  maximum_(10),
-		  tickFrequency_(1),
-		  sliderLocation_(-SliderSize.Width / 2, 1)
+		  value_(0),
+		  tickFrequency_(1)
 	{
 		type_ = ControlType::TrackBar;
 	
 		SetSize(DefaultSize);
-
-		SetValueInternal(0);
 
 		ApplyStyle(Application::Instance().GetStyle());
 	}
@@ -40,16 +38,19 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void TrackBar::SetSize(const Drawing::SizeI &size)
 	{
-		if (size.Height < SliderSize.Height + 2)
-		{
-			Control::SetSize(Drawing::SizeI(size.Width, SliderSize.Height + 2));
-		}
-		else
-		{
-			Control::SetSize(size);
-		}
+		Control::SetSize(Drawing::SizeI(size.Width, std::max(size.Height, static_cast<int>(BarHeight))));
+	}
+	//---------------------------------------------------------------------------
+	void TrackBar::SetSuffix(const Misc::AnsiString &suffix)
+	{
+		suffix_ = suffix;
 
-		SetValueInternal(value_);
+		Invalidate();
+	}
+	//---------------------------------------------------------------------------
+	const Misc::AnsiString& TrackBar::GetSuffix() const
+	{
+		return suffix_;
 	}
 	//---------------------------------------------------------------------------
 	void TrackBar::SetMinimum(int minimum)
@@ -107,36 +108,16 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void TrackBar::SetValueInternal(int value)
 	{
-		pixelsPerTick_ = (float)(GetWidth() - SliderSize.Width) / ((maximum_ - minimum_) / tickFrequency_);
+		value = std::max(0, std::min(value, maximum_ - minimum_));
 
-		if (value < 0)
-		{
-			value = 0;
-		}
-		if (value > maximum_ - minimum_)
-		{
-			value = maximum_ - minimum_;
-		}
-		
+		Invalidate();
+
 		if (value_ != value)
 		{
 			value_ = value;
-			
+
 			valueChangedEvent_.Invoke(this);
-
-			const auto tick = value / tickFrequency_;
-			sliderLocation_.Left = tick * pixelsPerTick_;
-			sliderAbsoluteLocation_.Left = absoluteLocation_.Left + sliderLocation_.Left;
-
-			Invalidate();
 		}
-	}
-	//---------------------------------------------------------------------------
-	void TrackBar::CalculateAbsoluteLocation()
-	{
-		Control::CalculateAbsoluteLocation();
-
-		sliderAbsoluteLocation_ = absoluteLocation_ + sliderLocation_;
 	}
 	//---------------------------------------------------------------------------
 	void TrackBar::PopulateGeometry()
@@ -145,21 +126,24 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		if (!GetBackColor().IsTranslucent())
+		const auto fraction = maximum_ > minimum_ ? static_cast<float>(value_) / (maximum_ - minimum_) : 0.0f;
+		const auto width = Theme::DrawBar(g, GetBackColor(), Theme::AccentGradient(), SizeF(GetWidth(), BarHeight), fraction);
+
+		//the value is centered on the end of the bar
+		const auto font = font_ ? font_ : Application::Instance().GetBoldFont();
+		const auto text = std::to_string(GetValue()) + suffix_;
+		const PointF location(static_cast<float>(static_cast<int>(1 + width - font->GetTextExtent(text) / 2)), 0);
+		for (auto y = -1; y <= 1; ++y)
 		{
-			g.FillRectangle(GetBackColor(), PointF(0, 0), GetSize());
+			for (auto x = -1; x <= 1; ++x)
+			{
+				if (x != 0 || y != 0)
+				{
+					g.DrawString(text, font, Theme::Border(), location + PointF(x, y));
+				}
+			}
 		}
-
-		const auto color = isFocused_ || isInside_ ? GetForeColor() + Color::FromARGB(0, 43, 43, 43) : GetForeColor();
-
-		const auto tickCount = 1 + (maximum_ - minimum_) / tickFrequency_;
-		for (auto i = 0; i < tickCount; ++i)
-		{
-			const auto x = SliderSize.Width / 2 + i * pixelsPerTick_;
-			g.FillRectangle(color, PointF(x, DefaultTickOffset), SizeF(1, 5));
-		}
-
-		g.FillRectangle(color, sliderLocation_, SliderSize);
+		g.DrawString(text, font, GetForeColor(), location);
 	}
 	//---------------------------------------------------------------------------
 	//Event-Handling
@@ -168,11 +152,9 @@ namespace OSHGui
 	{
 		Control::OnMouseDown(mouse);
 
-		if (Intersection::TestRectangle(sliderAbsoluteLocation_, SliderSize, mouse.GetLocation()))
-		{
-			drag_ = true;
-			OnGotMouseCapture();
-		}
+		drag_ = true;
+		OnGotMouseCapture();
+		HandleMouseEvent(mouse);
 	}
 	//---------------------------------------------------------------------------
 	void TrackBar::OnMouseUp(const MouseMessage &mouse)
@@ -181,16 +163,6 @@ namespace OSHGui
 
 		drag_ = false;
 		OnLostMouseCapture();
-	}
-	//---------------------------------------------------------------------------
-	void TrackBar::OnMouseClick(const MouseMessage &mouse)
-	{
-		Control::OnMouseClick(mouse);
-
-		if (!drag_)
-		{
-			HandleMouseEvent(mouse);
-		}
 	}
 	//---------------------------------------------------------------------------
 	void TrackBar::OnMouseMove(const MouseMessage &mouse)
@@ -205,8 +177,10 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void TrackBar::HandleMouseEvent(const MouseMessage &mouse)
 	{
-		int tick = (mouse.GetLocation().Left - absoluteLocation_.Left) / pixelsPerTick_;
-		SetValueInternal(tick * tickFrequency_);
+		const auto width = std::max(1, GetWidth() - 2);
+		const auto position = std::max(0, std::min(mouse.GetLocation().X - absoluteLocation_.X - 1, width));
+		const auto value = static_cast<float>(position) / width * (maximum_ - minimum_);
+		SetValueInternal(static_cast<int>(value / tickFrequency_ + 0.5f) * tickFrequency_);
 	}
 	//---------------------------------------------------------------------------
 	void TrackBar::OnMouseScroll(const MouseMessage &mouse)

@@ -168,14 +168,24 @@ namespace OSHGui
 			return font;
 		}
 		//---------------------------------------------------------------------------
-		FontPtr FontManager::LoadBuiltInFont(float pointSize, bool antiAliased)
+		FontPtr FontManager::LoadBuiltInFont(float pointSize, bool antiAliased, bool bold)
 		{
-			static const uint8_t droidSans[] = {
-				#include "DroidSans.ttf.h"
+			static const uint8_t regularFont[] = {
+				#include "DejaVuSans.ttf.h"
+			};
+			static const uint8_t boldFont[] = {
+				#include "DejaVuSans-Bold.ttf.h"
 			};
 
 			Misc::RawDataContainer data;
-			data.GetData().assign(std::begin(droidSans), std::end(droidSans));
+			if (bold)
+			{
+				data.GetData().assign(std::begin(boldFont), std::end(boldFont));
+			}
+			else
+			{
+				data.GetData().assign(std::begin(regularFont), std::end(regularFont));
+			}
 			return LoadFontFromMemory(data, pointSize, antiAliased);
 		}
 		//---------------------------------------------------------------------------

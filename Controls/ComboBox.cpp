@@ -8,6 +8,7 @@
 #include "ComboBox.hpp"
 #include "ListBox.hpp"
 #include "ScrollBar.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 #include "../Misc/Intersection.hpp"
 
@@ -102,7 +103,7 @@ namespace OSHGui
 		listBox_->ExpandSizeToShowItems(4);
 		listBox_->GetSelectedIndexChangedEvent() += SelectedIndexChangedEventHandler([this](Control*)
 		{
-			button_->SetText(listBox_->GetSelectedItem()->GetItemText());
+			SetText(listBox_->GetSelectedItem()->GetItemText());
 			if (listBox_->GetVisible())
 			{
 				Collapse();
@@ -135,7 +136,7 @@ namespace OSHGui
 		});
 		AddSubControl(listBox_);
 
-		SetSize(Drawing::SizeI(160, 24));
+		SetSize(Drawing::SizeI(160, 20));
 		
 		ApplyStyle(Application::Instance().GetStyle());
 	}
@@ -149,6 +150,8 @@ namespace OSHGui
 		button_->SetSize(size);
 		listBox_->SetLocation(0, button_->GetBottom() + 2);
 		listBox_->SetSize(size.Width, listBox_->GetHeight());
+
+		SetText(text_);
 	}
 	//---------------------------------------------------------------------------
 	void ComboBox::SetFont(const Drawing::FontPtr &font)
@@ -178,12 +181,13 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void ComboBox::SetText(const Misc::AnsiString &text)
 	{
-		button_->SetText(text);
+		text_ = text;
+		button_->SetText(GetFont()->Shorten(text, GetWidth() - 28));
 	}
 	//---------------------------------------------------------------------------
 	const Misc::AnsiString& ComboBox::GetText() const
 	{
-		return button_->GetText();
+		return text_;
 	}
 	//---------------------------------------------------------------------------
 	bool ComboBox::GetIsFocused() const
@@ -241,6 +245,13 @@ namespace OSHGui
 	}
 	//---------------------------------------------------------------------------
 	//Runtime-Functions
+	//---------------------------------------------------------------------------
+	void ComboBox::ApplyStyle(const Drawing::Style &style)
+	{
+		Control::ApplyStyle(style);
+
+		listBox_->SetBackColor(style.GetColor(Drawing::ThemeColor::List));
+	}
 	//---------------------------------------------------------------------------
 	void ComboBox::Expand()
 	{
@@ -358,15 +369,11 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		const auto color = isFocused_ || isInside_ ? GetBackColor() + GetMouseOverFocusColor() : GetBackColor();
+		Theme::DrawField(g, GetBackColor(), realSize_, isInside_);
 
-		g.FillRectangle(color, PointF(0, 1), realSize_ - SizeF(0, 2));
-		g.FillRectangle(color, PointF(1, 0), realSize_ - SizeF(2, 0));
-		g.FillRectangleGradient(ColorRectangle(color, color - Color::FromARGB(0, 20, 20, 20)), PointF(1, 1), realSize_ - SizeF(2, 2));
-
-		const auto arrowLeft = realSize_.Width - 9;
-		const auto arrowTop = realSize_.Height - 11;
-		for (auto i = 0; i < 4; ++i)
+		const auto arrowLeft = realSize_.Width - 10;
+		const auto arrowTop = realSize_.Height / 2 + 1;
+		for (auto i = 0; i < 3; ++i)
 		{
 			g.FillRectangle(GetForeColor(), PointF(arrowLeft - i, arrowTop - i), SizeF(1 + i * 2, 1));
 		}

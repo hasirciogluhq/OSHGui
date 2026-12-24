@@ -71,6 +71,7 @@ namespace OSHGui
 			g.FillRectangle(GetBackColor(), RectangleF(PointF(), GetSize()));
 		}
 		
+		g.DrawString(textHelper_.GetText(), GetFont(), Color::FromARGB(160, 0, 0, 0), PointF(1, 1));
 		g.DrawString(textHelper_.GetText(), GetFont(), GetForeColor(), PointF(0, 0));
 	}
 	//---------------------------------------------------------------------------

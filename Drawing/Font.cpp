@@ -75,6 +75,21 @@ namespace OSHGui
 			return pos != glyphMap.end() ? &pos->second : nullptr;
 		}
 		//---------------------------------------------------------------------------
+		Misc::AnsiString Font::Shorten(const Misc::AnsiString &text, float width) const
+		{
+			if (GetTextExtent(text) <= width)
+			{
+				return text;
+			}
+
+			auto length = text.length();
+			while (length > 0 && GetTextExtent(text.substr(0, length) + "...") > width)
+			{
+				--length;
+			}
+			return text.substr(0, length) + "...";
+		}
+		//---------------------------------------------------------------------------
 		float Font::GetTextExtent(const Misc::AnsiString &text, float scaleX) const
 		{
 			auto current = 0.f;

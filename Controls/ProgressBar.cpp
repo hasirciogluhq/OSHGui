@@ -7,6 +7,7 @@
  */
 
 #include "ProgressBar.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 
 namespace OSHGui
@@ -14,7 +15,7 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	//static attributes
 	//---------------------------------------------------------------------------
-	const Drawing::SizeI ProgressBar::DefaultSize(112, 24);
+	const Drawing::SizeI ProgressBar::DefaultSize(160, 6);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -29,7 +30,7 @@ namespace OSHGui
 		
 		ApplyStyle(Application::Instance().GetStyle());
 
-		SetBarColor(Drawing::Color(0xFF67AFF5));
+		SetBarColor(Drawing::Theme::Accent());
 
 		canRaiseEvents_ = false;
 	}
@@ -119,21 +120,8 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		if (!GetBackColor().IsTranslucent())
-		{
-			g.FillRectangle(GetBackColor(), PointF(1, 0), GetSize() - SizeF(2, 0));
-			g.FillRectangle(GetBackColor(), PointF(0, 1), GetSize() - SizeF(0, 2));
-		}
-
-		g.FillRectangle(GetForeColor(), PointF(1, 0), SizeF(GetWidth() - 2, 1));
-		g.FillRectangle(GetForeColor(), PointF(1, GetHeight() - 1), SizeF(GetWidth() - 2, 1));
-		g.FillRectangle(GetForeColor(), PointF(0, 1), SizeF(1, GetHeight() - 2));
-		g.FillRectangle(GetForeColor(), PointF(GetWidth() - 1, 1), SizeF(1, GetHeight() - 2));
-		
-		for (auto i = static_cast<int>(value_ / ((max_ - min_) / ((GetWidth() - 4) / 12.0f)) - 1); i >= 0; --i)
-		{
-			g.FillRectangle(barColor_, PointF(4 + i * 12, 4), SizeF(8, GetHeight() - 8));
-		}
+		const auto fraction = max_ > min_ ? static_cast<float>(value_ - min_) / (max_ - min_) : 0.0f;
+		Theme::DrawBar(g, GetBackColor(), ColorRectangle(barColor_, Theme::Shade(barColor_, 0.78f)), GetSize(), fraction);
 	}
 	//---------------------------------------------------------------------------
 }

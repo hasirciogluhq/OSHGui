@@ -33,9 +33,16 @@ extern "C" {
     pub fn oshgui_last_error() -> *const c_char;
     pub fn oshgui_set_display_size(width: u32, height: u32) -> i32;
     pub fn oshgui_set_cursor_visible(visible: i32) -> i32;
-    pub fn oshgui_set_font(name: *const c_char, point_size: f32) -> i32;
-    pub fn oshgui_set_font_file(path: *const c_char, point_size: f32) -> i32;
-    pub fn oshgui_set_font_memory(data: *const c_void, size: usize, point_size: f32) -> i32;
+
+    pub fn oshgui_font_builtin(point_size: f32, bold: i32) -> u32;
+    pub fn oshgui_font_name(name: *const c_char, point_size: f32) -> u32;
+    pub fn oshgui_font_file(path: *const c_char, point_size: f32) -> u32;
+    pub fn oshgui_font_memory(data: *const c_void, size: usize, point_size: f32) -> u32;
+    pub fn oshgui_font_free(font: u32) -> i32;
+    pub fn oshgui_set_default_font(font: u32, bold_font: u32) -> i32;
+    pub fn oshgui_set_font(control: u32, font: u32) -> i32;
+    pub fn oshgui_set_theme_color(id: i32, color: u32) -> i32;
+    pub fn oshgui_get_theme_color(id: i32, color: *mut u32) -> i32;
 
     pub fn oshgui_image_file(path: *const c_char) -> u32;
     pub fn oshgui_image_memory(data: *const c_void, size: usize) -> u32;
@@ -61,6 +68,8 @@ extern "C" {
     pub fn oshgui_progress_bar(parent: u32, minimum: i32, maximum: i32, x: i32, y: i32) -> u32;
     pub fn oshgui_combo_box(parent: u32, x: i32, y: i32) -> u32;
     pub fn oshgui_list_box(parent: u32, x: i32, y: i32) -> u32;
+    pub fn oshgui_hotkey(parent: u32, x: i32, y: i32) -> u32;
+    pub fn oshgui_color_button(parent: u32, x: i32, y: i32) -> u32;
     pub fn oshgui_color_picker(parent: u32, x: i32, y: i32) -> u32;
     pub fn oshgui_picture_box(parent: u32, image: u32, x: i32, y: i32) -> u32;
     pub fn oshgui_panel(parent: u32, x: i32, y: i32) -> u32;

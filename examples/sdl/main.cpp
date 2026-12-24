@@ -1,12 +1,15 @@
 // Simple example. SDL is only used here: it creates the window, sends the input and draws the triangles.
-// Usage: example [screenshot.bmp]
+// Usage: example [screenshot.bmp] [tab index]
 
 #include "Bindings/oshgui.hpp"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <cstdlib>
+#include <initializer_list>
 #include <iostream>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 static int ToKey(SDL_Keycode key)
@@ -104,27 +107,132 @@ static void Draw(SDL_Renderer *renderer, std::unordered_map<uint32_t, SDL_Textur
 	SDL_SetRenderClipRect(renderer, nullptr);
 }
 
-// A small green check mark, normally this would be oshgui::Image::file("icon.png").
+// A small check mark, normally this would be oshgui::Image::file("icon.png").
 static oshgui::Image CreateIcon()
 {
-	std::vector<uint32_t> pixels(16 * 16, 0);
-	for (int i = 0; i < 12; ++i)
+	std::vector<uint32_t> pixels(12 * 12, 0);
+	for (int i = 0; i < 10; ++i)
 	{
-		const auto x = 2 + i;
-		const auto y = i < 4 ? 8 + i : 14 - i;
-		for (int j = 0; j < 3; ++j)
+		const auto y = i < 3 ? 6 + i : 11 - i;
+		for (int j = 0; j < 2; ++j)
 		{
-			pixels[static_cast<size_t>((y - j + 1) * 16 + x)] = 0xFF60D060;
+			pixels[static_cast<size_t>((y - j + 1) * 12 + 1 + i)] = 0xFF8873CE;
 		}
 	}
-	return oshgui::Image::rgba(pixels.data(), 16, 16);
+	return oshgui::Image::rgba(pixels.data(), 12, 12);
 }
+
+static oshgui::CheckBox AddCheck(const oshgui::Container &parent, const char *text, int y, bool checked)
+{
+	oshgui::CheckBox box(parent, text, 20, y + 1);
+	box.set_value(checked);
+	return box;
+}
+
+static oshgui::ComboBox AddCombo(const oshgui::Container &parent, const char *text, int y, std::initializer_list<const char*> items)
+{
+	oshgui::Label(parent, text, 39, y + 1);
+	oshgui::ComboBox combo(parent, 39, y + 14);
+	for (const auto item : items)
+	{
+		combo.add_item(item);
+	}
+	combo.set_value(0);
+	return combo;
+}
+
+static oshgui::TrackBar AddTrack(const oshgui::Container &parent, const char *text, int y, int maximum, int value, const char *suffix)
+{
+	oshgui::Label(parent, text, 39, y + 1);
+	oshgui::TrackBar track(parent, 0, maximum, 39, y + 14);
+	track.set_suffix(suffix);
+	track.set_value(value);
+	return track;
+}
+
+static oshgui::GroupBox AddGroup(const oshgui::Container &parent, const char *text, int column, int y, int height)
+{
+	oshgui::GroupBox group(parent, text, 16 + column * 279, y);
+	group.set_size(262, height);
+	return group;
+}
+
+static void CreateGeneral(const oshgui::Container &page)
+{
+	const auto application = AddGroup(page, "Application", 0, 5, 335);
+	oshgui::TabControl left(application, 7, 7);
+	left.set_size(241, 300);
+	const oshgui::TabPage general(left, "General");
+	const oshgui::TabPage updates(left, "Updates");
+	AddCheck(general, "Enabled", 8, true);
+	oshgui::Label(general, "Activation key", 39, 27);
+	oshgui::Hotkey(general, 39, 40).set_value('J');
+	AddCheck(general, "Start minimized", 66, false);
+	AddCheck(general, "Silent", 84, true);
+	AddCheck(general, "Auto save", 102, true);
+	AddCheck(general, "Quick start", 120, true);
+	AddCombo(general, "Automatic backup", 138, { "Every hour", "Every day", "Every week", "Never, I like to live dangerously" });
+	AddCheck(general, "Keep old backups", 178, true);
+	AddCheck(general, "Compress backups", 196, true);
+	AddCheck(updates, "Check for updates", 8, true);
+
+	const auto network = AddGroup(page, "Network", 1, 5, 335);
+	oshgui::TabControl right(network, 7, 7);
+	right.set_size(241, 300);
+	const oshgui::TabPage proxy(right, "Proxy");
+	const oshgui::TabPage limits(right, "Limits");
+	AddCheck(proxy, "Enabled", 8, false);
+	oshgui::Label(proxy, "Address", 39, 27);
+	oshgui::TextBox(proxy, "localhost", 39, 40);
+	AddCheck(limits, "Enabled", 8, true);
+	AddCombo(limits, "Type", 26, { "Adaptive", "Fixed" });
+	AddCombo(limits, "Priority", 66, { "Default", "Low", "High" });
+	AddTrack(limits, "Connections", 106, 14, 6, "");
+	right.set_value(1);
+}
+
+static void CreateDisplay(const oshgui::Container &page)
+{
+	const auto image = AddGroup(page, "Image", 0, 5, 335);
+	AddCheck(image, "Full screen", 10, true);
+	AddTrack(image, "Brightness", 28, 100, 100, "%");
+	AddTrack(image, "Transparency", 58, 100, 30, "%");
+
+	const auto greeting = AddGroup(page, "Greeting", 1, 5, 120);
+	const oshgui::Label label(greeting, "What is your name?", 39, 10);
+	const oshgui::TextBox name(greeting, "", 39, 26);
+	const oshgui::Button hello(greeting, "Say hello", 39, 54);
+	hello.set_icon(CreateIcon());
+	hello.on_click([=] { label.set_text("Hello " + name.text() + "!"); });
+}
+
+// Every color of the theme can be changed at runtime.
+static void CreateTheme(oshgui::Gui &gui, const oshgui::Container &page)
+{
+	const auto group = AddGroup(page, "Colors", 0, 5, 335);
+	const std::pair<const char*, int> colors[] = {
+		{ "Accent", OSHGUI_THEME_ACCENT }, { "Text", OSHGUI_THEME_TEXT }, { "Window", OSHGUI_THEME_WINDOW }, { "Page", OSHGUI_THEME_PAGE },
+		{ "Group", OSHGUI_THEME_GROUP }, { "Field", OSHGUI_THEME_FIELD }, { "Check box", OSHGUI_THEME_CHECK_BOX }
+	};
+	auto y = 10;
+	for (const auto &color : colors)
+	{
+		oshgui::Label(group, color.first, 20, y);
+		const oshgui::ColorButton button(group, 200, y + 2);
+		button.set_color(gui.theme_color(color.second));
+		button.on_change([&gui, button, id = color.second] { gui.set_theme_color(id, button.color()); });
+		y += 18;
+	}
+}
+
+static const int Width = 612;
+static const int Height = 416;
 
 int main(int argc, char **argv)
 {
 	SDL_Window *window = nullptr;
 	SDL_Renderer *renderer = nullptr;
-	if (!SDL_Init(SDL_INIT_VIDEO) || !SDL_CreateWindowAndRenderer("OSHGui example", 640, 480, SDL_WINDOW_RESIZABLE, &window, &renderer))
+	if (!SDL_Init(SDL_INIT_VIDEO) || !SDL_CreateWindowAndRenderer("OSHGui example", Width, Height, 0, &window, &renderer))
 	{
 		std::cerr << SDL_GetError() << "\n";
 		return 1;
@@ -135,29 +243,19 @@ int main(int argc, char **argv)
 
 	try
 	{
-		oshgui::Gui gui(640, 480);
+		oshgui::Gui gui(Width, Height);
 
-		oshgui::Form form("OSHGui", 60, 50, 360, 300);
-		oshgui::Label greeting(form, "What is your name?", 10, 12);
-		oshgui::TextBox name(form, "", 10, 34);
-		oshgui::Button hello(form, "Say hello", 130, 32);
-		hello.set_icon(CreateIcon());
-		hello.on_click([=] { greeting.set_text("Hello " + name.text() + "!"); });
-
-		oshgui::CheckBox enabled(form, "Button enabled", 10, 72);
-		enabled.set_value(1);
-		enabled.on_change([=] { hello.set_enabled(enabled.value() != 0); });
-
-		oshgui::ProgressBar progress(form, 0, 100, 10, 140);
-		oshgui::TrackBar slider(form, 0, 100, 10, 104);
-		slider.on_change([=] { progress.set_value(slider.value()); });
-		slider.set_value(40);
-
-		oshgui::ComboBox languages(form, 10, 180);
-		languages.add_item("C++");
-		languages.add_item("Rust");
-		languages.set_value(0);
-
+		// without a title the form has no caption bar
+		oshgui::Form form("", 0, 0, Width, Height);
+		oshgui::TabControl tabs(form, 10, 8);
+		tabs.set_size(576, 380);
+		CreateGeneral(oshgui::TabPage(tabs, "General"));
+		CreateDisplay(oshgui::TabPage(tabs, "Display"));
+		CreateTheme(gui, oshgui::TabPage(tabs, "Theme"));
+		if (argc > 2)
+		{
+			tabs.set_value(std::atoi(argv[2]));
+		}
 		form.show();
 
 		std::unordered_map<uint32_t, SDL_Texture*> textures;

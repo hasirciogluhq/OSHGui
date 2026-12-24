@@ -8,6 +8,7 @@
 
 #include "TabPage.hpp"
 #include "TabControl.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 
 namespace OSHGui
@@ -100,11 +101,17 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		if (!parent_->GetBackColor().IsTranslucent())
+		//tabs inside of a group or an other page have no box
+		if (!static_cast<TabControl*>(parent_)->IsNested())
 		{
-			g.FillRectangle(parent_->GetBackColor() + Color::FromARGB(0, 32, 32, 32), PointF(0, 0), GetSize());
-			g.FillRectangleGradient(ColorRectangle(parent_->GetBackColor(), parent_->GetBackColor() - Color::FromARGB(0, 20, 20, 20)), PointF(1, 1), GetSize() - SizeF(2, 2));
+			g.FillRectangle(Theme::Get(ThemeColor::PageOutline), PointF(0, 0), GetSize());
+			g.FillRectangle(parent_->GetBackColor(), PointF(1, 1), GetSize() - SizeF(2, 2));
 		}
+		else
+		{
+			g.FillRectangle(Theme::Shade(Theme::Get(ThemeColor::PageOutline), 0.93f), PointF(0, 0), SizeF(GetWidth(), 1));
+		}
+
 	}
 	//---------------------------------------------------------------------------
 }

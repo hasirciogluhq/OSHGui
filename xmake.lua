@@ -27,7 +27,7 @@ target("oshgui")
     -- the static library contains freetype, so there is only one file to link
     set_policy("build.merge_archive", true)
     add_rules("utils.bin2c", {extensions = {".ttf"}, nozeroend = true})
-    add_files("Resources/DroidSans.ttf")
+    add_files("Resources/*.ttf")
     add_files("*.cpp", "Bindings/*.cpp", "Controls/*.cpp", "Cursor/*.cpp", "Drawing/*.cpp", "Misc/*.cpp", "Input/Input.cpp")
     add_includedirs(".", {public = true})
     add_headerfiles("(*.hpp)", "(Bindings/*.h)", "(Bindings/*.hpp)", "(Controls/*.hpp)", "(Cursor/*.hpp)", "(Drawing/*.hpp)",
@@ -42,7 +42,8 @@ target("oshgui")
         add_defines("OSHGUI_COMPILE_DLL_IMPORT", {interface = true})
         set_symbols("hidden")
         if is_plat("linux") then
-            add_shflags("-static-libstdc++", "-static-libgcc", "-Wl,--exclude-libs,ALL", {force = true})
+            add_shflags("-static-libstdc++", "-static-libgcc", "-Wl,--exclude-libs,ALL",
+                        "-Wl,--version-script=" .. path.join(os.scriptdir(), "Bindings/oshgui.map"), {force = true})
         elseif is_plat("macosx") then
             -- hides freetype, so it can't collide with another copy in the process
             add_shflags("-Wl,-exported_symbol,_oshgui_*", "-Wl,-dead_strip_dylibs", {force = true})

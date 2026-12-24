@@ -95,6 +95,10 @@ namespace OSHGui
 		 */
 		TabPage* GetSelectedTabPage() const;
 		/**
+		 * Returns whether the control is inside of a group box or an other tab page.
+		 */
+		bool IsNested() const;
+		/**
 		 * Ruft das SelectedIndexEvent für das Steuerelement ab.
 		 *
 		 * \return selectedIndexEvent
@@ -155,6 +159,9 @@ namespace OSHGui
 			void SetText(const Misc::AnsiString &text);
 			void SetActive(bool active);
 
+			int GetMinimumWidth() const;
+			void Arrange(int left, int width);
+
 			virtual void CalculateAbsoluteLocation() override;
 
 		protected:
@@ -164,7 +171,7 @@ namespace OSHGui
 			virtual void OnMouseClick(const MouseMessage &mouse) override;
 
 		private:
-			static const Drawing::PointI DefaultLabelOffset;
+			static const int DefaultHeight = 25;
 
 			TabPageButtonBinding &binding_;
 			std::unique_ptr<Label> label_;

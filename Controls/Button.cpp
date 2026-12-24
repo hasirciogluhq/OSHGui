@@ -8,6 +8,7 @@
 
 #include "Button.hpp"
 #include "../Drawing/Image.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 #include <algorithm>
 
@@ -16,8 +17,8 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	//static attributes
 	//---------------------------------------------------------------------------
-	const Drawing::SizeI Button::DefaultSize(92, 24);
-	const Drawing::PointI Button::DefaultLabelOffset(6, 5);
+	const Drawing::SizeI Button::DefaultSize(92, 20);
+	const Drawing::PointI Button::DefaultLabelOffset(6, 3);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -139,22 +140,7 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		auto tempColor = GetBackColor();
-		if ((isFocused_ || isInside_) && !(isFocused_ && isClicked_))
-		{
-			tempColor = tempColor + GetMouseOverFocusColor();
-		}
-
-		auto color = tempColor + Color::FromARGB(0, 10, 10, 10);
-		g.FillRectangle(color, RectangleF(PointF(1, 0), GetSize() - SizeF(2, 1)));
-		g.FillRectangle(color, RectangleF(PointF(0, 1), GetSize() - SizeF(0, 3)));
-		color = tempColor - Color::FromARGB(0, 50, 50, 50);
-		g.FillRectangle(color, RectangleF(PointF(1, GetHeight() - 2), SizeF(GetWidth() - 2, 2)));
-		g.FillRectangle(color, RectangleF(PointF(GetWidth() - 1, 1), SizeF(1, GetHeight() - 2)));
-
-		const ColorRectangle colors(tempColor, GetBackColor() - Color::FromARGB(0, 20, 20, 20));
-		g.FillRectangleGradient(colors, RectangleF(PointF(1, 2), GetSize() - SizeF(2, 4)));
-		g.FillRectangleGradient(colors, RectangleF(PointF(2, 1), GetSize() - SizeF(4, 2)));
+		Theme::DrawField(g, GetBackColor(), GetSize(), isInside_ && !isClicked_);
 
 		if (image_)
 		{

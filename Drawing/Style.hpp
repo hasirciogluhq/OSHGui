@@ -1,5 +1,7 @@
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <map>
 
 #include "../Exports.hpp"
@@ -12,6 +14,35 @@ namespace OSHGui
 {
 	namespace Drawing
 	{
+		/**
+		 * Colors of the theme. The order is part of the C API.
+		 */
+		enum class ThemeColor
+		{
+			Accent,
+			Text,
+			FieldText,
+			Border,
+			Window,
+			WindowTop,
+			WindowFrame,
+			WindowOutline,
+			Tab,
+			TabActive,
+			TabOutline,
+			Page,
+			PageOutline,
+			Group,
+			GroupOutline,
+			Field,
+			List,
+			Selection,
+			CheckBox,
+			Bar,
+			ScrollBar,
+			Count
+		};
+
 		class OSHGUI_EXPORT Style
 		{
 		public:
@@ -22,6 +53,17 @@ namespace OSHGui
 			};
 
 			ControlStyle DefaultColor;
+
+			/**
+			 * Creates the default theme.
+			 */
+			Style();
+
+			/**
+			 * Changes a color of the theme and the styles of the controls that use it.
+			 */
+			void SetColor(ThemeColor id, const Color &color);
+			const Color& GetColor(ThemeColor id) const;
 
 			/**
 			 * Legt das Farbschema für eine Control Klasse fest.
@@ -40,6 +82,7 @@ namespace OSHGui
 
 		private:
 			std::map<ControlType, ControlStyle> controlStyles;
+			std::array<Color, static_cast<size_t>(ThemeColor::Count)> colors;
 		};
 	}
 }

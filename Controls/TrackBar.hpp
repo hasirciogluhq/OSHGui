@@ -94,24 +94,23 @@ namespace OSHGui
 		ValueChangedEvent& GetValueChangedEvent();
 		
 		/**
-		 * Berechnet die absolute Position des Steuerelements.
+		 * Text after the value, for example "%".
 		 */
-		virtual void CalculateAbsoluteLocation() override;
+		void SetSuffix(const Misc::AnsiString &suffix);
+		const Misc::AnsiString& GetSuffix() const;
 
 	protected:
 		virtual void PopulateGeometry() override;
 
 		virtual void OnMouseDown(const MouseMessage &mouse) override;
 		virtual void OnMouseUp(const MouseMessage &mouse) override;
-		virtual void OnMouseClick(const MouseMessage &mouse) override;
 		virtual void OnMouseMove(const MouseMessage &mouse) override;
 		virtual void OnMouseScroll(const MouseMessage &mouse) override;
 		virtual bool OnKeyDown(const KeyboardMessage &keyboard) override;
 	
 	private:
-		static const Drawing::SizeI SliderSize;
 		static const Drawing::SizeI DefaultSize;
-		static const int DefaultTickOffset = 7;
+		static const int BarHeight = 6;
 
 		void SetValueInternal(int value);
 
@@ -121,11 +120,9 @@ namespace OSHGui
 		int maximum_;
 		int value_;
 		int tickFrequency_;
-		float pixelsPerTick_;
 		bool drag_;
 		
-		Drawing::PointI sliderLocation_;
-		Drawing::PointI sliderAbsoluteLocation_;
+		Misc::AnsiString suffix_;
 
 		ValueChangedEvent valueChangedEvent_;
 	};

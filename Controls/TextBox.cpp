@@ -7,6 +7,7 @@
  */
 
 #include "TextBox.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 
 namespace OSHGui
@@ -14,8 +15,8 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	//static attributes
 	//---------------------------------------------------------------------------
-	const Drawing::SizeI TextBox::DefaultSize(100, 24);
-	const Drawing::PointI TextBox::DefaultTextOffset(7, 5);
+	const Drawing::SizeI TextBox::DefaultSize(160, 20);
+	const Drawing::PointI TextBox::DefaultTextOffset(7, 4);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -193,8 +194,7 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		g.FillRectangle(GetBackColor() - Color::FromARGB(0, 20, 20, 20), PointF(0, 0), GetSize());
-		g.FillRectangle(GetBackColor(), PointF(1, 1), GetSize() - SizeF(2, 2));
+		Theme::DrawField(g, GetBackColor(), GetSize(), isFocused_);
 
 		if (showCaret_)
 		{

@@ -35,12 +35,13 @@ namespace
 		std::shared_ptr<OSHGui::Form> Form;
 	};
 
-	const float DefaultFontSize = 9.0f;
+	const float DefaultFontSize = 7.5f;
 
 	struct State
 	{
 		std::unordered_map<oshgui_control, Entry> Controls;
 		std::unordered_map<oshgui_image, Drawing::ImagePtr> Images;
+		std::unordered_map<oshgui_font, Drawing::FontPtr> Fonts;
 		std::vector<oshgui_texture> Textures;
 		Drawing::DrawListRenderer *DrawList = nullptr;
 		float Scroll = 0.0f;
@@ -262,13 +263,40 @@ namespace
 		});
 	}
 	//---------------------------------------------------------------------------
-	void SetDefaultFont(const Drawing::FontPtr &font)
+	const Drawing::FontPtr& FindFont(oshgui_font id)
 	{
-		App().SetDefaultFont(font);
-		for (auto &entry : state.Controls)
+		const auto it = state.Fonts.find(id);
+		if (it == state.Fonts.end())
 		{
-			entry.second.Instance->Invalidate();
+			throw std::invalid_argument("invalid font");
 		}
+		return it->second;
+	}
+	//---------------------------------------------------------------------------
+	template<typename Function>
+	oshgui_font CreateFontId(float pointSize, Function &&create)
+	{
+		return Guard([&]() -> oshgui_font
+		{
+			App();
+			if (!(pointSize >= 1.0f && pointSize <= 500.0f))
+			{
+				throw std::invalid_argument("invalid font size");
+			}
+			const Drawing::FontPtr font = create();
+			state.Fonts[lastId + 1] = font;
+			return ++lastId;
+		});
+	}
+	//---------------------------------------------------------------------------
+	Drawing::ThemeColor ToThemeColor(int32_t id)
+	{
+		static_assert(OSHGUI_THEME_COUNT == static_cast<int>(Drawing::ThemeColor::Count), "the lists must match");
+		if (id < 0 || id >= OSHGUI_THEME_COUNT)
+		{
+			throw std::invalid_argument("invalid theme color");
+		}
+		return static_cast<Drawing::ThemeColor>(id);
 	}
 	//---------------------------------------------------------------------------
 	void CheckSize(uint32_t width, uint32_t height)
@@ -301,7 +329,7 @@ namespace
 
 			auto &app = Application::Instance();
 			app.Enable();
-			app.SetDefaultFont(Drawing::FontManager::LoadBuiltInFont(DefaultFontSize, true));
+			app.SetDefaultFont(Drawing::FontManager::LoadBuiltInFont(DefaultFontSize, true), Drawing::FontManager::LoadBuiltInFont(DefaultFontSize, true, true));
 			return 1;
 		});
 	}
@@ -374,32 +402,94 @@ oshgui_bool oshgui_set_cursor_visible(oshgui_bool visible)
 	});
 }
 //---------------------------------------------------------------------------
-oshgui_bool oshgui_set_font(const char *name, float point_size)
+//Fonts
+//---------------------------------------------------------------------------
+oshgui_font oshgui_font_builtin(float point_size, oshgui_bool bold)
+{
+	return CreateFontId(point_size, [&] { return Drawing::FontManager::LoadBuiltInFont(point_size, true, bold != 0); });
+}
+//---------------------------------------------------------------------------
+oshgui_font oshgui_font_name(const char *name, float point_size)
+{
+	return CreateFontId(point_size, [&] { return Drawing::FontManager::LoadFont(NotNull(name), point_size, true); });
+}
+//---------------------------------------------------------------------------
+oshgui_font oshgui_font_file(const char *path, float point_size)
+{
+	return CreateFontId(point_size, [&] { return Drawing::FontManager::LoadFontFromFile(NotNull(path), point_size, true); });
+}
+//---------------------------------------------------------------------------
+oshgui_font oshgui_font_memory(const void *data, size_t size, float point_size)
+{
+	return CreateFontId(point_size, [&] { return Drawing::FontManager::LoadFontFromMemory(CopyData(data, size), point_size, true); });
+}
+//---------------------------------------------------------------------------
+oshgui_bool oshgui_font_free(oshgui_font font)
 {
 	return Guard([&]() -> oshgui_bool
 	{
-		App();
-		SetDefaultFont(Drawing::FontManager::LoadFont(NotNull(name), point_size, true));
+		FindFont(font);
+		state.Fonts.erase(font);
 		return 1;
 	});
 }
 //---------------------------------------------------------------------------
-oshgui_bool oshgui_set_font_file(const char *path, float point_size)
+oshgui_bool oshgui_set_default_font(oshgui_font font, oshgui_font bold_font)
 {
 	return Guard([&]() -> oshgui_bool
 	{
-		App();
-		SetDefaultFont(Drawing::FontManager::LoadFontFromFile(NotNull(path), point_size, true));
+		const auto regular = FindFont(font);
+		App().SetDefaultFont(regular, bold_font != 0 ? FindFont(bold_font) : regular);
+		for (auto &entry : state.Controls)
+		{
+			entry.second.Instance->Invalidate();
+		}
 		return 1;
 	});
 }
 //---------------------------------------------------------------------------
-oshgui_bool oshgui_set_font_memory(const void *data, size_t size, float point_size)
+oshgui_bool oshgui_set_font(oshgui_control control, oshgui_font font)
 {
 	return Guard([&]() -> oshgui_bool
 	{
-		App();
-		SetDefaultFont(Drawing::FontManager::LoadFontFromMemory(CopyData(data, size), point_size, true));
+		const auto instance = FindFont(font);
+		Find(control).Instance->SetFont(instance);
+		return 1;
+	});
+}
+//---------------------------------------------------------------------------
+//Theme
+//---------------------------------------------------------------------------
+oshgui_bool oshgui_set_theme_color(int32_t id, uint32_t color)
+{
+	return Guard([&]() -> oshgui_bool
+	{
+		auto &app = App();
+		auto style = app.GetStyle();
+		style.SetColor(ToThemeColor(id), Drawing::Color(color));
+		app.SetStyle(style);
+		for (auto &entry : state.Controls)
+		{
+			// also reaches the forms that are hidden
+			if (entry.second.Form)
+			{
+				entry.second.Instance->ApplyStyle(style);
+			}
+			entry.second.Instance->Invalidate();
+		}
+		return 1;
+	});
+}
+//---------------------------------------------------------------------------
+oshgui_bool oshgui_get_theme_color(int32_t id, uint32_t *color)
+{
+	return Guard([&]() -> oshgui_bool
+	{
+		if (color == nullptr)
+		{
+			throw std::invalid_argument("color is NULL");
+		}
+		*color = App().GetStyle().GetColor(ToThemeColor(id)).GetARGB();
 		return 1;
 	});
 }
@@ -670,6 +760,16 @@ oshgui_control oshgui_list_box(oshgui_control parent, int32_t x, int32_t y)
 	return Create(parent, x, y, [] { return std::make_unique<ListBox>(); });
 }
 //---------------------------------------------------------------------------
+oshgui_control oshgui_hotkey(oshgui_control parent, int32_t x, int32_t y)
+{
+	return Create(parent, x, y, [] { return std::make_unique<HotkeyControl>(); });
+}
+//---------------------------------------------------------------------------
+oshgui_control oshgui_color_button(oshgui_control parent, int32_t x, int32_t y)
+{
+	return Create(parent, x, y, [] { return std::make_unique<ColorButton>(); });
+}
+//---------------------------------------------------------------------------
 oshgui_control oshgui_color_picker(oshgui_control parent, int32_t x, int32_t y)
 {
 	return Create(parent, x, y, [] { return std::make_unique<ColorPicker>(); });
@@ -808,7 +908,17 @@ oshgui_bool oshgui_set_text(oshgui_control control, const char *text)
 	return Guard([&]() -> oshgui_bool
 	{
 		const auto converted = FromUtf8(text);
-		Visit<Form, Label, Button, CheckBox, TextBox, ComboBox, GroupBox, TabPage>(control, [&](auto &instance) { instance.SetText(converted); });
+		Visit<Form, Label, Button, CheckBox, TextBox, ComboBox, GroupBox, TabPage, TrackBar>(control, [&](auto &instance)
+		{
+			if constexpr (std::is_same_v<std::decay_t<decltype(instance)>, TrackBar>)
+			{
+				instance.SetSuffix(converted);
+			}
+			else
+			{
+				instance.SetText(converted);
+			}
+		});
 		return 1;
 	});
 }
@@ -823,7 +933,17 @@ size_t oshgui_get_text(oshgui_control control, char *buffer, size_t size)
 	return Guard([&]() -> size_t
 	{
 		std::string text;
-		Visit<Form, Label, Button, CheckBox, TextBox, ComboBox, GroupBox, TabPage>(control, [&](auto &instance) { text = ToUtf8(instance.GetText()); });
+		Visit<Form, Label, Button, CheckBox, TextBox, ComboBox, GroupBox, TabPage, TrackBar>(control, [&](auto &instance)
+		{
+			if constexpr (std::is_same_v<std::decay_t<decltype(instance)>, TrackBar>)
+			{
+				text = ToUtf8(instance.GetSuffix());
+			}
+			else
+			{
+				text = ToUtf8(instance.GetText());
+			}
+		});
 		if (buffer != nullptr && size > 0)
 		{
 			const auto length = std::min(text.length(), size - 1);
@@ -838,7 +958,7 @@ oshgui_bool oshgui_set_value(oshgui_control control, int32_t value)
 {
 	return Guard([&]() -> oshgui_bool
 	{
-		Visit<CheckBox, TrackBar, ProgressBar, ComboBox, ListBox, TabControl>(control, [&](auto &instance)
+		Visit<CheckBox, TrackBar, ProgressBar, ComboBox, ListBox, TabControl, HotkeyControl>(control, [&](auto &instance)
 		{
 			using Type = std::decay_t<decltype(instance)>;
 			if constexpr (std::is_same_v<Type, CheckBox>)
@@ -848,6 +968,14 @@ oshgui_bool oshgui_set_value(oshgui_control control, int32_t value)
 			else if constexpr (std::is_same_v<Type, TrackBar> || std::is_same_v<Type, ProgressBar>)
 			{
 				instance.SetValue(value);
+			}
+			else if constexpr (std::is_same_v<Type, HotkeyControl>)
+			{
+				if (value < 0 || value > 0xFF)
+				{
+					throw std::invalid_argument("invalid key");
+				}
+				instance.SetHotkey(static_cast<Key>(value));
 			}
 			else
 			{
@@ -877,7 +1005,7 @@ oshgui_bool oshgui_get_value(oshgui_control control, int32_t *value)
 		{
 			throw std::invalid_argument("value is NULL");
 		}
-		Visit<CheckBox, TrackBar, ProgressBar, ComboBox, ListBox, TabControl>(control, [&](auto &instance)
+		Visit<CheckBox, TrackBar, ProgressBar, ComboBox, ListBox, TabControl, HotkeyControl>(control, [&](auto &instance)
 		{
 			using Type = std::decay_t<decltype(instance)>;
 			if constexpr (std::is_same_v<Type, CheckBox>)
@@ -887,6 +1015,10 @@ oshgui_bool oshgui_get_value(oshgui_control control, int32_t *value)
 			else if constexpr (std::is_same_v<Type, TrackBar> || std::is_same_v<Type, ProgressBar>)
 			{
 				*value = instance.GetValue();
+			}
+			else if constexpr (std::is_same_v<Type, HotkeyControl>)
+			{
+				*value = static_cast<int32_t>(instance.GetHotkey());
 			}
 			else
 			{
@@ -901,7 +1033,7 @@ oshgui_bool oshgui_set_color(oshgui_control control, uint32_t color)
 {
 	return Guard([&]() -> oshgui_bool
 	{
-		Visit<ColorPicker>(control, [&](ColorPicker &instance) { instance.SetColor(Drawing::Color(color)); });
+		Visit<ColorPicker, ColorButton>(control, [&](auto &instance) { instance.SetColor(Drawing::Color(color)); });
 		return 1;
 	});
 }
@@ -914,7 +1046,7 @@ oshgui_bool oshgui_get_color(oshgui_control control, uint32_t *color)
 		{
 			throw std::invalid_argument("color is NULL");
 		}
-		Visit<ColorPicker>(control, [&](ColorPicker &instance) { *color = instance.GetColor().GetARGB(); });
+		Visit<ColorPicker, ColorButton>(control, [&](auto &instance) { *color = instance.GetColor().GetARGB(); });
 		return 1;
 	});
 }
@@ -967,7 +1099,7 @@ oshgui_bool oshgui_on(oshgui_control control, int32_t event, oshgui_callback cal
 				Find(control).Instance->GetClickEvent() += ClickEventHandler(handler);
 				break;
 			case OSHGUI_EVENT_CHANGE:
-				Visit<CheckBox, TextBox, TrackBar, ComboBox, ListBox, TabControl, ColorPicker>(control, [&](auto &instance)
+				Visit<CheckBox, TextBox, TrackBar, ComboBox, ListBox, TabControl, ColorPicker, ColorButton, HotkeyControl>(control, [&](auto &instance)
 				{
 					using Type = std::decay_t<decltype(instance)>;
 					if constexpr (std::is_same_v<Type, CheckBox>)
@@ -982,7 +1114,11 @@ oshgui_bool oshgui_on(oshgui_control control, int32_t event, oshgui_callback cal
 					{
 						instance.GetValueChangedEvent() += ValueChangedEventHandler(handler);
 					}
-					else if constexpr (std::is_same_v<Type, ColorPicker>)
+					else if constexpr (std::is_same_v<Type, HotkeyControl>)
+					{
+						instance.GetHotkeyChangedEvent() += HotkeyChangedEventHandler(handler);
+					}
+					else if constexpr (std::is_same_v<Type, ColorPicker> || std::is_same_v<Type, ColorButton>)
 					{
 						instance.GetColorChangedEvent() += ColorChangedEventHandler(handler);
 					}

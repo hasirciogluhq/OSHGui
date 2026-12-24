@@ -62,7 +62,8 @@ static void Run()
 	CHECK(oshgui_init(1, 1) == 0);
 	CHECK(oshgui_label(12345, "x", 0, 0) == 0);
 
-	// the content of a form starts at (6, 6 + caption height)
+	// where the content of the form starts
+	const auto Left = 100 + 8, Top = 100 + 28;
 	oshgui::Form form("Test", 100, 100, 400, 400);
 	oshgui::Button button(form, "Click", 10, 10);
 	oshgui::TextBox text(form, "", 10, 50);
@@ -86,7 +87,7 @@ static void Run()
 	// events
 	auto clicks = 0;
 	button.on_click([&] { ++clicks; });
-	Click(gui, 100 + 6 + 10 + 20, 100 + 6 + 17 + 10 + 10);
+	Click(gui, Left + 10 + 20, Top + 10 + 10);
 	CHECK(clicks == 1);
 	button.set_enabled(false);
 	button.set_enabled(true);
@@ -94,7 +95,7 @@ static void Run()
 	// typed text, including Turkish letters and one that is not supported
 	auto changes = 0;
 	text.on_change([&] { ++changes; });
-	Click(gui, 100 + 6 + 10 + 20, 100 + 6 + 17 + 50 + 8);
+	Click(gui, Left + 10 + 20, Top + 50 + 8);
 	CHECK(gui.text("a\xC5\x9F" "b"));
 	CHECK(text.text() == "a\xC5\x9F" "b" && changes == 3);
 	gui.key(OSHGUI_KEY_BACKSPACE, true, 0);
@@ -128,6 +129,38 @@ static void Run()
 	CHECK(oshgui_set_value(label.id(), 1) == 0);
 	Render(gui);
 
+	// the first page can be selected again, a tab control without pages has no selection
+	tabs.set_value(0);
+	CHECK(tabs.value() == 0);
+	oshgui::TabControl empty(first, 5, 60);
+	CHECK(empty.value() == -1);
+
+	// a track bar follows the mouse
+	int32_t progressValue = 0;
+	track.set_suffix("%");
+	Click(gui, Left + 10 + 80, Top + 120 + 3);
+	CHECK(track.value() == 5 && oshgui_get_value(progress.id(), &progressValue) && progressValue == 5);
+
+	// hotkey
+	oshgui::Hotkey hotkey(form, 200, 150);
+	Click(gui, Left + 200 + 10, Top + 150 + 5);
+	gui.key('J', true, 0);
+	CHECK(hotkey.value() == 'J');
+	hotkey.set_value(0);
+	CHECK(hotkey.value() == 0);
+
+	// a color button opens its picker, which is above the other controls
+	oshgui::ColorButton colorButton(form, 180, 10);
+	colorButton.set_color(0xFF123456);
+	CHECK(colorButton.color() == 0xFF123456);
+	const auto collapsed = Render(gui);
+	Click(gui, Left + 180 + 5, Top + 10 + 4);
+	CHECK(Render(gui) > collapsed);
+	Click(gui, Left + 180 + 50, Top + 10 + 60);
+	CHECK(colorButton.color() != 0xFF123456);
+	Click(gui, Left + 180 + 5, Top + 10 + 4);
+	CHECK(Render(gui) == collapsed);
+
 	// images
 	const std::vector<uint8_t> pixels(16 * 8 * 4, 0xFF);
 	const auto image = oshgui::Image::rgba(pixels.data(), 16, 8);
@@ -146,18 +179,30 @@ static void Run()
 	Render(gui);
 
 	// fonts
-	CHECK(oshgui_set_font("This font does not exist", 9.0f) == 0);
+	CHECK(oshgui_font_name("This font does not exist", 9.0f) == 0);
+	CHECK(oshgui_font_builtin(0.0f, 0) == 0);
+	const auto font = oshgui::Font::builtin(12, true);
+	button.set_font(font);
+	list.set_font(font);
+	CHECK(oshgui_font_free(font.id) == 1 && oshgui_set_font(button.id(), font.id) == 0);
+	gui.set_default_font(oshgui::Font::builtin(9));
+
+	// theme
+	CHECK(gui.theme_color(OSHGUI_THEME_ACCENT) == 0xFFCE7388);
+	gui.set_theme_color(OSHGUI_THEME_ACCENT, 0xFF00FF00);
+	CHECK(gui.theme_color(OSHGUI_THEME_ACCENT) == 0xFF00FF00);
+	CHECK(oshgui_set_theme_color(OSHGUI_THEME_COUNT, 0) == 0);
 	gui.set_display_size(1024, 768);
 	Render(gui);
 
 	// forms that are opened and closed by events
 	oshgui::Form other("Other", 500, 100, 200, 200);
 	button.on_click([&] { other.show(); });
-	Click(gui, 100 + 6 + 10 + 20, 100 + 6 + 17 + 10 + 10);
+	Click(gui, Left + 10 + 20, Top + 10 + 10);
 	const auto two = Render(gui);
 	auto closed = 0;
 	other.on_close([&] { ++closed; });
-	Click(gui, 500 + 200 - 10, 100 + 8);
+	Click(gui, 500 + 200 - 18, 100 + 19);
 	CHECK(closed == 1);
 	CHECK(Render(gui) < two);
 	other.show();
@@ -166,7 +211,7 @@ static void Run()
 	// shutdown and render are refused in callbacks
 	auto refused = false;
 	button.on_click([&] { refused = !oshgui_shutdown() && !oshgui_render(nullptr); });
-	Click(gui, 100 + 6 + 10 + 20, 100 + 6 + 17 + 10 + 10);
+	Click(gui, Left + 10 + 20, Top + 10 + 10);
 	CHECK(refused);
 }
 

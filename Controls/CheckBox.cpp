@@ -8,6 +8,7 @@
 
 #include "CheckBox.hpp"
 #include "Label.hpp"
+#include "../Drawing/Theme.hpp"
 #include "../Misc/Exceptions.hpp"
 
 namespace OSHGui
@@ -15,7 +16,7 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	//static attributes
 	//---------------------------------------------------------------------------
-	const Drawing::PointI CheckBox::DefaultLabelOffset(20, 2);
+	const Drawing::PointI CheckBox::DefaultLabelOffset(19, 0);
 	//---------------------------------------------------------------------------
 	//Constructor
 	//---------------------------------------------------------------------------
@@ -55,17 +56,24 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void CheckBox::SetText(const Misc::AnsiString &text)
 	{
-		const auto offset = label_->GetLocation();
-
 		label_->SetText(text);
+
+		Arrange();
+	}
+	//---------------------------------------------------------------------------
+	void CheckBox::Arrange()
+	{
+		//box and text are centered vertically
+		const auto textHeight = label_->GetHeight();
+		const auto height = std::max(textHeight, static_cast<int>(DefaultCheckBoxSize));
+		checkBoxLocation_ = Drawing::PointI(0, (height - DefaultCheckBoxSize + 1) / 2);
+		label_->SetLocation(Drawing::PointI(DefaultLabelOffset.Left, (height - textHeight) / 2));
 		if (autoSize_)
 		{
-			size_ = label_->GetSize().InflateEx(offset.Left, offset.Top);
-			if (size_.Height < DefaultCheckBoxSize)
-			{
-				size_.Height = DefaultCheckBoxSize;
-			}
+			size_ = Drawing::SizeI(DefaultLabelOffset.Left + label_->GetWidth(), height);
 		}
+
+		Invalidate();
 	}
 	//---------------------------------------------------------------------------
 	const Misc::AnsiString& CheckBox::GetText() const
@@ -78,22 +86,8 @@ namespace OSHGui
 		Control::SetFont(font);
 
 		label_->SetFont(font);
-		if (autoSize_)
-		{
-			size_ = label_->GetSize();
-			if (GetFont()->GetFontHeight() < DefaultCheckBoxSize)
-			{
-				checkBoxLocation_ = Drawing::PointI(0, 0);
-				auto y = static_cast<int>(DefaultCheckBoxSize / 2.0f - GetFont()->GetFontHeight() / 2.0f + 0.5f);
-				label_->SetLocation(Drawing::PointI(DefaultLabelOffset.Left, y));
-			}
-			else
-			{
-				label_->SetLocation(DefaultLabelOffset);
-				auto y = static_cast<int>(GetFont()->GetFontHeight() / 2.0f - DefaultCheckBoxSize / 2.0f + 0.5f);
-				checkBoxLocation_ = Drawing::PointI(0, y);
-			}
-		}
+
+		Arrange();
 	}
 	//---------------------------------------------------------------------------
 	void CheckBox::SetForeColor(const Drawing::Color &color)
@@ -132,16 +126,7 @@ namespace OSHGui
 
 		Graphics g(*geometry_);
 
-		g.FillRectangle(GetBackColor(), RectangleF(PointF(0, 0), SizeF(DefaultCheckBoxSize, DefaultCheckBoxSize)));
-		
-		g.FillRectangleGradient(ColorRectangle(Color::White(), Color::White() - Color::FromARGB(0, 137, 137, 137)), RectangleF(PointF(1, 1), SizeF(15, 15)));
-		g.FillRectangleGradient(ColorRectangle(GetBackColor(), GetBackColor() + Color::FromARGB(0, 55, 55, 55)), RectangleF(PointF(2, 2), SizeF(13, 13)));
-		
-		if (checked_)
-		{
-			g.FillRectangle(Color::White(), RectangleF(PointF(5, 5), SizeF(7, 7)));
-			g.FillRectangleGradient(ColorRectangle(Color::White(), Color::White() - Color::FromARGB(0, 137, 137, 137)), RectangleF(PointF(6, 6), SizeF(5, 5)));
-		}
+		Theme::DrawCheckMark(g, GetBackColor(), checkBoxLocation_, DefaultCheckBoxSize, checked_, isInside_);
 	}
 	//---------------------------------------------------------------------------
 	//Event-Handling

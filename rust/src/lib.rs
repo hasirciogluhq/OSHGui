@@ -206,6 +206,57 @@ impl Image {
     }
 }
 
+/// Font with a size. Any number of fonts can be used at the same time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Font {
+    id: u32,
+    _not_send: NotSend,
+}
+
+impl Font {
+    fn new(id: u32) -> Result<Font> {
+        if id != 0 {
+            Ok(Font { id, _not_send: PhantomData })
+        } else {
+            Err(last_error())
+        }
+    }
+
+    /// Optional. Controls that use the font keep it.
+    pub fn free(self) -> Result<()> {
+        // SAFETY: ids are checked by the library
+        check(unsafe { ffi::oshgui_font_free(self.id) })
+    }
+}
+
+/// Colors of the theme.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ThemeColor {
+    /// Selected tabs, checked boxes, bars and selected items
+    Accent,
+    Text,
+    FieldText,
+    Border,
+    Window,
+    WindowTop,
+    WindowFrame,
+    WindowOutline,
+    Tab,
+    TabActive,
+    TabOutline,
+    Page,
+    PageOutline,
+    Group,
+    GroupOutline,
+    /// Buttons, text boxes, combo boxes and hotkeys
+    Field,
+    List,
+    Selection,
+    CheckBox,
+    Bar,
+    ScrollBar,
+}
+
 /// The user interface. Only one can exist at a time and it owns all controls.
 #[derive(Debug)]
 pub struct Gui {
@@ -274,22 +325,47 @@ impl Gui {
         check(unsafe { ffi::oshgui_set_cursor_visible(visible.into()) })
     }
 
-    /// Uses an installed font instead of the built in one.
-    pub fn set_font(&mut self, name: &str, point_size: f32) -> Result<()> {
-        // SAFETY: the string is zero-terminated
-        check(unsafe { ffi::oshgui_set_font(c_string(name)?.as_ptr(), point_size) })
+    /// DejaVu Sans, it is part of the library. The default is 7.5 points.
+    pub fn font_builtin(&self, point_size: f32, bold: bool) -> Result<Font> {
+        // SAFETY: no requirements
+        Font::new(unsafe { ffi::oshgui_font_builtin(point_size, bold.into()) })
     }
 
-    /// Uses a TTF or OTF file.
-    pub fn set_font_file(&mut self, path: &str, point_size: f32) -> Result<()> {
+    /// An installed font, for example "Arial".
+    pub fn font_name(&self, name: &str, point_size: f32) -> Result<Font> {
         // SAFETY: the string is zero-terminated
-        check(unsafe { ffi::oshgui_set_font_file(c_string(path)?.as_ptr(), point_size) })
+        Font::new(unsafe { ffi::oshgui_font_name(c_string(name)?.as_ptr(), point_size) })
     }
 
-    /// Uses the contents of a TTF or OTF file.
-    pub fn set_font_memory(&mut self, data: &[u8], point_size: f32) -> Result<()> {
+    /// Loads a TTF or OTF file.
+    pub fn font_file(&self, path: &str, point_size: f32) -> Result<Font> {
+        // SAFETY: the string is zero-terminated
+        Font::new(unsafe { ffi::oshgui_font_file(c_string(path)?.as_ptr(), point_size) })
+    }
+
+    /// Loads the contents of a TTF or OTF file.
+    pub fn font_memory(&self, data: &[u8], point_size: f32) -> Result<Font> {
         // SAFETY: the library copies the data
-        check(unsafe { ffi::oshgui_set_font_memory(data.as_ptr().cast(), data.len(), point_size) })
+        Font::new(unsafe { ffi::oshgui_font_memory(data.as_ptr().cast(), data.len(), point_size) })
+    }
+
+    /// Sets the fonts of the text and of captions. Call it before controls are created.
+    pub fn set_default_font(&mut self, font: Font, bold_font: Font) -> Result<()> {
+        // SAFETY: ids are checked by the library
+        check(unsafe { ffi::oshgui_set_default_font(font.id, bold_font.id) })
+    }
+
+    /// Changes the color for all controls, also for those that are created later.
+    pub fn set_theme_color(&mut self, id: ThemeColor, argb: u32) -> Result<()> {
+        // SAFETY: no requirements
+        check(unsafe { ffi::oshgui_set_theme_color(id as i32, argb) })
+    }
+
+    pub fn theme_color(&self, id: ThemeColor) -> Result<u32> {
+        let mut color = 0;
+        // SAFETY: `color` is valid
+        check(unsafe { ffi::oshgui_get_theme_color(id as i32, &mut color) })?;
+        Ok(color)
     }
 
     fn image(id: u32) -> Result<Image> {
@@ -458,6 +534,10 @@ pub trait Control: Copy {
         Ok((x, y, width, height))
     }
 
+    fn set_font(&self, font: Font) -> Result<()> {
+        check(unsafe { ffi::oshgui_set_font(self.handle().id, font.id) })
+    }
+
     fn set_fore_color(&self, argb: u32) -> Result<()> {
         check(unsafe { ffi::oshgui_set_fore_color(self.handle().id, argb) })
     }
@@ -499,7 +579,7 @@ pub trait Change: Control {
     }
 }
 
-/// Controls with a number: the value or the selected index, -1 if nothing is selected.
+/// Controls with a number: the value, the selected index (-1 if nothing is selected) or the key code (0 if there is none).
 pub trait Value: Control {
     fn set_value(&self, value: i32) -> Result<()> {
         check(unsafe { ffi::oshgui_set_value(self.handle().id, value) })
@@ -533,6 +613,19 @@ pub trait Items: Value {
 
     fn clear_items(&self) -> Result<()> {
         check(unsafe { ffi::oshgui_clear_items(self.handle().id) })
+    }
+}
+
+/// Controls with a color.
+pub trait Color: Control {
+    fn set_color(&self, argb: u32) -> Result<()> {
+        check(unsafe { ffi::oshgui_set_color(self.handle().id, argb) })
+    }
+
+    fn color(&self) -> Result<u32> {
+        let mut color = 0;
+        check(unsafe { ffi::oshgui_get_color(self.handle().id, &mut color) })?;
+        Ok(color)
     }
 }
 
@@ -578,6 +671,16 @@ pub trait Container: Control {
 
     fn list_box(&self, x: i32, y: i32) -> Result<ListBox> {
         Handle::new(unsafe { ffi::oshgui_list_box(self.handle().id, x, y) }).map(ListBox)
+    }
+
+    /// A field that shows a key. The user clicks it and presses the key.
+    fn hotkey(&self, x: i32, y: i32) -> Result<Hotkey> {
+        Handle::new(unsafe { ffi::oshgui_hotkey(self.handle().id, x, y) }).map(Hotkey)
+    }
+
+    /// A small color field that opens a color picker.
+    fn color_button(&self, x: i32, y: i32) -> Result<ColorButton> {
+        Handle::new(unsafe { ffi::oshgui_color_button(self.handle().id, x, y) }).map(ColorButton)
     }
 
     fn color_picker(&self, x: i32, y: i32) -> Result<ColorPicker> {
@@ -636,7 +739,9 @@ controls! {
     ProgressBar: Value;
     ComboBox: Items, Value, Change;
     ListBox: Items, Value, Change;
-    ColorPicker: Change;
+    Hotkey: Value, Change;
+    ColorPicker: Color, Change;
+    ColorButton: Color, Change;
 }
 
 impl Form {
@@ -668,16 +773,10 @@ impl PictureBox {
     }
 }
 
-impl ColorPicker {
-    pub fn set_color(&self, argb: u32) -> Result<()> {
-        // SAFETY: ids are checked by the library
-        check(unsafe { ffi::oshgui_set_color(self.0.id, argb) })
-    }
-
-    pub fn color(&self) -> Result<u32> {
-        let mut color = 0;
-        // SAFETY: ids are checked by the library
-        check(unsafe { ffi::oshgui_get_color(self.0.id, &mut color) })?;
-        Ok(color)
+impl TrackBar {
+    /// Text after the value, for example "%".
+    pub fn set_suffix(&self, text: &str) -> Result<()> {
+        // SAFETY: the string is zero-terminated
+        check(unsafe { ffi::oshgui_set_text(self.0.id, c_string(text)?.as_ptr()) })
     }
 }
