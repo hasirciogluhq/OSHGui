@@ -1,5 +1,7 @@
 # OSHGui
 
+![Example](docs/example.png)
+
 A retained mode user interface library for C++ and Rust: forms, buttons, text boxes, sliders, lists, color pickers, tabs and more.
 
 OSHGui is only the user interface. It does not create windows. Your program (or the program it is loaded into) owns the window and the graphics device, sends the input and OSHGui draws into it.
@@ -7,7 +9,8 @@ OSHGui is only the user interface. It does not create windows. Your program (or 
 - Windows, macOS and Linux, as a static or a shared library
 - draws with Direct3D 11 or Direct3D 10 itself, or gives you triangle lists for any other API (OpenGL, Vulkan, Metal, SDL, wgpu, ...)
 - no runtime dependencies except system libraries, FreeType is inside of the library
-- a font is built in, so text works without any files. Installed fonts and TTF/OTF files or memory work too.
+- a font is built in, so text works without any files. Any number of installed fonts and TTF/OTF files can be used too, also for single controls.
+- a dark default theme, every color can be changed at runtime
 - images and button icons from PNG, JPEG, BMP, GIF, TGA or raw pixels
 
 ## Download
@@ -57,6 +60,15 @@ Linking the static library:
 
 The original C++ classes (`OSHGui.hpp`) are part of the static library. The shared library only exports the C API.
 
+Fonts and theme:
+
+```cpp
+gui.set_default_font(oshgui::Font::name("Arial", 9), oshgui::Font::file("bold.ttf", 9)); // before controls are created
+label.set_font(oshgui::Font::builtin(14, true));
+gui.set_theme_color(OSHGUI_THEME_ACCENT, 0xFF4080FF);
+oshgui::Form plain("", 50, 50, 300, 200); // no title: no caption bar
+```
+
 ## Rust
 
 ```toml
@@ -98,4 +110,6 @@ xmake f --tests=y && xmake && xmake test
 
 ## License
 
-MIT, see [LICENSE](LICENSE). OSHGui was created by [KN4CK3R](https://github.com/KN4CK3R/OSHGui). Licenses of the included libraries and font are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Free to use, change and sell, also inside of commercial and closed source products. Publishing the library itself under another name, as your own UI library, is not allowed. See [LICENSE](LICENSE) for the exact terms.
+
+This is a fork of [OSHGui by KN4CK3R](https://github.com/KN4CK3R/OSHGui), the original code stays under the MIT License. Licenses of the included libraries and fonts are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

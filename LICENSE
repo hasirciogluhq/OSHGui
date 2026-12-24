@@ -1,3 +1,48 @@
+OSHGui License
+
+This project is a fork of OSHGui by KN4CK3R. It has two parts:
+
+  Part A covers the changes and additions of this fork.
+  Part B is the MIT License of the original OSHGui. It still applies to the
+  original code and is not limited by Part A.
+
+==============================================================================
+Part A: changes and additions of this fork
+==============================================================================
+
+Copyright (c) 2026 hasirciogluhq (https://github.com/hasirciogluhq/OSHGui)
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software to use, copy, modify, merge, publish, distribute and sell it, alone or
+as a part of other products, including commercial and closed source products,
+under these conditions:
+
+1. This license and the notices in Part B and THIRD_PARTY_NOTICES.txt must be
+   included in all copies or substantial portions of the software.
+
+2. No rebranding. You must not publish, distribute or sell this library, or a
+   modified version of it, as your own user interface library or framework
+   under another name (for example as "my-ui"), and you must not claim that you
+   are its author. A modified version must keep the name OSHGui, say that it is
+   modified and link to the project above.
+
+Condition 2 is only about the library itself. Programs, games and other
+products that use the library can have any name and brand.
+
+If you break these conditions, the permission of Part A ends.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==============================================================================
+Part B: original OSHGui
+==============================================================================
+
 MIT License
 
 Copyright (c) KN4CK3R (https://www.oldschoolhack.me/) and contributors
