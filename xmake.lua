@@ -1,5 +1,5 @@
 set_project("OSHGui")
-set_version("0.0.0") -- x-release-please-version
+set_version("1.0.0") -- x-release-please-version
 set_xmakever("2.9.0")
 
 add_rules("mode.debug", "mode.release")
