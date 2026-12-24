@@ -59,7 +59,7 @@ jobs:
           merge-multiple: true
       - name: Publish the release
         run: |
-          test "$(ls dist | wc -l)" -eq 12
+          test "$(ls dist | wc -l)" -eq 8
           (cd dist && sha256sum * > SHA256SUMS)
           # the first section of the changelog
           awk '/^## /{ if (found++) exit; next } found' CHANGELOG.md > notes.md

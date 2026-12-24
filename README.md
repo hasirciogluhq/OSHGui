@@ -20,8 +20,9 @@ Every [release](https://github.com/hasirciogluhq/OSHGui/releases) has a static a
 | | x64 | arm64 | x86 |
 |---|---|---|---|
 | Windows (MSVC) | yes | | yes |
-| macOS 11+ | yes | yes | |
 | Linux (glibc 2.35+) | yes | yes | |
+
+macOS works too, but there are no packages for it yet: [build](#build) it from the sources.
 
 `include/OSHGui` has the headers and `lib` (`bin` for DLLs) the library.
 
