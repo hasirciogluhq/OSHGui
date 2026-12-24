@@ -46,15 +46,17 @@ static void CheckPixels(const uint8_t *data, UINT pitch)
 	CHECK(pixel(100, 49) == background && pixel(100, 200) == background);
 	CHECK(pixel(60, 190) != background);
 	// the image at 100, 40 inside of the form
-	CHECK(pixel(50 + 6 + 100 + 8, 50 + 6 + 17 + 40 + 8) == 0x0000FF);
+	CHECK(pixel(50 + 8 + 100 + 8, 50 + 28 + 40 + 8) == 0x0000FF);
+	// the accent line at the top
+	CHECK(pixel(100, 58) == 0x8873CE);
 
-	// white text on the gray form
+	// light text on the dark form
 	auto bright = 0;
 	for (UINT y = 80; y < 105; ++y)
 	{
 		for (UINT x = 60; x < 110; ++x)
 		{
-			bright += (pixel(x, y) & 0xFF) > 0xD0;
+			bright += (pixel(x, y) & 0xFF) > 0x90;
 		}
 	}
 	CHECK(bright > 10);
