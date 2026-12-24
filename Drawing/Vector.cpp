@@ -24,7 +24,7 @@ namespace OSHGui
 		//---------------------------------------------------------------------------
 		float Vector::Length() const
 		{
-			return std::sqrtf(x * x + y * y + z * z);
+			return std::sqrt(x * x + y * y + z * z);
 		}
 		//---------------------------------------------------------------------------
 		float Vector::DotProduct(const Vector &v) const
@@ -47,7 +47,7 @@ namespace OSHGui
 		//---------------------------------------------------------------------------
 		float Vector::DegreesBetweenVector(const Vector &v) const
 		{
-			return (180.0f / 3.141f) * std::acosf(DotProduct(v) / (Length() * v.Length()));
+			return (180.0f / 3.141f) * std::acos(DotProduct(v) / (Length() * v.Length()));
 		}
 		//---------------------------------------------------------------------------
 		Vector& Vector::operator=(float rhs)

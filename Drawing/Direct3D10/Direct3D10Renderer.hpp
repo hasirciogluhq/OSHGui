@@ -10,7 +10,7 @@
 #define OSHGUI_DRAWING_DIRECT3D10RENDERER_HPP
 
 #include "../BatchRenderer.hpp"
-#include <d3d10.h>
+#include <d3d10_1.h>
 
 #undef DrawText
 #undef GetMessage
