@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  XMAKE_GLOBALDIR: ${{ github.workspace }}/.xmake-global
+
 jobs:
   library:
     name: ${{ matrix.target.name }} ${{ matrix.kind }}
@@ -35,10 +38,29 @@ jobs:
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.1.1"
+          # keeps the installed xmake
+          actions-cache-folder: .xmake-setup
+          actions-cache-key: ${{ matrix.target.name }}
+      # freetype, stb and SDL
+      - uses: actions/cache@v6
+        with:
+          path: .xmake-global
+          key: packages-${{ matrix.target.name }}-${{ matrix.kind }}-${{ hashFiles('xmake.lua') }}
+          restore-keys: packages-${{ matrix.target.name }}-${{ matrix.kind }}-
+      # compiled objects and Rust
+      - uses: actions/cache@v6
+        with:
+          path: |
+            build/.build_cache
+            rust/target
+          key: objects-${{ matrix.target.name }}-${{ matrix.kind }}-${{ github.sha }}
+          restore-keys: objects-${{ matrix.target.name }}-${{ matrix.kind }}-
 
       - name: Build
         run: |
           options=()
+          # xmake would use MinGW in bash
+          if [ "$RUNNER_OS" = Windows ]; then options+=(-p windows); fi
           if [ "$RUNNER_OS" = macOS ]; then options+=(--target_minver=$MACOSX_DEPLOYMENT_TARGET); fi
           xmake config -y -m release -k ${{ matrix.kind }} -a ${{ matrix.target.arch }} --tests=y "${options[@]}"
           xmake build -y -a
@@ -63,7 +85,7 @@ jobs:
       - name: Test the package with Rust
         working-directory: rust
         run: |
-          rustup toolchain install stable --profile minimal --target ${{ matrix.target.rust }}
+          rustup target add ${{ matrix.target.rust }}
           package="$GITHUB_WORKSPACE/package/oshgui-${{ matrix.target.name }}-${{ matrix.kind }}"
           if [ "$RUNNER_OS" = Windows ]; then
             export OSHGUI_LIB_DIR="$(cygpath -w "$package/lib")"
@@ -74,7 +96,7 @@ jobs:
           fi
           features=()
           if [ ${{ matrix.kind }} = shared ]; then features+=(--features shared); fi
-          cargo +stable test --target ${{ matrix.target.rust }} "${features[@]}"
+          cargo test --target ${{ matrix.target.rust }} "${features[@]}"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -98,10 +120,29 @@ jobs:
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
           xmake-version: "3.1.1"
+          # keeps the installed xmake
+          actions-cache-folder: .xmake-setup
+          actions-cache-key: ${{ matrix.runner }}
+      # freetype, stb and SDL
+      - uses: actions/cache@v6
+        with:
+          path: .xmake-global
+          key: packages-example-${{ matrix.runner }}-${{ hashFiles('xmake.lua') }}
+          restore-keys: packages-example-${{ matrix.runner }}-
+      # compiled objects and Rust
+      - uses: actions/cache@v6
+        with:
+          path: |
+            build/.build_cache
+            rust/target
+          key: objects-example-${{ matrix.runner }}-${{ github.sha }}
+          restore-keys: objects-example-${{ matrix.runner }}-
       - name: Build
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update; fi
-          xmake config -y -m release --examples=y
+          options=()
+          if [ "$RUNNER_OS" = Windows ]; then options+=(-p windows); fi
+          xmake config -y -m release --examples=y "${options[@]}"
           xmake build -y example
       - name: Take a screenshot
         env:

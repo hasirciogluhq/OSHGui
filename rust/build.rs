@@ -4,7 +4,7 @@
 //! this repository, which needs xmake and a C++17 compiler.
 
 use std::env;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::process::Command;
 
 fn main() {
@@ -35,7 +35,9 @@ fn main() {
 }
 
 fn build(shared: bool) -> PathBuf {
-    let root = Path::new(&env::var_os("CARGO_MANIFEST_DIR").unwrap()).join("..");
+    // no "..", xmake would put the build into the wrong directory
+    let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
+    let root = manifest_dir.parent().unwrap();
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     assert!(
         root.join("xmake.lua").exists(),
@@ -66,7 +68,7 @@ fn build(shared: bool) -> PathBuf {
         let status = Command::new("xmake")
             .arg(args[0])
             .arg("-P")
-            .arg(&root)
+            .arg(root)
             .args(&args[1..])
             // keep the source directory clean
             .env("XMAKE_CONFIGDIR", out.join("config"))

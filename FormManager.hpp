@@ -103,7 +103,7 @@ namespace OSHGui
 	private:
 		struct FormInfo
 		{
-			std::shared_ptr<Form> Form;
+			std::shared_ptr<OSHGui::Form> Form;
 			std::function<void()> CloseFunction;
 			bool Remove;
 		};

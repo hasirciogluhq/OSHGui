@@ -32,7 +32,7 @@ namespace
 	{
 		Control *Instance;
 		// set for forms only
-		std::shared_ptr<Form> Form;
+		std::shared_ptr<OSHGui::Form> Form;
 	};
 
 	const float DefaultFontSize = 9.0f;

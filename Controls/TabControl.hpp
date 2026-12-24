@@ -142,7 +142,7 @@ namespace OSHGui
 		struct TabPageButtonBinding
 		{
 			int Index;
-			TabPage *TabPage;
+			OSHGui::TabPage *TabPage;
 			TabControlButton *Button;
 		};
 
