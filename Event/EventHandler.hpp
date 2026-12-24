@@ -54,7 +54,7 @@ namespace OSHGui
 			
 		}
 
-		bool operator==(const EventHandler &eventHandler)
+		bool operator==(const EventHandler &eventHandler) const
 		{
 			return id_ == eventHandler.id_;
 		}

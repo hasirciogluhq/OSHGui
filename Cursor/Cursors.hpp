@@ -18,7 +18,7 @@ namespace OSHGui
 	/**
 	 * Stellt eine Auflistung von Cursorn bereit.
 	 */
-	class Cursors
+	class OSHGUI_EXPORT Cursors
 	{
 	public:
 		enum CursorType
@@ -60,9 +60,13 @@ namespace OSHGui
 		 * \return cursor
 		 */
 		static const std::shared_ptr<Cursor>& Get(CursorType cursorType);
+		/**
+		 * Releases all cursors, because they belong to the current renderer.
+		 */
+		static void Clear();
 
 	private:
-		static std::map<CursorType, std::shared_ptr<Cursor> > Cursors::cursors;
+		static std::map<CursorType, std::shared_ptr<Cursor> > cursors;
 	};
 }
 

@@ -85,6 +85,15 @@ namespace OSHGui
 		instance->SetCursor(Cursors::Get(Cursors::Default));
 	}
 	//---------------------------------------------------------------------------
+	void Application::Shutdown()
+	{
+		//controls access the instance in their destructors
+		delete instance;
+		instance = nullptr;
+
+		Cursors::Clear();
+	}
+	//---------------------------------------------------------------------------
 	bool Application::IsEnabled() const
 	{
 		return isEnabled_;
@@ -246,8 +255,9 @@ namespace OSHGui
 			
 			for (auto it = formManager_.GetEnumerator(); it(); ++it)
 			{
-				auto &form = *it;
-				
+				//event handlers can open new forms, so don't keep a reference to the list
+				const auto form = *it;
+
 				for (auto it2 = form->GetPostOrderEnumerator(); it2(); ++it2)
 				{
 					auto control = *it2;

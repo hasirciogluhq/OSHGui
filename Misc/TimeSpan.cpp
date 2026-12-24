@@ -13,11 +13,11 @@ namespace OSHGui
 {
 	namespace Misc
 	{
-		const long long TimeSpan::TicksPerMillisecond = 10000i64;
-		const long long TimeSpan::TicksPerSecond = TicksPerMillisecond * 1000i64;
-		const long long TimeSpan::TicksPerMinute = TicksPerSecond * 60i64;
-		const long long TimeSpan::TicksPerHour = TicksPerMinute * 60i64;
-		const long long TimeSpan::TicksPerDay = TicksPerHour * 24i64;
+		const long long TimeSpan::TicksPerMillisecond = 10000LL;
+		const long long TimeSpan::TicksPerSecond = TicksPerMillisecond * 1000LL;
+		const long long TimeSpan::TicksPerMinute = TicksPerSecond * 60LL;
+		const long long TimeSpan::TicksPerHour = TicksPerMinute * 60LL;
+		const long long TimeSpan::TicksPerDay = TicksPerHour * 24LL;
 	
 		const double TimeSpan::MillisecondsPerTick = 1.0 / TicksPerMillisecond;
 		const double TimeSpan::SecondsPerTick = 1.0 / TicksPerSecond;
@@ -30,16 +30,16 @@ namespace OSHGui
 		const int TimeSpan::MillisPerHour = MillisPerMinute * 60;
 		const int TimeSpan::MillisPerDay = MillisPerHour * 24;
 		
-		const long long TimeSpan::MaxSeconds = 9223372036854775807i64 / TicksPerSecond;
-		const long long TimeSpan::MinSeconds = -9223372036854775806i64 / TicksPerSecond;
-		const long long TimeSpan::MaxMilliSeconds = 9223372036854775807i64 / TicksPerMillisecond;
-		const long long TimeSpan::MinMilliSeconds = -9223372036854775806i64 / TicksPerMillisecond;
+		const long long TimeSpan::MaxSeconds = 9223372036854775807LL / TicksPerSecond;
+		const long long TimeSpan::MinSeconds = -9223372036854775806LL / TicksPerSecond;
+		const long long TimeSpan::MaxMilliSeconds = 9223372036854775807LL / TicksPerMillisecond;
+		const long long TimeSpan::MinMilliSeconds = -9223372036854775806LL / TicksPerMillisecond;
 		
 		const long long TimeSpan::TicksPerTenthSecond = TicksPerMillisecond * 100;
 
 		const TimeSpan TimeSpan::Zero(0);
-		const TimeSpan TimeSpan::MaxValue(9223372036854775807i64);
-		const TimeSpan TimeSpan::MinValue(-9223372036854775806i64);
+		const TimeSpan TimeSpan::MaxValue(9223372036854775807LL);
+		const TimeSpan TimeSpan::MinValue(-9223372036854775806LL);
 		
 		//---------------------------------------------------------------------------
 		//Constructor

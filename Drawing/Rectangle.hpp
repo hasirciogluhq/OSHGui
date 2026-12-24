@@ -220,8 +220,6 @@ namespace OSHGui
 				return size;
 			}
 			
-			friend bool operator==<>(const Rectangle<Val> &lhs, const Rectangle<Val> &rhs);
-			
 			/**
 			 * Verschiebt das Rechteck um X/Y.
 			 *
@@ -331,7 +329,7 @@ namespace OSHGui
 		template<typename Val>
 		bool operator==(const Rectangle<Val> &lhs, const Rectangle<Val> &rhs)
 		{
-			return lhs.location == rhs.location && lhs.size == rhs.size;
+			return lhs.GetLocation() == rhs.GetLocation() && lhs.GetSize() == rhs.GetSize();
 		}
 		template<typename Val>
 		bool operator!=(const Rectangle<Val> &lhs, const Rectangle<Val> &rhs) { return !(lhs == rhs); }

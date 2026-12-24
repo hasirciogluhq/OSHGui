@@ -55,7 +55,10 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	ListBox::~ListBox()
 	{
-		Clear();
+		for (auto item : items_)
+		{
+			delete item;
+		}
 	}
 	//---------------------------------------------------------------------------
 	//Getter/Setter
@@ -224,6 +227,7 @@ namespace OSHGui
 		}
 		#endif
 		
+		delete items_[index];
 		items_.erase(items_.begin() + index);
 
 		if (scrollBar_->GetVisible())
@@ -242,6 +246,10 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void ListBox::Clear()
 	{
+		for (auto item : items_)
+		{
+			delete item;
+		}
 		items_.clear();
 		
 		scrollBar_->SetMaximum(1);

@@ -11,6 +11,7 @@
 
 #include <string>
 #include <cstdarg>
+#include <cstdint>
 #include <locale>
 #include "../Exports.hpp"
 
@@ -107,6 +108,44 @@ namespace OSHGui
 			}
 
 			/**
+			 * Returns the unicode codepoint of a character. Text is stored as Latin-1 with the Turkish letters of
+			 * Latin-5 (ISO 8859-9), so it covers the western european languages and Turkish.
+			 */
+			inline uint32_t ToCodepoint(const AnsiChar c)
+			{
+				switch (static_cast<unsigned char>(c))
+				{
+					case 0xD0: return 0x011E;
+					case 0xDD: return 0x0130;
+					case 0xDE: return 0x015E;
+					case 0xF0: return 0x011F;
+					case 0xFD: return 0x0131;
+					case 0xFE: return 0x015F;
+					default: return static_cast<unsigned char>(c);
+				}
+			}
+
+			/**
+			 * Inverse of ToCodepoint.
+			 *
+			 * \return '?' if the codepoint is not supported
+			 */
+			inline AnsiChar FromCodepoint(uint32_t codepoint)
+			{
+				switch (codepoint)
+				{
+					case 0x011E: return static_cast<AnsiChar>(0xD0);
+					case 0x0130: return static_cast<AnsiChar>(0xDD);
+					case 0x015E: return static_cast<AnsiChar>(0xDE);
+					case 0x011F: return static_cast<AnsiChar>(0xF0);
+					case 0x0131: return static_cast<AnsiChar>(0xFD);
+					case 0x015F: return static_cast<AnsiChar>(0xFE);
+				}
+				const auto c = static_cast<AnsiChar>(codepoint);
+				return codepoint <= 0xFF && ToCodepoint(c) == codepoint ? c : '?';
+			}
+
+			/**
 			 * Ruft ab, ob das Zeichen zum ASCII Zeichensatz gehört.
 			 *
 			 * \param c
@@ -114,7 +153,7 @@ namespace OSHGui
 			 */
 			inline bool IsAscii(const AnsiChar c)
 			{
-				return c <= '\x7F';
+				return static_cast<unsigned char>(c) <= 0x7F;
 			}
 
 			/**
@@ -344,7 +383,7 @@ namespace OSHGui
 			 * \param ...
 			 * \return UnicodeString
 			 */
-			UnicodeString Format(const UnicodeChar *fmt, ...);
+			OSHGUI_EXPORT UnicodeString Format(const UnicodeChar *fmt, ...);
 			/**
 			 * Ersetzt das Formatelement in einer angegebenen Ansi-Zeichenfolge durch die
 			 * Zeichenfolgendarstellung eines entsprechenden Objekts.
@@ -353,7 +392,7 @@ namespace OSHGui
 			 * \param ...
 			 * \return AnsiString
 			 */
-			AnsiString Format(const AnsiChar *fmt, ...);
+			OSHGUI_EXPORT AnsiString Format(const AnsiChar *fmt, ...);
 		}
 	}
 }

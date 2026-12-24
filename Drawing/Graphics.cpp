@@ -294,7 +294,10 @@ namespace OSHGui
 
 		void Graphics::DrawImage(const std::shared_ptr<Image> &image, const ColorRectangle &color, const RectangleF &area, const RectangleF &clip)
 		{
-			image->Render(buffer, area, &clip.OffsetEx(area.GetLocation()), color);
+			const auto offsetClip = clip.OffsetEx(area.GetLocation());
+			image->Render(buffer, area, &offsetClip, color);
+
+			buffer.SetActiveTexture(nullptr);
 		}
 	}
 }

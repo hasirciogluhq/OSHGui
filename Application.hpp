@@ -47,6 +47,10 @@ namespace OSHGui
 		 * \param renderer Instanz des verwendeten Renderers
 		 */
 		static void Initialize(std::unique_ptr<Drawing::Renderer> &&renderer);
+		/**
+		 * Destroys the application, all forms and the renderer. Call it before the graphics device is destroyed.
+		 */
+		static void Shutdown();
 		
 		/**
 		 * Ruft ab, ob das GUI aktiviert ist.
@@ -231,7 +235,7 @@ namespace OSHGui
 		struct
 		{
 			Drawing::PointF Location;
-			std::shared_ptr<Cursor> Cursor;
+			std::shared_ptr<OSHGui::Cursor> Cursor;
 			bool Enabled;
 		} mouse_;
 

@@ -6,7 +6,6 @@
  * See license in OSHGui.hpp
  */
 
-#include <iostream>
 #include "Exceptions.hpp"
 
 namespace OSHGui
@@ -19,7 +18,7 @@ namespace OSHGui
 		Exception::Exception(Misc::AnsiString _message)
 			: message(std::move(_message))
 		{
-			std::cerr << what() << std::endl;
+
 		}
 		//---------------------------------------------------------------------------
 		Exception::~Exception()

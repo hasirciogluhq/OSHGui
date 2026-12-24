@@ -44,13 +44,21 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	Control::~Control()
 	{
-		if (isInside_)
+		//forms can outlive the application
+		if (const auto app = Application::InstancePtr())
 		{
-			Application::Instance().MouseEnteredControl = nullptr;
-		}
-		if (isFocused_)
-		{
-			Application::Instance().FocusedControl = nullptr;
+			if (app->MouseEnteredControl == this)
+			{
+				app->MouseEnteredControl = nullptr;
+			}
+			if (app->FocusedControl == this)
+			{
+				app->FocusedControl = nullptr;
+			}
+			if (app->CaptureControl == this)
+			{
+				app->CaptureControl = nullptr;
+			}
 		}
 
 		for (auto &control : internalControls_)

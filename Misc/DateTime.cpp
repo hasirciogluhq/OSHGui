@@ -6,9 +6,9 @@
  * See license in OSHGui.hpp
  */
 
-#include <time.h>
-
-#include <windows.h>
+#include <chrono>
+#include <ctime>
+#include <ratio>
 
 #include "DateTime.hpp"
 #include "Exceptions.hpp"
@@ -17,11 +17,11 @@ namespace OSHGui
 {
 	namespace Misc
 	{
-		const unsigned long long DateTime::TicksPerMillisecond = 10000ui64;
-		const unsigned long long DateTime::TicksPerSecond = TicksPerMillisecond * 1000ui64;
-		const unsigned long long DateTime::TicksPerMinute = TicksPerSecond * 60ui64;
-		const unsigned long long DateTime::TicksPerHour = TicksPerMinute * 60ui64;
-		const unsigned long long DateTime::TicksPerDay = TicksPerHour * 24ui64;
+		const unsigned long long DateTime::TicksPerMillisecond = 10000ULL;
+		const unsigned long long DateTime::TicksPerSecond = TicksPerMillisecond * 1000ULL;
+		const unsigned long long DateTime::TicksPerMinute = TicksPerSecond * 60ULL;
+		const unsigned long long DateTime::TicksPerHour = TicksPerMinute * 60ULL;
+		const unsigned long long DateTime::TicksPerDay = TicksPerHour * 24ULL;
 
 		const unsigned int DateTime::MillisPerSecond = 1000;
 		const unsigned int DateTime::MillisPerMinute = MillisPerSecond * 60;
@@ -37,8 +37,8 @@ namespace OSHGui
 		const unsigned int DateTime::DaysTo1899 = DaysPer400Years * 4 + DaysPer100Years * 3 - 367;
 		const unsigned int DateTime::DaysTo10000 = DaysPer400Years * 25 - 366;
 
-		const long long DateTime::MinTicks = 0ui64;
-		const long long DateTime::MaxTicks = TicksPerDay * DaysTo10000 - 1ui64;
+		const long long DateTime::MinTicks = 0LL;
+		const long long DateTime::MaxTicks = static_cast<long long>(TicksPerDay * DaysTo10000 - 1ULL);
 		const unsigned long long DateTime::MaxMillis = static_cast<unsigned long long>(DaysTo10000) * MillisPerDay;
  
 		const unsigned long long DateTime::TimezoneOffset = GetTimezoneOffset();
@@ -55,14 +55,14 @@ namespace OSHGui
 		const DateTime DateTime::MinValue(MinTicks, DateTimeKind::Unspecified);
 		const DateTime DateTime::MaxValue(MaxTicks, DateTimeKind::Unspecified);
 
-		const unsigned long long DateTime::TicksMask = 0x3FFFFFFFFFFFFFFFui64;
-		const unsigned long long DateTime::FlagsMask = 0xC000000000000000ui64;
-		const unsigned long long DateTime::LocalMask = 0x8000000000000000ui64;
-		const long long DateTime::TicksCeiling = 0x4000000000000000i64;
-		const unsigned long long DateTime::KindUnspecified = 0x0000000000000000ui64;
-		const unsigned long long DateTime::KindUtc = 0x4000000000000000ui64;
-		const unsigned long long DateTime::KindLocal = 0x8000000000000000ui64;
-		const unsigned long long DateTime::KindLocalAmbiguousDst = 0xC000000000000000ui64;
+		const unsigned long long DateTime::TicksMask = 0x3FFFFFFFFFFFFFFFULL;
+		const unsigned long long DateTime::FlagsMask = 0xC000000000000000ULL;
+		const unsigned long long DateTime::LocalMask = 0x8000000000000000ULL;
+		const long long DateTime::TicksCeiling = 0x4000000000000000LL;
+		const unsigned long long DateTime::KindUnspecified = 0x0000000000000000ULL;
+		const unsigned long long DateTime::KindUtc = 0x4000000000000000ULL;
+		const unsigned long long DateTime::KindLocal = 0x8000000000000000ULL;
+		const unsigned long long DateTime::KindLocalAmbiguousDst = 0xC000000000000000ULL;
 		const int DateTime::KindShift = 62;
 
 		const AnsiString DateTime::DayNames[7] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
@@ -287,10 +287,11 @@ namespace OSHGui
 		//---------------------------------------------------------------------------
 		DateTime DateTime::GetUtcNow()
 		{
-			long long ticks;
-			GetSystemTimeAsFileTime(reinterpret_cast<LPFILETIME>(&ticks));
-			
-			return DateTime(static_cast<unsigned long long>(ticks + FileTimeOffset) | KindUtc);
+			using Ticks = std::chrono::duration<long long, std::ratio<1, 10000000>>;
+			const auto sinceUnixEpoch = std::chrono::duration_cast<Ticks>(std::chrono::system_clock::now().time_since_epoch()).count();
+			const unsigned long long unixEpoch = 719162ULL * TicksPerDay; //days from 1/1/0001 to 1/1/1970
+
+			return DateTime(static_cast<unsigned long long>(sinceUnixEpoch + unixEpoch) | KindUtc);
 		}
 		//---------------------------------------------------------------------------
 		DateTime DateTime::GetToday()
@@ -571,12 +572,23 @@ namespace OSHGui
 			struct tm local, utc;
 			
 			time(&now);
+			#ifdef _WIN32
 			localtime_s(&local, &now);
 			gmtime_s(&utc, &now);
-			
-			const auto diff = local.tm_hour - utc.tm_hour;
+			#else
+			localtime_r(&now, &local);
+			gmtime_r(&now, &utc);
+			#endif
 
-			return static_cast<long long>(TicksPerHour) * diff;
+			//both dates are at most one day apart
+			auto days = local.tm_yday - utc.tm_yday;
+			if (local.tm_year != utc.tm_year)
+			{
+				days = local.tm_year > utc.tm_year ? 1 : -1;
+			}
+			const auto minutes = days * 24 * 60 + (local.tm_hour - utc.tm_hour) * 60 + (local.tm_min - utc.tm_min);
+
+			return static_cast<long long>(TicksPerMinute) * minutes;
 		}
 		//---------------------------------------------------------------------------
 		int DateTime::GetDatePart(DatePart part) const

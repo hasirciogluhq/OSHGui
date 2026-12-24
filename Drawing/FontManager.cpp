@@ -10,99 +10,173 @@
 #include "../Misc/Exceptions.hpp"
 #include "../Misc/HashTuple.hpp"
 #include "FreeTypeFont.hpp"
-#include <windows.h>
-#include <algorithm>
+#include <cstdlib>
+#include <filesystem>
 #include <vector>
-#include <sstream>
+
+#ifdef _WIN32
+#include <windows.h>
+#undef LoadImage
+#endif
 
 namespace OSHGui
 {
 	namespace Drawing
 	{
+		namespace
+		{
+			namespace fs = std::filesystem;
+
+			// "Courier New (TrueType)", "courier-new" and "CourierNew" are the same font
+			std::string Normalize(std::string name)
+			{
+				const auto suffix = name.find(" (");
+				if (suffix != std::string::npos)
+				{
+					name.erase(suffix);
+				}
+
+				std::string result;
+				for (const auto c : name)
+				{
+					if (c >= 'A' && c <= 'Z')
+					{
+						result += static_cast<char>(c - 'A' + 'a');
+					}
+					else if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+					{
+						result += c;
+					}
+				}
+				return result;
+			}
+			//---------------------------------------------------------------------------
+			std::string GetEnvironment(const char *name)
+			{
+				const auto value = std::getenv(name);
+				return value ? value : "";
+			}
+			//---------------------------------------------------------------------------
+#ifdef _WIN32
+			std::string FindInRegistry(HKEY root, const std::string &name, const fs::path &directory)
+			{
+				HKEY key;
+				if (RegOpenKeyExA(root, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts", 0, KEY_READ, &key) != ERROR_SUCCESS)
+				{
+					return "";
+				}
+
+				std::string result;
+				for (DWORD i = 0; result.empty(); ++i)
+				{
+					char valueName[512];
+					char value[1024];
+					DWORD valueNameLength = sizeof(valueName);
+					DWORD valueLength = sizeof(value) - 1;
+					DWORD type = 0;
+					const auto status = RegEnumValueA(key, i, valueName, &valueNameLength, nullptr, &type, reinterpret_cast<BYTE*>(value), &valueLength);
+					if (status == ERROR_MORE_DATA)
+					{
+						continue;
+					}
+					if (status != ERROR_SUCCESS)
+					{
+						break;
+					}
+
+					if (type == REG_SZ && Normalize(valueName) == name)
+					{
+						value[valueLength] = '\0';
+						// an absolute path replaces the directory
+						result = (directory / value).string();
+					}
+				}
+
+				RegCloseKey(key);
+				return result;
+			}
+			//---------------------------------------------------------------------------
+			std::string FindFontFile(const std::string &name)
+			{
+				const auto directory = fs::path(GetEnvironment("WINDIR")) / "Fonts";
+				auto result = FindInRegistry(HKEY_LOCAL_MACHINE, name, directory);
+				return result.empty() ? FindInRegistry(HKEY_CURRENT_USER, name, directory) : result;
+			}
+#else
+			std::string FindFontFile(const std::string &name)
+			{
+				const auto home = fs::path(GetEnvironment("HOME"));
+				const fs::path directories[] = {
+#ifdef __APPLE__
+					home / "Library/Fonts",
+					"/Library/Fonts",
+					"/System/Library/Fonts",
+#else
+					home / ".local/share/fonts",
+					home / ".fonts",
+					"/usr/local/share/fonts",
+					"/usr/share/fonts",
+#endif
+				};
+
+				for (const auto &directory : directories)
+				{
+					std::error_code error;
+					for (fs::recursive_directory_iterator it(directory, fs::directory_options::skip_permission_denied, error), end; !error && it != end; it.increment(error))
+					{
+						const auto extension = Normalize(it->path().extension().string());
+						if ((extension == "ttf" || extension == "otf" || extension == "ttc") && Normalize(it->path().stem().string()) == name)
+						{
+							return it->path().string();
+						}
+					}
+				}
+				return "";
+			}
+#endif
+		}
+		//---------------------------------------------------------------------------
 		std::unordered_map<std::tuple<Misc::AnsiString, float, bool>, std::weak_ptr<Drawing::Font>> FontManager::loadedFonts;
 		//---------------------------------------------------------------------------
 		FontPtr FontManager::LoadFont(Misc::AnsiString name, float pointSize, bool antiAliased)
 		{
-			if (name.empty())
+			const auto normalized = Normalize(name);
+			if (normalized.empty())
 			{
-				throw Misc::ArgumentException();
+				throw Misc::ArgumentException("name");
 			}
 
-			std::transform(name.begin(), name.end(), name.begin(), ::tolower);
-			std::vector<std::string> parts;
-			std::stringstream ss(name);
-			for (std::string s; ss >> s; parts.push_back(s));
-
-			FontPtr font = nullptr;
-
-			char keyNameBuffer[MAX_PATH];
-			char keyValueBuffer[MAX_PATH];
-
-			HKEY fontKey;
-			if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts", 0, KEY_READ, &fontKey) == ERROR_SUCCESS)
+			const auto path = FindFontFile(normalized);
+			if (path.empty())
 			{
-				int i = 0;
-				int lastError = ERROR_SUCCESS;
-				do
-				{
-					DWORD keyNameLength = sizeof(keyNameBuffer);
-					DWORD keyValueLength = sizeof(keyValueBuffer);
-
-					lastError = RegEnumValueA(fontKey, i, keyNameBuffer, &keyNameLength, nullptr, nullptr, reinterpret_cast<uint8_t*>(keyValueBuffer), &keyValueLength);
-					if (lastError == ERROR_SUCCESS)
-					{
-						std::string keyName(keyNameBuffer);
-						if (keyName.find(" (TrueType)") != std::string::npos || keyName.find(" (OpenType)") != std::string::npos)
-						{
-							keyName.erase(keyName.length() - 11);
-						}
-
-						if (keyName.length() == name.length())
-						{
-							std::transform(keyName.begin(), keyName.end(), keyName.begin(), ::tolower);
-
-							auto foundAll = true;
-							for (auto &part : parts)
-							{
-								if (keyName.find(part) == std::string::npos)
-								{
-									foundAll = false;
-									break;
-								}
-							}
-
-							if (foundAll)
-							{
-								char path[MAX_PATH] = { };
-								ExpandEnvironmentStringsA((std::string("%windir%\\fonts\\") + keyValueBuffer).c_str(), path, sizeof(path));
-
-								RegCloseKey(fontKey);
-
-								return LoadFontFromFile(path, pointSize, antiAliased);
-							}
-						}
-					}
-
-					++i;
-				} while (lastError != ERROR_NO_MORE_ITEMS);
-
-				RegCloseKey(fontKey);
+				throw Misc::ArgumentException("name", "font not found: " + name);
 			}
 
-			throw Misc::ArgumentException();
+			return LoadFontFromFile(path, pointSize, antiAliased);
 		}
 		//---------------------------------------------------------------------------
 		FontPtr FontManager::LoadFontFromFile(const Misc::AnsiString &filename, float pointSize, bool antiAliased)
 		{
-			auto cacheEntry = std::make_tuple(filename, pointSize, antiAliased);
-			const auto it = loadedFonts.find(cacheEntry);
-			if (it == std::end(loadedFonts) || it->second.expired())
+			const auto cacheEntry = std::make_tuple(filename, pointSize, antiAliased);
+			if (auto cached = loadedFonts[cacheEntry].lock())
 			{
-				auto font = std::make_shared<FreeTypeFont>(filename, pointSize, antiAliased);
-				loadedFonts[cacheEntry] = font;
-				return font;
+				return cached;
 			}
-			return it->second.lock();
+
+			auto font = std::make_shared<FreeTypeFont>(filename, pointSize, antiAliased);
+			loadedFonts[cacheEntry] = font;
+			return font;
+		}
+		//---------------------------------------------------------------------------
+		FontPtr FontManager::LoadBuiltInFont(float pointSize, bool antiAliased)
+		{
+			static const uint8_t droidSans[] = {
+				#include "DroidSans.ttf.h"
+			};
+
+			Misc::RawDataContainer data;
+			data.GetData().assign(std::begin(droidSans), std::end(droidSans));
+			return LoadFontFromMemory(data, pointSize, antiAliased);
 		}
 		//---------------------------------------------------------------------------
 		FontPtr FontManager::LoadFontFromMemory(const Misc::RawDataContainer &data, float pointSize, bool antiAliased)
@@ -112,9 +186,12 @@ namespace OSHGui
 		//---------------------------------------------------------------------------
 		void FontManager::DisplaySizeChanged(const SizeF &size)
 		{
-			for (auto &font : loadedFonts)
+			for (auto &entry : loadedFonts)
 			{
-				font.second.lock()->DisplaySizeChanged(size);
+				if (const auto font = entry.second.lock())
+				{
+					font->DisplaySizeChanged(size);
+				}
 			}
 		}
 		//---------------------------------------------------------------------------

@@ -30,6 +30,8 @@ namespace OSHGui
 				case WM_LBUTTONUP:
 				case WM_RBUTTONDOWN:
 				case WM_RBUTTONUP:
+				case WM_MBUTTONDOWN:
+				case WM_MBUTTONUP:
 				case WM_MOUSEWHEEL:
 				{
 					if (enableMouseInput)

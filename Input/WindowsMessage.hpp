@@ -9,8 +9,12 @@
 #ifndef OSHGUI_INPUT_WINDOWSMESSAGE_HPP
 #define OSHGUI_INPUT_WINDOWSMESSAGE_HPP
 
-#include <Windows.h>
+#include <windows.h>
 #include "Input.hpp"
+
+#undef GetMessage
+#undef MessageBox
+#undef DrawText
 
 namespace OSHGui
 {

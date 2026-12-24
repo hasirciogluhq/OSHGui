@@ -26,6 +26,8 @@ namespace OSHGui
 		class OSHGUI_EXPORT RenderTarget
 		{
 		public:
+			virtual ~RenderTarget() = default;
+
 			/**
 			 * Zeichnet den Inhalt des GeometryBuffer.
 			 *

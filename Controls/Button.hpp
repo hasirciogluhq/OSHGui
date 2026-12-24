@@ -52,6 +52,13 @@ namespace OSHGui
 		 */
 		const Misc::AnsiString& GetText() const;
 		/**
+		 * Sets the icon that is drawn left of the text. It is scaled down to the height of the button.
+		 *
+		 * \param image nullptr removes the icon
+		 */
+		void SetImage(const Drawing::ImagePtr &image);
+		const Drawing::ImagePtr& GetImage() const;
+		/**
 		 * Legt die Schriftart des Texts im Steuerelement fest.
 		 *
 		 * \param font
@@ -83,6 +90,11 @@ namespace OSHGui
 	private:
 		static const Drawing::SizeI DefaultSize;
 		static const Drawing::PointI DefaultLabelOffset;
+		static const int DefaultImagePadding = 4;
+
+		Drawing::SizeF GetImageSize() const;
+
+		Drawing::ImagePtr image_;
 	};
 }
 

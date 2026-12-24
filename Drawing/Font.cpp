@@ -82,7 +82,7 @@ namespace OSHGui
 
 			for (auto c : text)
 			{
-				const auto glyph = GetGlyphData(static_cast<unsigned char>(c));
+				const auto glyph = GetGlyphData(Misc::String::ToCodepoint(c));
 				if (glyph)
 				{
 					const auto width = glyph->GetRenderedAdvance(scaleX);
@@ -105,7 +105,7 @@ namespace OSHGui
 
 			for (auto c : text)
 			{
-				if (const auto glyph = GetGlyphData(static_cast<unsigned char>(c)))
+				if (const auto glyph = GetGlyphData(Misc::String::ToCodepoint(c)))
 				{
 					advance += glyph->GetAdvance(scaleX);
 				}
@@ -126,7 +126,7 @@ namespace OSHGui
 
 			for (auto c = start; c < length; ++c)
 			{
-				if (const auto glyph = GetGlyphData(static_cast<unsigned char>(text[c])))
+				if (const auto glyph = GetGlyphData(Misc::String::ToCodepoint(text[c])))
 				{
 					current += glyph->GetAdvance(scaleX);
 
@@ -156,9 +156,13 @@ namespace OSHGui
 
 			for (auto c : text)
 			{
-				if (const auto glyph = GetGlyphData(static_cast<uint32_t>(c)))
+				if (const auto glyph = GetGlyphData(Misc::String::ToCodepoint(c)))
 				{
 					auto image = glyph->GetImage();
+					if (!image)
+					{
+						continue;
+					}
 					glyphPosition.Y = base - (image->GetOffset().Y - image->GetOffset().Y * scaleY);
 					image->Render(buffer, RectangleF(glyphPosition, glyph->GetSize(scaleX, scaleY)), clip, colors);
 					glyphPosition.X += glyph->GetAdvance(scaleX);// - 1.f;

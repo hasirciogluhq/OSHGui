@@ -251,4 +251,10 @@ paket-files/
 .idea/
 *.sln.iml
 
-/Dependencies/Include/
+# xmake
+/.xmake/
+/build/
+
+# Rust
+/rust/target/
+/rust/Cargo.lock

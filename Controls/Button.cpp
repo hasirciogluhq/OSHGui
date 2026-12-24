@@ -7,7 +7,9 @@
  */
 
 #include "Button.hpp"
+#include "../Drawing/Image.hpp"
 #include "../Misc/Exceptions.hpp"
+#include <algorithm>
 
 namespace OSHGui
 {
@@ -64,6 +66,32 @@ namespace OSHGui
 		return label_->GetText();
 	}
 	//---------------------------------------------------------------------------
+	void Button::SetImage(const Drawing::ImagePtr &image)
+	{
+		image_ = image;
+
+		CalculateLabelLocation();
+
+		Invalidate();
+	}
+	//---------------------------------------------------------------------------
+	const Drawing::ImagePtr& Button::GetImage() const
+	{
+		return image_;
+	}
+	//---------------------------------------------------------------------------
+	Drawing::SizeF Button::GetImageSize() const
+	{
+		if (!image_ || image_->GetSize().Width <= 0.0f || image_->GetSize().Height <= 0.0f)
+		{
+			return Drawing::SizeF(0.0f, 0.0f);
+		}
+
+		const auto &size = image_->GetSize();
+		const auto scale = std::min(1.0f, std::max(1.0f, GetHeight() - DefaultImagePadding * 2.0f) / size.Height);
+		return Drawing::SizeF(size.Width * scale, size.Height * scale);
+	}
+	//---------------------------------------------------------------------------
 	void Button::SetFont(const Drawing::FontPtr &font)
 	{
 		Control::SetFont(font);
@@ -93,7 +121,9 @@ namespace OSHGui
 	//---------------------------------------------------------------------------
 	void Button::CalculateLabelLocation()
 	{
-		label_->SetLocation(Drawing::PointI(GetSize().Width / 2.f - label_->GetSize().Width / 2.f, GetSize().Height / 2.f - label_->GetSize().Height / 2.f));
+		//icon and text are centered together
+		const auto imageWidth = image_ ? GetImageSize().Width + DefaultImagePadding : 0.0f;
+		label_->SetLocation(Drawing::PointI((GetSize().Width - label_->GetSize().Width + imageWidth) / 2.f, GetSize().Height / 2.f - label_->GetSize().Height / 2.f));
 	}
 	//---------------------------------------------------------------------------
 	void Button::DrawSelf(Drawing::RenderContext &context)
@@ -125,6 +155,12 @@ namespace OSHGui
 		const ColorRectangle colors(tempColor, GetBackColor() - Color::FromARGB(0, 20, 20, 20));
 		g.FillRectangleGradient(colors, RectangleF(PointF(1, 2), GetSize() - SizeF(2, 4)));
 		g.FillRectangleGradient(colors, RectangleF(PointF(2, 1), GetSize() - SizeF(4, 2)));
+
+		if (image_)
+		{
+			const auto size = GetImageSize();
+			g.DrawImage(image_, Color::White(), RectangleF(PointF(label_->GetLeft() - DefaultImagePadding - size.Width, (GetHeight() - size.Height) / 2.0f), size));
+		}
 	}
 	//---------------------------------------------------------------------------
 	//Event-Handling
